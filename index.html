@@ -1,77 +1,1976 @@
-```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio BTS SIO</title>
-<link rel="stylesheet" href="css/style.css">
-</head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lugane Luciathe · Portfolio BTS SIO SISR</title>
+<meta name="description" content="Portfolio de Lugane Luciathe, étudiant en BTS SIO option SISR à H3 Hitema, à la recherche d'une alternance.">
+<meta name="theme-color" content="#f3f1eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='%23ffd23f' stroke='%2318181f' stroke-width='5' transform='rotate(-6 32 32)'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%2318181f'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   COULEURS & TYPO
+   ========================================================= */
+:root{
+  --paper:#f3f1eb; --paper-2:#e8e4da; --card:#fff;
+  --ink:#18181f; --ink-2:#3e3e4b; --muted:#6c6c79; --rule:#dcd7cb;
+  --blue:#3b5bfd; --yellow:#ffd23f; --yellow-l:#fff4c7; --coral:#ff6a55;
+  --green:#1d9e5f; --orange:#e5850b; --grey:#8b8b99;
+  --sky:#a9d6ff; --pink:#ffc2d1; --mint:#aeecc9; --lilac:#cec1ff;
+  --b:2.5px solid var(--ink);
+  --sh:6px 6px 0 var(--ink); --sh-s:3px 3px 0 var(--ink);
+  --r:16px;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --f-head:"Bricolage Grotesque",system-ui,sans-serif;
+  --f-body:"DM Sans",system-ui,sans-serif;
+  --f-hand:"Caveat",cursive;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-body);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background-color:var(--paper);background-image:radial-gradient(rgba(24,24,31,.13) 1.1px,transparent 1.4px);background-size:24px 24px}
+body.lock{overflow:hidden}
+main{overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+svg{display:block}
+::selection{background:var(--yellow)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--f-mono)}
+.hand{font-family:var(--f-hand)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.3rem;border:var(--b);border-radius:12px;background:#fff;box-shadow:var(--sh-s);font-weight:700;font-size:.98rem;text-decoration:none;white-space:nowrap;transition:transform .15s var(--ease),box-shadow .15s var(--ease),background-color .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.yellow{background:var(--yellow)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.sm{padding:.55rem .95rem;font-size:.88rem}
+.btn .ic{transition:transform .25s var(--ease)}
+.btn:hover .ic.mv{transform:translateX(4px)}
+
+/* ---------- Cartes, tampons, puces ---------- */
+.card{position:relative;background:var(--card);border:var(--b);border-radius:var(--r);box-shadow:var(--sh);padding:1.6rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.lift:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.stamp{display:inline-block;padding:.4rem .55rem .32rem;border:2.5px solid currentColor;outline:1.5px solid currentColor;outline-offset:2px;border-radius:4px;font:700 .7rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transform:rotate(-5deg);opacity:.92}
+.stamp.ok{color:var(--green)} .stamp.wip{color:var(--orange)} .stamp.todo{color:var(--grey)} .stamp.red{color:var(--coral)}
+.in .stamp{animation:thump .55s var(--spring) both;animation-delay:.3s}
+@keyframes thump{from{opacity:0;transform:scale(2.3) rotate(-16deg)}to{opacity:.92;transform:scale(1) rotate(-5deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{font:600 .74rem var(--f-mono);padding:.25rem .55rem;border:2px solid var(--ink);border-radius:7px;background:var(--paper)}
+.tape-bit{position:absolute;top:-12px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.08);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* ---------- Apparitions ---------- */
+.reveal{opacity:0;translate:0 28px;transition:opacity .7s var(--ease),translate .7s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.reveal.in{opacity:1;translate:0 0}
+.h-anim{opacity:0;translate:0 26px}
+.loaded .h-anim{animation:up .9s var(--ease) forwards;animation-delay:calc(var(--d,0)*110ms + .1s)}
+@keyframes up{to{opacity:1;translate:0 0}}
+@keyframes popIn{from{opacity:0;translate:0 14px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+.pop{animation:popIn .45s var(--spring) both;animation-delay:calc(var(--i,0)*40ms)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(29,158,95,.55)}100%{box-shadow:0 0 0 10px rgba(29,158,95,0)}}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;border-bottom:2.5px solid transparent;transition:background-color .3s,border-color .3s}
+.nav.scrolled{background:var(--paper);border-color:var(--ink)}
+.menu-open .nav{background:transparent;border-color:transparent}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:72px}
+.logo{display:flex;align-items:center;gap:.6rem;font:800 1.3rem var(--f-head);letter-spacing:-.03em;text-decoration:none}
+.logo-box{display:grid;place-items:center;width:36px;height:36px;border:var(--b);border-radius:10px;background:var(--yellow);font-size:1.1rem;transform:rotate(-7deg);transition:transform .4s var(--spring)}
+.logo:hover .logo-box{transform:rotate(8deg) scale(1.08)}
+.nav-links{position:relative;display:flex;gap:.1rem}
+.nav-links a{position:relative;z-index:1;padding:.45rem .75rem;font-weight:600;font-size:.93rem;text-decoration:none;white-space:nowrap}
+.nav-mark{position:absolute;left:0;bottom:.4rem;height:.72rem;width:0;background:var(--yellow);opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s}
+.nav-act{display:flex;align-items:center;gap:.7rem}
+.menu-btn{position:relative;display:grid;place-items:center;width:46px;height:46px;border:var(--b);border-radius:12px;background:#fff;box-shadow:var(--sh-s);transition:transform .15s,box-shadow .15s}
+.menu-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.menu-btn i{position:absolute;width:20px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .35s var(--ease)}
+.menu-btn i:first-child{transform:translateY(-4px)} .menu-btn i:last-child{transform:translateY(4px)}
+.menu-open .menu-btn i:first-child{transform:rotate(45deg)} .menu-open .menu-btn i:last-child{transform:rotate(-45deg)}
+.progress{position:absolute;left:0;right:0;bottom:-2.5px;height:4px;background:var(--blue);transform-origin:left;transform:scaleX(var(--p,0))}
+
+.menu{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:100px 24px 40px;overflow-y:auto;background:var(--yellow);clip-path:circle(0% at calc(100% - 52px) 36px);visibility:hidden;transition:clip-path .6s var(--ease),visibility 0s .6s}
+.menu-open .menu{clip-path:circle(150% at calc(100% - 52px) 36px);visibility:visible;transition:clip-path .7s var(--ease),visibility 0s}
+.menu ol{list-style:none;columns:2;column-gap:4rem;width:100%;max-width:900px;margin:auto}
+.menu li{break-inside:avoid}
+.menu a{display:flex;align-items:baseline;gap:.8rem;padding:.4rem 0;font:800 clamp(1.4rem,3.2vw,2.3rem)/1.15 var(--f-head);letter-spacing:-.03em;text-decoration:none;transition:transform .25s var(--ease)}
+.menu a small{min-width:2.2rem;font:700 1.35rem var(--f-hand);color:var(--coral)}
+.menu a:hover{transform:translateX(10px)}
+.menu a.active span{text-decoration:underline wavy var(--blue) 3px;text-underline-offset:7px}
+
+/* =========================================================
+   ACCUEIL
+   ========================================================= */
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:140px 0 80px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:2rem;align-items:start}
+.dispo{display:inline-flex;align-items:center;gap:.6rem;padding:.42rem .9rem;border:var(--b);border-radius:999px;background:#fff;box-shadow:var(--sh-s);font-weight:700;font-size:.86rem}
+.dispo i{width:10px;height:10px;border-radius:50%;background:var(--green);animation:ping 1.6s infinite}
+.hello{margin:1.7rem 0 .3rem;font:700 clamp(1.8rem,3vw,2.4rem)/1 var(--f-hand);color:var(--blue);transform:rotate(-2deg);transform-origin:left}
+.wave{display:inline-block;transform-origin:70% 80%;animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{0%,55%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
+.hero h1{font:800 clamp(3.4rem,9.6vw,7.4rem)/.92 var(--f-head);letter-spacing:-.05em}
+.mark{position:relative;display:inline-block;z-index:0}
+.mark::before{content:"";position:absolute;left:-.06em;right:-.08em;bottom:.04em;height:.4em;z-index:-1;border-radius:4px;background:var(--yellow);transform:skewX(-10deg) scaleX(0);transform-origin:left;transition:transform .9s var(--ease) .7s}
+.loaded .mark::before{transform:skewX(-10deg) scaleX(1)}
+.intro{max-width:540px;margin-top:1.5rem;font-size:1.16rem;color:var(--ink-2)}
+.intro strong{color:var(--ink)}
+.hl{font-weight:700;color:var(--ink);background:linear-gradient(transparent 58%,var(--sky) 58%)}
+.cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.notes{display:flex;flex-wrap:wrap;gap:1.3rem;margin-top:2.8rem}
+.note-it{position:relative;flex:0 0 152px;min-height:130px;padding:1rem .95rem;background:var(--yellow);box-shadow:0 14px 18px -12px rgba(0,0,0,.5);transform:rotate(var(--rot));transition:transform .35s var(--spring)}
+.note-it:hover{transform:rotate(0deg) scale(1.06)}
+.note-it .tape-bit{width:58px;height:20px;top:-10px}
+.note-it b{display:block;font:700 3.1rem/1 var(--f-hand)}
+.note-it span{display:block;margin-top:.2rem;font:700 1.18rem/1.1 var(--f-hand)}
+.n1{--rot:-3deg} .n2{--rot:2.4deg;background:var(--pink)!important} .n3{--rot:-1.2deg;background:var(--mint)!important}
+
+/* Badge suspendu */
+.badge-zone{position:relative;height:660px;margin-top:-180px;--strap:240px}
+.badge-wrap{position:absolute;inset:0}
+.badge-rig{position:absolute;left:50%;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
+.hook{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;border:var(--b);background:#fff;z-index:2}
+.strap{position:absolute;left:-15px;top:0;width:30px;height:var(--strap);background:var(--blue);border-left:var(--b);border-right:var(--b);overflow:hidden}
+.strap span{position:absolute;left:50%;top:6px;transform:translateX(-50%);writing-mode:vertical-rl;font:700 .66rem/1 var(--f-mono);letter-spacing:.22em;color:#fff;white-space:nowrap}
+.clip{position:absolute;left:-18px;top:calc(var(--strap) - 6px);width:36px;height:30px;border:var(--b);border-radius:6px 6px 12px 12px;background:linear-gradient(#ececf1,#b8b8c3);z-index:1}
+.clip::after{content:"";position:absolute;left:50%;bottom:4px;width:12px;height:6px;transform:translateX(-50%);border-radius:3px;background:var(--ink)}
+.badge{position:absolute;left:0;top:calc(var(--strap) + 16px);width:262px;transform:translateX(-50%);transform-origin:50% 0;padding-bottom:1.1rem;background:#fff;border:var(--b);border-radius:20px;box-shadow:var(--sh);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.badge.grab{cursor:grabbing}
+.b-slot{display:block;width:58px;height:11px;margin:14px auto 0;border:var(--b);border-radius:8px;background:var(--paper)}
+.b-head{display:flex;justify-content:space-between;margin-top:12px;padding:.55rem 1.1rem;background:var(--ink);color:#fff;font:700 .68rem var(--f-mono);letter-spacing:.12em}
+.b-head span:last-child{color:var(--yellow)}
+.b-photo{display:grid;place-items:center;width:118px;height:118px;margin:1.2rem auto .8rem;border:var(--b);background:var(--yellow);border-radius:42% 58% 63% 37%/41% 44% 56% 59%;font:800 2.6rem var(--f-head);animation:blob 9s ease-in-out infinite}
+@keyframes blob{50%{border-radius:58% 42% 38% 62%/52% 61% 39% 48%}}
+.b-name{text-align:center;font:500 1.12rem/1.1 var(--f-head)}
+.b-name b{display:block;font-weight:800;font-size:1.5rem;letter-spacing:-.01em}
+.b-role{text-align:center;margin-top:.35rem;font-size:.86rem;color:var(--muted)}
+.b-info{display:grid;grid-template-columns:repeat(3,1fr);margin:1rem 1rem 0;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.b-info div{padding:.45rem .2rem;text-align:center}
+.b-info div+div{border-left:2px solid var(--ink)}
+.b-info dt{font:500 .58rem var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.b-info dd{font-weight:700;font-size:.82rem}
+.b-info dd.ok{color:var(--green)}
+.b-code{height:32px;margin:1rem 1.2rem 0;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 8px,var(--ink) 8px 9px,transparent 9px 12px,var(--ink) 12px 15px,transparent 15px 17px)}
+.pull-hint{position:absolute;right:calc(50% + 142px);top:calc(var(--strap) + 110px);display:flex;flex-direction:column;align-items:flex-end;font:700 1.75rem/1 var(--f-hand);color:var(--coral);white-space:nowrap;transform:rotate(-8deg);transition:opacity .5s,translate .5s;pointer-events:none}
+.pull-hint svg{width:64px;height:46px;margin-top:.2rem;stroke:var(--coral);stroke-width:3;fill:none;stroke-linecap:round;transform:scaleX(-1)}
+.pull-hint.gone{opacity:0;translate:0 10px}
+
+/* Bandeau scotch */
+.tape{position:relative;z-index:3;margin:0 -30px;padding:.8rem 0;background:var(--yellow);border-top:var(--b);border-bottom:var(--b);transform:rotate(-1.3deg);overflow:hidden}
+.tape-track{display:flex;width:max-content;animation:marquee 42s linear infinite}
+.tape:hover .tape-track{animation-play-state:paused}
+.tape-track span{display:flex;align-items:center;padding-right:2rem;font:800 1.05rem var(--f-head);text-transform:uppercase;white-space:nowrap}
+.tape-track span::after{content:"✦";margin-left:2rem;font-size:.9rem}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+.section{position:relative;padding:115px 0}
+.sh{margin-bottom:2.8rem}
+.sn{display:table;margin-bottom:.9rem;padding:.25rem .55rem;border-radius:6px;background:var(--ink);color:#fff;font:700 .78rem var(--f-mono);transform:rotate(-4deg)}
+.sh h2{position:relative;display:inline-block;font:800 clamp(2.3rem,5.4vw,3.8rem)/1 var(--f-head);letter-spacing:-.045em}
+.squig{position:absolute;left:-2%;bottom:-.36em;width:104%;height:.4em;overflow:visible}
+.squig path{fill:none;stroke:var(--c,var(--blue));stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s var(--ease) .3s}
+.sh.in .squig path{stroke-dashoffset:0}
+.aside{display:inline-block;margin-left:1rem;font:700 clamp(1.4rem,2.5vw,1.85rem)/1.1 var(--f-hand);color:var(--coral);transform:rotate(-3deg);vertical-align:bottom}
+.lead{max-width:690px;margin:-.6rem 0 2.8rem;font-size:1.1rem;color:var(--ink-2)}
+.grid{display:grid;gap:1.5rem}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card h3{font:800 1.4rem/1.2 var(--f-head);margin-bottom:.6rem;letter-spacing:-.02em}
+.card h4{font:800 1.15rem/1.25 var(--f-head);margin-bottom:.4rem}
+.card p{color:var(--ink-2)}
+.checks{list-style:none;display:grid;gap:.55rem}
+.checks li{position:relative;padding-left:1.9rem;color:var(--ink-2)}
+.checks li::before{content:"";position:absolute;left:0;top:.15em;width:1.2rem;height:1.2rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13c3 2 5 4.5 6 7 3-7 7-12.5 12-16' fill='none' stroke='%233b5bfd' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+
+/* ---------- 01 Parcours : ligne de métro ---------- */
+.metro-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:start}
+.metro-aside{position:sticky;top:110px}
+.metro-aside p{color:var(--ink-2);font-size:1.08rem}
+.ticket{position:relative;max-width:330px;margin-top:2rem;padding:1.1rem 1.3rem;background:#fff;border:var(--b);border-radius:12px;box-shadow:var(--sh-s);transform:rotate(-3deg);transition:transform .4s var(--spring)}
+.ticket:hover{transform:rotate(1deg) scale(1.03)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--paper);border:var(--b)}
+.ticket::before{left:-13px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-13px;clip-path:inset(0 50% 0 0)}
+.tk-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:.6rem;border-bottom:2px dashed var(--rule);font:700 .72rem var(--f-mono);letter-spacing:.1em}
+.tk-top b{padding:.15rem .45rem;border-radius:4px;background:var(--lilac);border:1.5px solid var(--ink)}
+.tk-route{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.9rem 0}
+.tk-route small{display:block;font:600 .64rem var(--f-mono);text-transform:uppercase;color:var(--muted)}
+.tk-route b{display:block;font:800 1.15rem/1.1 var(--f-head)}
+.tk-route span{font-size:.78rem;color:var(--muted)}
+.tk-arrow{font:700 1.6rem var(--f-hand);color:var(--blue)}
+.tk-foot{padding-top:.6rem;border-top:2px dashed var(--rule);font:500 .62rem var(--f-mono);color:var(--muted)}
+
+.metro{position:relative;padding-left:66px}
+.m-line{position:absolute;left:20px;top:0;bottom:0;width:16px;border:var(--b);border-radius:16px;background:#fff;overflow:hidden}
+.m-fill{position:absolute;left:0;right:0;top:0;height:calc(var(--prog,0)*100%);background:var(--blue);transition:height .2s linear}
+.train{position:absolute;left:28px;top:calc(var(--prog,0)*100%);z-index:3;width:30px;transform:translate(-50%,-50%);transition:top .2s linear;filter:drop-shadow(2px 3px 0 rgba(24,24,31,.25))}
+.stop{position:relative;padding-bottom:2rem}
+.stop:last-child{padding-bottom:0}
+.stop::before{content:"";position:absolute;left:-52px;top:1.15rem;z-index:2;width:24px;height:24px;border-radius:50%;background:#fff;border:3.5px solid var(--ink);transition:background-color .35s,transform .45s var(--spring)}
+.stop.passed::before{background:var(--yellow);transform:scale(1.18)}
+.stop.next::before{background:var(--paper);border-style:dashed}
+.st-card{padding:1.2rem 1.35rem}
+.st-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.45rem}
+.when{font:700 .78rem var(--f-mono)}
+.kind{padding:.12rem .5rem;border:2px solid var(--ink);border-radius:6px;font:700 .66rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+.k-school{background:var(--sky)} .k-stage{background:var(--pink)} .k-alt{background:var(--yellow)} .k-next{background:var(--mint)}
+.st-card h3{font-size:1.2rem;margin-bottom:.15rem}
+.where{font-weight:700;color:var(--ink)!important;font-size:.93rem;margin-bottom:.3rem}
+.st-card p{font-size:.93rem}
+.stop.next .st-card{border-style:dashed;box-shadow:none;background:var(--yellow-l)}
+
+/* ---------- 02 BTS ---------- */
+.bts{display:grid;grid-template-columns:1.05fr .95fr;gap:1.5rem;align-items:start}
+.bts-intro p+p{margin-top:.8rem}
+.bts-intro strong{color:var(--ink)}
+.opt-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.4rem}
+.opt-code{font:800 2rem/1 var(--f-head);letter-spacing:-.04em}
+.opt.mine{background:var(--sky)}
+.opt.mine p,.opt.mine li{color:var(--ink)}
+.opt.other{background:transparent;box-shadow:none;border-style:dashed}
+.opt .checks{margin-top:1rem}
+.blocs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:1.5rem}
+.bloc{display:flex;gap:.9rem;align-items:flex-start;padding:1.1rem 1.2rem}
+.bloc .n{flex:none;display:grid;place-items:center;width:40px;height:40px;border:var(--b);border-radius:50%;background:var(--yellow);font:800 1.1rem var(--f-head)}
+.bloc h4{font-size:.98rem;margin:0}
+.bloc small{display:block;margin-top:.2rem;font:700 .7rem var(--f-mono);color:var(--blue)}
+
+/* ---------- 03 Expériences : dossiers ---------- */
+.f-tabs{display:flex;padding-left:16px;overflow-x:auto;scrollbar-width:none;margin-bottom:-2.5px}
+.f-tabs::-webkit-scrollbar{display:none}
+.f-tab{flex:none;position:relative;z-index:0;margin-right:-8px;padding:.75rem 1.25rem 1rem;border:var(--b);border-bottom:none;border-radius:14px 14px 0 0;background:var(--fc);text-align:left;transform:translateY(10px);transition:transform .3s var(--spring)}
+.f-tab b{display:block;font:800 1rem var(--f-head);white-space:nowrap}
+.f-tab small{display:block;font:600 .68rem var(--f-mono);opacity:.75;white-space:nowrap}
+.f-tab:hover{transform:translateY(4px)}
+.f-tab.active{z-index:3;transform:none}
+.f-body{position:relative;z-index:1;padding:14px;background:var(--fc,var(--yellow));border:var(--b);border-radius:0 18px 18px 18px;box-shadow:var(--sh);transition:background-color .35s}
+.sheet{position:relative;padding:1.9rem 2.1rem;background:#fff;border:var(--b);border-radius:12px}
+.sheet.swap{animation:sheetIn .5s var(--ease)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(16px) rotate(-1deg)}}
+.sheet h3{font:800 clamp(1.35rem,2.5vw,1.7rem)/1.15 var(--f-head);letter-spacing:-.02em;padding-right:8rem}
+.sheet h3 span{color:var(--blue)}
+.sheet-meta{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.6rem 0 1.5rem;padding-bottom:1.2rem;border-bottom:2px dashed var(--rule);font-size:.9rem;color:var(--muted)}
+.sheet-meta span{display:inline-flex;align-items:center;gap:.4rem}
+.sheet .stamp.big{position:absolute;top:1.7rem;right:1.8rem;padding:.55rem .75rem .45rem;font-size:.9rem;color:var(--coral)}
+.sheet-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2.2rem}
+.sheet-groups.one{grid-template-columns:1fr}
+.sheet-groups h4{margin-bottom:.55rem;font:700 1.45rem/1 var(--f-hand);color:var(--blue)}
+
+/* ---------- 04 CV ---------- */
+.cv-box{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.cv-box h3{font:800 clamp(1.7rem,3vw,2.3rem)/1.1 var(--f-head);letter-spacing:-.03em;margin-bottom:.8rem}
+.cv-box .hand{font-size:1.5rem;color:var(--coral)}
+.cv-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.paper{position:relative;display:block;justify-self:center;width:min(290px,100%);aspect-ratio:1/1.414;padding:1.4rem 1.2rem;background:#fff;border:var(--b);border-radius:6px;box-shadow:var(--sh);transform:rotate(3.5deg);text-decoration:none;transition:transform .5s var(--spring)}
+.paper:hover{transform:rotate(0deg) scale(1.04)}
+.paper .nm{text-align:center;font:800 .9rem var(--f-head)}
+.paper .rl{height:3px;margin:.55rem 0 .75rem;background:#f07c2c}
+.paper .cols{display:grid;grid-template-columns:.38fr 1fr;gap:.6rem}
+.paper .side{padding:.45rem;border-radius:3px;background:#eef3e6}
+.sk{height:6px;margin-bottom:6px;border-radius:3px;background:#e1e1e6}
+.sk.h{height:8px;width:72%;background:#2b6c8f;opacity:.7}
+.sk.d{height:8px;width:62%;background:#555}
+.paper .open{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%) rotate(-3deg);padding:.3rem .8rem;border:var(--b);border-radius:8px;background:var(--yellow);font:700 1.2rem var(--f-hand);white-space:nowrap}
+
+/* ---------- 05 Entreprise & école ---------- */
+.org .doodle{height:84px;margin-bottom:1rem}
+.doodle *{stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.flask .glass{fill:none}
+.flask .liquid{fill:var(--mint);stroke:none}
+.flask .bub{fill:#fff;stroke-width:2;animation:bubble 2.6s ease-in infinite}
+.flask .b2{animation-delay:.9s} .flask .b3{animation-delay:1.7s}
+@keyframes bubble{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.cap .top{fill:var(--lilac)} .cap .base{fill:#fff} .cap .ts{fill:var(--yellow)}
+.cap .tassel{transform-origin:84px 26px;animation:tassel 3s ease-in-out infinite}
+@keyframes tassel{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+.org small.lbl{display:block;font:700 .7rem var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.kv{display:grid;gap:.5rem;margin-top:1.2rem;padding-top:1.1rem;border-top:2px dashed var(--rule);font-size:.9rem}
+.kv div{display:flex;justify-content:space-between;gap:1rem}
+.kv dt{color:var(--muted)}
+.kv dd{font-weight:700;text-align:right}
+.postit{position:relative;padding:2rem 1.7rem 1.7rem;background:var(--yellow);box-shadow:0 20px 26px -16px rgba(0,0,0,.5);transform:rotate(2deg);transition:transform .4s var(--spring)}
+.postit:hover{transform:rotate(-1deg) scale(1.02)}
+.postit h3{font:700 2.1rem/1.05 var(--f-hand);margin-bottom:.7rem}
+.postit p{font-size:1rem;margin-bottom:1.4rem}
+
+/* ---------- 06 Mon école ---------- */
+.school{display:grid;grid-template-columns:.95fr 1.05fr;gap:1.5rem;align-items:stretch}
+.id-card .kv{margin-top:.6rem}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.kpi{display:flex;flex-direction:column;justify-content:center;padding:1.5rem 1.4rem;background:var(--bg);border:var(--b);border-radius:var(--r);box-shadow:var(--sh);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.kpi:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:9px 9px 0 var(--ink)}
+.kpi b{font:800 clamp(2.3rem,4.4vw,3.2rem)/1 var(--f-head);letter-spacing:-.045em;white-space:nowrap}
+.kpi p{margin-top:.55rem;font-weight:600;font-size:.96rem;line-height:1.35}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1rem;margin-bottom:1.5rem}
+.fact{padding:1.1rem 1rem;background:#fff;border:var(--b);border-radius:14px;box-shadow:var(--sh-s);text-align:center}
+.fact b{display:block;font:800 1.65rem/1.1 var(--f-head);letter-spacing:-.03em;white-space:nowrap}
+.fact p{margin-top:.25rem;font-size:.86rem;color:var(--ink-2)}
+.school-2{display:grid;grid-template-columns:.85fr 1.15fr;gap:1.5rem;align-items:stretch}
+.chart-sub{font-size:.86rem;color:var(--muted)!important}
+.bars{position:relative;display:flex;align-items:flex-end;justify-content:space-around;gap:1rem;height:228px;margin:1rem .4rem 2.4rem;padding-top:28px;border-bottom:2.5px solid var(--ink)}
+.bar{position:relative;flex:0 1 74px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar i{display:block;width:100%;height:0;background:var(--blue);border:2.5px solid var(--ink);border-bottom:none;border-radius:6px 6px 0 0;transition:height 1.3s var(--ease),background-color .2s}
+.bar:nth-child(2) i{transition-delay:.12s,0s} .bar:nth-child(3) i{transition-delay:.24s,0s}
+.chart-card.in .bar i{height:calc(var(--v) * 1.8px)}
+.bar:hover i{background:var(--yellow)}
+.bv{margin-bottom:.35rem;font:800 1.1rem var(--f-head);opacity:0;transition:opacity .4s 1s}
+.chart-card.in .bv{opacity:1}
+.bl{position:absolute;bottom:-1.9rem;font:700 .8rem var(--f-mono)}
+.prog{display:grid;gap:1rem;margin-top:.9rem}
+.prog h5{margin-bottom:.45rem;font:700 1.35rem/1 var(--f-hand);color:var(--blue)}
+.note-sm{margin-top:1.2rem;padding-top:.9rem;border-top:2px dashed var(--rule);font:600 .76rem var(--f-mono);color:var(--muted)!important}
+.src{margin-top:1.8rem;font-size:.88rem;color:var(--muted)}
+.src a{font-weight:700;color:var(--blue);text-underline-offset:3px}
+
+/* ---------- 07 Réalisations ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.4rem}
+.filters button{padding:.5rem 1rem;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:600;font-size:.88rem;transition:background-color .2s,color .2s,transform .2s var(--spring)}
+.filters button:hover{background:var(--yellow-l);transform:translateY(-2px)}
+.filters button.active{background:var(--ink);color:#fff}
+.r-group+.r-group{margin-top:3.2rem}
+.r-group-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .9rem;margin-bottom:1.4rem;font:800 1.3rem var(--f-head);letter-spacing:-.02em}
+.r-group-title .hand{font-size:1.35rem;color:var(--coral)}
+.r-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.r-card{display:flex;flex-direction:column;gap:.45rem;cursor:pointer}
+.r-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.45rem}
+.r-id{padding:.3rem .6rem;border:var(--b);border-radius:9px;background:var(--sky);font:800 1.05rem var(--f-head)}
+.r-id.g-pro1{background:var(--yellow)} .r-id.g-pro2{background:var(--paper)}
+.r-card h4{margin:0}
+.r-sub{font-size:.94rem}
+.r-ctx{font:600 .74rem var(--f-mono);color:var(--muted)!important}
+.r-card .chips{margin-top:.3rem}
+.r-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:auto;padding-top:1rem;border-top:2px dashed var(--rule);font-size:.76rem;color:var(--muted)}
+.r-more{display:inline-flex;align-items:center;gap:.3rem;font-weight:700;color:var(--blue);white-space:nowrap}
+.r-card:hover .r-more .ic{transform:translateX(4px)}
+.r-more .ic{transition:transform .25s var(--ease)}
+.r-card.ph{background:transparent;border-style:dashed;box-shadow:none}
+.r-card.ph:hover{transform:none}
+
+/* ---------- 07 Tableau de synthèse ---------- */
+.doc{padding:2rem 2.2rem}
+.doc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;padding-bottom:1.2rem;border-bottom:2.5px solid var(--ink)}
+.doc-head small{font:700 .72rem var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.doc-head h3{margin:.35rem 0 0;font-size:clamp(1.25rem,2.4vw,1.6rem)}
+.doc-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:1.3rem 0 1.6rem;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.doc-info div{padding:.75rem 1rem;border-left:2px solid var(--ink)}
+.doc-info div:nth-child(4n+1){border-left:none}
+.doc-info .wide{grid-column:1/-1;border-left:none;border-top:2px solid var(--ink)}
+.doc-info dt{font:700 .66rem var(--f-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.doc-info dd{margin-top:.15rem;font-weight:700}
+.doc-info dd.na{font-weight:500;font-style:italic;color:var(--grey)}
+.t-wrap{overflow-x:auto;border:2px solid var(--ink);border-radius:12px}
+.e5{width:100%;min-width:960px;border-collapse:collapse;table-layout:fixed;font-size:.92rem}
+.e5 .c-a{width:25%} .e5 .c-b{width:12%} .e5 .c-comp{width:10.5%}
+.e5 th,.e5 td{padding:.9rem .8rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+.e5 td+td,.e5 th+th{border-left:1px solid var(--rule)}
+.e5 thead th{padding:1rem .7rem;background:var(--ink);color:#fff;border-left-color:#3a3a46;font:700 .8rem/1.3 var(--f-body);vertical-align:top}
+.e5 thead th small{display:block;margin-top:.35rem;font:500 .7rem/1.3 var(--f-mono);color:#b9b9c6}
+.e5 thead .e5-comp{text-align:center;font-weight:600;font-size:.76rem}
+.e5-comp .n{display:grid;place-items:center;width:28px;height:28px;margin:0 auto .5rem;border-radius:50%;background:var(--yellow);color:var(--ink);font:800 .9rem var(--f-head)}
+.e5 tr.grp td{padding:.75rem .9rem;background:var(--paper-2);border-left:none;font:800 .95rem var(--f-head);color:var(--ink)}
+.e5 tr.grp td span{margin-left:.7rem;font:600 .72rem var(--f-mono);color:var(--muted)}
+.e5 tbody tr:not(.grp) td{background:#fff;transition:background-color .2s}
+.e5 tbody tr:not(.grp):nth-child(even) td{background:#fcfbf8}
+.e5 tbody tr:not(.grp):hover td{background:var(--yellow-l)}
+.e5 tr.ph .t-link{color:var(--grey);font-weight:600}
+.t-link{display:flex;align-items:baseline;gap:.6rem;font-weight:700;font-size:.98rem;text-align:left;transition:color .2s}
+.t-link:hover{color:var(--blue)}
+.t-id{flex:none;padding:.12rem .4rem;border:1.5px solid var(--ink);border-radius:5px;background:var(--sky);font:700 .74rem var(--f-mono)}
+.t-id.g-pro1{background:var(--yellow)} .t-id.g-pro2{background:var(--paper)}
+.t-real small{display:block;margin-top:.35rem;font-size:.8rem;color:var(--muted)}
+.e5 .t-per{font:600 .8rem/1.7 var(--f-mono)}
+.t-na{color:var(--grey);font-style:italic}
+.e5 .t-c{text-align:center}
+.tick{display:inline-grid;place-items:center;width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;background:var(--mint);font-weight:800;font-size:.85rem}
+.t-c small{display:flex;flex-wrap:wrap;justify-content:center;gap:1px 6px;margin-top:.35rem;font:600 .7rem var(--f-mono);color:var(--ink-2)}
+.t-c small span{cursor:help}
+.e5 tfoot td{padding:.8rem;background:var(--paper);border-top:2px solid var(--ink);border-bottom:none;font:700 .8rem var(--f-mono);color:var(--ink-2)}
+.e5 tfoot td b{font:800 1rem var(--f-head);color:var(--ink)}
+.e5-legend{margin-top:1.8rem}
+.e5-legend h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:1rem;font-size:1.1rem}
+.e5-legend h4 span{font:500 .78rem var(--f-body);color:var(--muted)}
+.e5-legend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem 2rem}
+.e5-legend h5{display:flex;align-items:flex-start;gap:.6rem;margin-bottom:.55rem;font:700 .92rem/1.3 var(--f-head)}
+.e5-legend h5 .n{flex:none;display:grid;place-items:center;width:24px;height:24px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);font:800 .78rem var(--f-head)}
+.e5-legend ul{list-style:none;display:grid;gap:.35rem;padding-left:2.1rem}
+.e5-legend li{position:relative;font-size:.82rem;line-height:1.4;color:var(--muted)}
+.e5-legend li b{margin-right:.35rem;font:700 .74rem var(--f-mono);color:var(--muted)}
+.e5-legend li.ok{color:var(--ink-2)}
+.e5-legend li.ok b{color:var(--ink)}
+.e5-legend li.ok::before{content:"✔";position:absolute;left:-1.25rem;top:0;font-size:.75rem;font-weight:800;color:var(--green)}
+
+/* ---------- 08 Compétences ---------- */
+.c-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.c-card header{display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem}
+.batt{position:relative;width:54px;height:26px;padding:2px;border:var(--b);border-radius:6px}
+.batt::after{content:"";position:absolute;right:-8px;top:6px;width:5px;height:9px;border-radius:0 2px 2px 0;background:var(--ink)}
+.batt i{display:block;width:0;height:100%;border-radius:2px;background:var(--bc);transition:width 1.3s var(--ease) .3s}
+.c-card.in .batt i{width:calc(var(--lvl)*100%)}
+.batt[data-l="hi"]{--bc:var(--green)} .batt[data-l="mid"]{--bc:var(--yellow)} .batt[data-l="lo"]{--bc:var(--coral)}
+.c-count{font:700 .85rem var(--f-mono)}
+.c-num{display:block;font:700 1.25rem/1 var(--f-hand);color:var(--coral)}
+.c-card h4{margin:.2rem 0 .9rem;font-size:1.05rem}
+.c-card ul{list-style:none}
+.c-card li{display:grid;grid-template-columns:2.3rem 1fr auto;gap:.5rem;padding:.55rem 0;border-top:1.5px dashed var(--rule);font-size:.85rem;line-height:1.38;color:var(--ink-2)}
+.c-card .code{font:700 .78rem var(--f-mono);color:var(--ink);padding-top:.05rem}
+.c-card .rs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem;max-width:98px}
+.c-card .rs em{font-style:normal;color:var(--grey)}
+.r-chip{padding:.12rem .38rem;border:1.5px solid var(--ink);border-radius:5px;font:700 .68rem var(--f-mono);transition:transform .2s var(--spring)}
+.r-chip:hover{transform:translateY(-2px) rotate(-3deg)}
+.r-chip.ok{background:var(--mint)} .r-chip.wip{background:var(--yellow)} .r-chip.todo{background:#ececf0}
+.legend-dots{display:inline-flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.95rem}
+.legend-dots span{display:inline-flex;align-items:center;gap:.4rem}
+.legend-dots i{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:4px}
+
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin:4.5rem 0 1.6rem;font:800 1.7rem var(--f-head);letter-spacing:-.03em}
+.sub-h .hand{font-size:1.45rem;color:var(--coral);transform:rotate(-2deg)}
+.laptop{max-width:840px;margin:0 auto}
+.lid{position:relative;aspect-ratio:16/10;background:#2c2c36;border:3px solid var(--ink);border-radius:24px 24px 8px 8px;box-shadow:inset 0 0 0 10px #353541;container-type:inline-size;overflow:hidden}
+.lid .logo-lid{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:13cqi;aspect-ratio:1;border-radius:50%;background:#3b3b48;color:#5a5a70;font:800 4.2cqi var(--f-head);transform:translate(-50%,-50%)}
+.base{position:relative;height:22px;margin:0 -5%;border:3px solid var(--ink);border-radius:4px 4px 24px 24px;background:#d8d8e0}
+.base::after{content:"";position:absolute;left:50%;top:-3px;width:16%;height:9px;transform:translateX(-50%);border:3px solid var(--ink);border-top:none;border-radius:0 0 10px 10px;background:#bdbdc8}
+.sticker{position:absolute;left:var(--x);top:var(--y);z-index:1;padding:.55em .95em;border:3px solid #fff;border-radius:11px;color:var(--ink);font:800 clamp(10px,1.85cqi,15px)/1.1 var(--f-head);white-space:nowrap;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transform:rotate(var(--r));box-shadow:0 2px 0 rgba(0,0,0,.2),0 8px 16px -6px rgba(0,0,0,.6);transition:transform .25s var(--spring),box-shadow .25s}
+.sticker:hover{transform:rotate(var(--r)) scale(1.07)}
+.sticker.drag{cursor:grabbing;transform:rotate(0deg) scale(1.13);box-shadow:0 20px 28px -8px rgba(0,0,0,.65)}
+.sticker.round{border-radius:999px}
+.sticker.tag{border-radius:4px 16px 16px 4px}
+.s-y{background:var(--yellow)} .s-b{background:var(--sky)} .s-l{background:repeating-linear-gradient(-45deg,var(--lilac) 0 7px,#ebe4ff 7px 14px)}
+.stick-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 1.6rem;margin-top:1.8rem;font-weight:600;font-size:.92rem}
+.stick-legend span{display:inline-flex;align-items:center;gap:.5rem}
+.stick-legend i{width:30px;height:18px;border:2px solid var(--ink);border-radius:6px}
+.stick-hint{text-align:center;margin-top:.6rem;font:700 1.35rem var(--f-hand);color:var(--blue)}
+.lvl-legend{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin:-.4rem 0 1.6rem;font-size:.9rem;color:var(--ink-2)}
+.lvl-legend span{display:inline-flex;align-items:center;gap:.55rem}
+.lvl-legend strong{color:var(--ink)}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.5rem}
+.tool-cat h4{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.4rem;padding-bottom:.7rem;border-bottom:2.5px solid var(--ink)}
+.tool-cat h4 small{font:600 .72rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.tool-rows{list-style:none}
+.tool-rows li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--rule);font-size:.94rem;font-weight:500;line-height:1.35}
+.tool-rows li:last-child{border-bottom:none}
+.tool-rows .lvl{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.25rem}
+.tool-rows em{font:700 .62rem var(--f-mono);font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.lv{display:inline-flex;gap:3px}
+.lv b{width:18px;height:9px;border:1.5px solid var(--ink);border-radius:2px;background:#fff;transition:background-color .35s ease}
+.lv b:nth-child(2){transition-delay:.1s} .lv b:nth-child(3){transition-delay:.2s}
+.lv[data-l="3"] b{background:var(--green)}
+.lv[data-l="2"] b:nth-child(-n+2){background:var(--blue)}
+.lv[data-l="1"] b:first-child{background:var(--orange)}
+.tool-cat:not(.in) .lv b{background:#fff}
+.soft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:3rem}
+.soft .emoji{font-size:1.8rem;line-height:1;margin-bottom:.6rem}
+
+/* ---------- 09 E6 : fiches ---------- */
+.fiche{position:relative;padding:1.8rem 1.6rem 3.4rem;background:#fff;border:var(--b);border-radius:6px;box-shadow:var(--sh-s);transform:rotate(var(--rot,0deg));transition:transform .35s var(--spring)}
+.fiche:hover{transform:rotate(0deg) translateY(-4px)}
+.fiche small{font:700 .74rem var(--f-mono);color:var(--blue)}
+.fiche h4{margin:.4rem 0 .5rem}
+.fiche .stamp{position:absolute;right:1.2rem;bottom:1.1rem}
+.fiche .chips{margin-top:1rem}
+
+/* ---------- 10 Veille : journal ---------- */
+.gazette{position:relative;padding:2.2rem 2.4rem;background:#fbf8f0;border:var(--b);box-shadow:var(--sh);transform:rotate(-.6deg)}
+.g-mast{text-align:center;padding-bottom:.9rem;margin-bottom:1.6rem;border-bottom:4px double var(--ink)}
+.g-mast h3{font:400 clamp(2.1rem,5.4vw,3.6rem)/1 "DM Serif Display",Georgia,serif;letter-spacing:-.01em}
+.g-meta{display:flex;justify-content:space-between;gap:1rem;margin-top:.7rem;padding:.3rem 0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);font:700 .68rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+.g-cols{display:grid;grid-template-columns:1.6fr 1fr;gap:2.2rem}
+.g-main{font-family:Georgia,"Times New Roman",serif;color:#2b2b2b}
+.g-main h4{margin-bottom:.9rem;font:400 clamp(1.5rem,3vw,2.1rem)/1.1 "DM Serif Display",Georgia,serif;color:var(--ink)}
+.g-main p{margin-bottom:.9rem;font-size:1.02rem;line-height:1.65}
+.g-main p.drop::first-letter{float:left;padding:.35rem .45rem 0 0;font:400 3.5rem/.8 "DM Serif Display",Georgia,serif;color:var(--ink)}
+.g-q{padding-left:1rem;border-left:4px solid var(--ink);font-style:italic;font-size:1.1rem!important}
+.g-side{display:grid;gap:1rem;align-content:start}
+.g-box{padding:1rem 1.1rem;background:#fff;border:2px solid var(--ink)}
+.g-box h5{margin-bottom:.3rem;font:400 1.15rem "DM Serif Display",Georgia,serif}
+.g-box p{font:.92rem/1.55 Georgia,serif;color:#33333b}
+.g-h{margin:1.3rem 0 .55rem;font:400 1.25rem/1.2 "DM Serif Display",Georgia,serif;color:var(--ink)}
+.g-list{display:grid;gap:.5rem;margin:0 0 .9rem;padding-left:1.15rem;font-size:1rem;line-height:1.55}
+.g-list li::marker{color:var(--coral)}
+.g-list.sm{gap:.4rem;margin:0;font:.9rem/1.5 Georgia,serif;color:#33333b}
+.gazette sup{font-size:.68em;line-height:0}
+.gazette sup a{font-family:var(--f-mono);font-weight:700;color:var(--blue);text-decoration:none}
+.gazette sup a:hover{text-decoration:underline}
+.g-sources{margin-top:1.8rem;padding-top:1.1rem;border-top:4px double var(--ink)}
+.g-sources h5{margin-bottom:.6rem;font:400 1.3rem "DM Serif Display",Georgia,serif}
+.g-sources ol{display:grid;gap:.45rem;padding-left:1.4rem;font:.92rem/1.5 Georgia,serif;color:#33333b}
+.g-sources li{scroll-margin-top:110px}
+.g-sources li::marker{font-family:var(--f-mono);font-weight:700;color:var(--ink)}
+.g-sources a{font-family:var(--f-body);font-weight:700;color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.g-sources a:hover{background:var(--yellow-l)}
+.g-sources li:target{background:var(--yellow-l)}
+.g-note{margin-top:.7rem;font:600 .72rem var(--f-mono);color:var(--muted)}
+.g-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.4rem;padding-top:1rem;border-top:1.5px solid var(--ink);font:700 .7rem var(--f-mono);text-transform:uppercase}
+.gazette > .stamp{position:absolute;top:-18px;right:-14px;z-index:2;padding:.55rem .75rem .45rem;background:#fbf8f0;font-size:.82rem;color:var(--coral);transform:rotate(8deg)}
+.in > .stamp,.gazette.in > .stamp{animation-name:thump2}
+@keyframes thump2{from{opacity:0;transform:scale(2.3) rotate(20deg)}to{opacity:.92;transform:scale(1) rotate(8deg)}}
+
+.pending{max-width:720px;margin:0 auto;padding:3rem 2rem;text-align:center;background:transparent;border-style:dashed;box-shadow:none}
+.pending .stamp{margin-bottom:1.2rem}
+.pending h3{margin-bottom:.5rem}
+
+/* ---------- 11 Certifications : médailles ---------- */
+.certs{max-width:820px;margin:0 auto}
+.medal{text-align:center;padding:1.8rem 1.4rem 1.6rem}
+.m-hang{position:relative;width:110px;height:150px;margin:0 auto 1.1rem;transform-origin:50% 0}
+.medal:hover .m-hang{animation:swing 1.5s ease-in-out}
+@keyframes swing{20%{transform:rotate(13deg)}40%{transform:rotate(-9deg)}60%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
+.m-ribbon{position:absolute;left:50%;top:0;width:52px;height:74px;transform:translateX(-50%);border:var(--b);border-bottom:none;background:linear-gradient(90deg,var(--c1) 0 33%,#fff 33% 66%,var(--c1) 66%)}
+.m-disc{position:absolute;left:50%;bottom:0;display:grid;place-items:center;width:96px;height:96px;transform:translateX(-50%);border:var(--b);border-radius:50%;background:#ecebe6;color:var(--grey)}
+.m-disc::after{content:"";position:absolute;inset:8px;border:2px dashed #c4c2ba;border-radius:50%}
+.m-disc .ic{width:36px;height:36px}
+.medal small{display:block;font:700 .72rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.medal h4{margin:.3rem 0 .4rem}
+.medal p{font-size:.9rem}
+.medal .stamp{margin-top:1rem}
+
+/* ---------- 12 Lexique : fiches bristol ---------- */
+.lex-tools{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-bottom:2rem}
+.search{position:relative;flex:1 1 280px;max-width:400px}
+.search .ic{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{width:100%;padding:.85rem 1rem .85rem 2.75rem;border:var(--b);border-radius:12px;background:#fff;box-shadow:var(--sh-s);font:inherit;font-size:.95rem;color:var(--ink);outline:none;transition:box-shadow .2s}
+.search input:focus{box-shadow:4px 4px 0 var(--blue)}
+.lex-tools .filters{margin:0}
+.lex-count{margin-left:auto;font:700 1.3rem var(--f-hand);color:var(--coral)}
+.lex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.lex{overflow:hidden;background:#fff;border:var(--b);border-radius:6px;box-shadow:var(--sh-s);transform:rotate(var(--rot,0deg));transition:transform .3s var(--spring)}
+.lex:nth-child(3n+1){--rot:-.7deg} .lex:nth-child(3n+2){--rot:.6deg} .lex:nth-child(3n){--rot:-.25deg}
+.lex:hover{transform:rotate(0deg) translateY(-4px)}
+.lex-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.85rem 1.1rem .6rem;border-bottom:2px solid var(--coral)}
+.lex-top h4{font:800 1.08rem var(--f-head)}
+.lex p{padding:6px 1.1rem 12px;font-size:.92rem;line-height:28px;color:var(--ink-2);background:repeating-linear-gradient(transparent 0 27px,#d5e2ff 27px 28px);background-position:0 6px}
+.cat{flex:none;padding:.15rem .45rem;border:1.5px solid var(--ink);border-radius:5px;font:700 .62rem var(--f-mono);text-transform:uppercase;letter-spacing:.05em;background:var(--cc)}
+.cat-reseau{--cc:var(--sky)} .cat-systeme{--cc:var(--lilac)} .cat-support{--cc:var(--mint)} .cat-securite{--cc:var(--pink)}
+.lex-empty{padding:3rem 1rem;text-align:center;font:700 1.6rem var(--f-hand);color:var(--muted)}
+
+/* ---------- 13 Projet pro : prochains arrêts ---------- */
+.nextline{position:relative;padding-top:2.6rem}
+.nl-track{position:absolute;top:calc(2.6rem + 11px);left:12.5%;right:12.5%;height:14px;border:var(--b);border-radius:14px;background:repeating-linear-gradient(90deg,var(--rule) 0 10px,#fff 10px 18px);overflow:hidden}
+.nl-track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);transition:width 1.5s var(--ease) .3s}
+.nextline.in .nl-track i{width:33.4%}
+.nl-stops{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
+.nl-stop{position:relative;padding:0 .4rem;text-align:center}
+.nl-dot{display:block;position:relative;z-index:1;width:36px;height:36px;margin:0 auto 1.1rem;border:3.5px solid var(--ink);border-radius:50%;background:#fff}
+.done .nl-dot{background:var(--blue)}
+.here .nl-dot{background:var(--yellow);animation:ping 1.6s infinite}
+.end .nl-dot{background:var(--ink);box-shadow:inset 0 0 0 7px #fff}
+.nl-stop small{font:700 .74rem var(--f-mono);color:var(--muted)}
+.nl-stop b{display:block;margin:.3rem 0;font:800 1.12rem/1.2 var(--f-head)}
+.nl-stop p{font-size:.9rem;color:var(--ink-2)}
+.pin{position:absolute;top:-2.5rem;left:50%;translate:-50% 0;font:700 1.4rem var(--f-hand);color:var(--coral);white-space:nowrap;rotate:-4deg;animation:bob 2.2s ease-in-out infinite}
+.pin::after{content:"↓";margin-left:.25rem}
+
+/* ---------- 14 Contact : carte postale ---------- */
+.postcard{position:relative;display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden;background:#fffdf6;border:var(--b);border-radius:10px;box-shadow:var(--sh);transform:rotate(-.7deg)}
+.pc-msg{padding:2.2rem 2.4rem;border-right:2px solid var(--rule)}
+.pc-title{margin-bottom:1.2rem;font:700 2.6rem/1 var(--f-hand);color:var(--blue);transform:rotate(-2deg);transform-origin:left}
+.pc-field{display:block;margin-bottom:1.15rem}
+.pc-field span{display:block;font:700 .68rem var(--f-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.pc-field input,.pc-field textarea{width:100%;padding:.35rem 0;border:none;border-bottom:2px solid var(--ink);background:transparent;font:700 1.45rem/1.2 var(--f-hand);color:var(--ink);outline:none;transition:border-color .2s}
+.pc-field input:focus{border-color:var(--blue)}
+.pc-field textarea{min-height:170px;border-bottom:none;line-height:34px;resize:vertical;background:repeating-linear-gradient(transparent 0 32px,var(--rule) 32px 34px)}
+.pc-field ::placeholder{color:#b9b4a6}
+.pc-send{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:.4rem}
+.pc-send small{font-size:.82rem;color:var(--muted)}
+.pc-addr{position:relative;min-height:400px;padding:2rem 2.2rem}
+.pc-stamp{position:absolute;top:1.6rem;right:1.6rem;width:112px;height:140px;padding:9px;background:#fff;
+  -webkit-mask:radial-gradient(circle 5px,#0000 95%,#000) -7px -7px/14px 14px round,linear-gradient(#000 0 0) 7px 7px/calc(100% - 14px) calc(100% - 14px) no-repeat;
+  mask:radial-gradient(circle 5px,#0000 95%,#000) -7px -7px/14px 14px round,linear-gradient(#000 0 0) 7px 7px/calc(100% - 14px) calc(100% - 14px) no-repeat;
+  transform:rotate(4deg)}
+.pst-in{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;border:2px solid var(--ink);background:var(--coral);color:#fff}
+.pst-in b{font:800 2.3rem/1 var(--f-head)}
+.pst-in small{margin-top:.3rem;font:700 .56rem var(--f-mono);letter-spacing:.08em}
+.postmark{position:absolute;top:5.4rem;right:7.6rem;display:grid;place-items:center;width:98px;height:98px;border:2.5px solid rgba(24,24,31,.55);border-radius:50%;text-align:center;font:700 .66rem/1.35 var(--f-mono);color:rgba(24,24,31,.6);transform:rotate(-14deg)}
+.postmark::after{content:"";position:absolute;left:80%;top:28%;width:120px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3Cg fill='none' stroke='%2318181f' stroke-opacity='.5' stroke-width='2.4'%3E%3Cpath d='M0 6q10-6 20 0t20 0 20 0 20 0 20 0 20 0'/%3E%3Cpath d='M0 20q10-6 20 0t20 0 20 0 20 0 20 0 20 0'/%3E%3Cpath d='M0 34q10-6 20 0t20 0 20 0 20 0 20 0 20 0'/%3E%3C/g%3E%3C/svg%3E") no-repeat}
+.pc-lines{margin-top:12.5rem}
+.pc-to{font:700 1.55rem var(--f-hand);color:var(--coral)}
+.pc-line{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem 0;border-bottom:2px solid var(--rule);font-weight:700}
+.pc-line a{text-decoration:none;word-break:break-all}
+.pc-line a:hover{color:var(--blue)}
+.copy{flex:none;display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--ink);border-radius:9px;background:#fff;transition:transform .2s var(--spring),background-color .2s}
+.copy:hover{transform:rotate(-8deg) scale(1.08);background:var(--yellow)}
+
+/* ---------- Pied de page & divers ---------- */
+footer{padding:2.4rem 0 3rem;border-top:2.5px solid var(--ink)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;font-size:.92rem}
+.foot .hand{font-size:1.4rem;color:var(--coral)}
+.foot a{font-weight:700;text-decoration:none}
+.foot a:hover{color:var(--blue)}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:80;display:grid;place-items:center;width:52px;height:52px;border:var(--b);border-radius:14px;background:var(--yellow);box-shadow:var(--sh-s);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s var(--spring)}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px) rotate(-6deg)}
+.toast{position:fixed;left:50%;bottom:26px;z-index:300;padding:.75rem 1.15rem;border:var(--b);border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:.92rem;transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:all .35s var(--spring)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ---------- Fenêtre de détail ---------- */
+dialog#modal{width:calc(100% - 32px);max-width:700px;margin:auto;padding:0;border:none;background:transparent;color:var(--ink);overflow:visible}
+dialog#modal::backdrop{background:rgba(24,24,31,.55)}
+dialog#modal[open]::backdrop{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}}
+.modal-card{position:relative;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:auto;padding:2.2rem;background:#fff;border:var(--b);border-radius:18px;box-shadow:9px 9px 0 var(--ink)}
+dialog#modal[open] .modal-card{animation:modalIn .45s var(--spring)}
+dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
+@keyframes modalIn{from{opacity:0;transform:translateY(30px) rotate(-2deg) scale(.95)}}
+@keyframes modalOut{to{opacity:0;transform:translateY(14px) scale(.97)}}
+.modal-close{position:absolute;top:1rem;right:1rem;display:grid;place-items:center;width:40px;height:40px;border:var(--b);border-radius:10px;background:#fff;transition:transform .25s var(--spring),background-color .2s}
+.modal-close:hover{transform:rotate(90deg);background:var(--yellow)}
+.m-head{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.modal-card h3{padding-right:2.6rem;font:800 clamp(1.4rem,3vw,1.9rem)/1.15 var(--f-head);letter-spacing:-.02em}
+.m-sub{margin-top:.3rem;color:var(--ink-2)}
+.m-meta{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:1rem 0 1.2rem;font:600 .78rem var(--f-mono);color:var(--muted)}
+.m-meta span{display:inline-flex;align-items:center;gap:.4rem}
+.modal-card h5{margin:1.5rem 0 .6rem;font:700 1.45rem/1 var(--f-hand);color:var(--blue)}
+.m-desc{color:var(--ink-2)}
+.m-steps{list-style:none;counter-reset:s;display:grid;gap:.55rem}
+.m-steps li{display:flex;align-items:flex-start;gap:.8rem;color:var(--ink-2);counter-increment:s;animation:popIn .45s var(--ease) both;animation-delay:calc(var(--i)*70ms + .15s)}
+.m-steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);font:800 .8rem var(--f-head);color:var(--ink)}
+.m-comp{list-style:none;display:grid;gap:.4rem;font-size:.92rem;color:var(--ink-2)}
+.m-comp b{margin-right:.5rem;font-family:var(--f-mono);color:var(--ink)}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:1240px){
+  .nav-links{display:none}
+}
+@media (max-width:1100px){
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .r-grid,.c-grid,.lex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:960px){
+  .hero{padding-top:110px}
+  .hero-grid{grid-template-columns:1fr;gap:1rem}
+  .badge-zone{margin-top:1.5rem;height:600px;--strap:110px}
+  .pull-hint{right:auto;left:calc(50% + 26px);top:18px;align-items:flex-start;transform:rotate(6deg)}
+  .pull-hint svg{transform:none}
+  .metro-grid,.bts,.cv-box,.g-cols,.postcard,.school,.school-2{grid-template-columns:1fr}
+  .e5-legend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metro-aside{position:static}
+  .g3,.blocs,.soft,.legend-cols,.doc-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doc-info{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doc-info div:nth-child(3){border-left:none}
+  .doc-info div:nth-child(n+3){border-top:2px solid var(--ink)}
+  .pc-msg{border-right:none;border-bottom:2px solid var(--rule)}
+  .nl-stops{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.6rem}
+  .nl-track{display:none}
+}
+@media (max-width:680px){
+  .container{padding:0 16px}
+  .section{padding:84px 0}
+  .nav-cta{display:none}
+  .menu ol{columns:1}
+  .e5-legend-grid{grid-template-columns:1fr}
+  .t-wrap{overflow:visible;border:none;border-radius:0}
+  .e5{min-width:0;table-layout:auto}
+  .e5 colgroup,.e5 thead,.e5 tfoot{display:none}
+  .e5,.e5 tbody,.e5 tr,.e5 td{display:block;width:100%}
+  .e5 td+td{border-left:none}
+  .e5 tr.grp td{padding:1.3rem 0 .6rem;background:none;border:none}
+  .e5 tbody tr:not(.grp){margin-bottom:.9rem;border:2px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:var(--sh-s)}
+  .e5 tbody tr:not(.grp) td{padding:.65rem .9rem;background:#fff!important}
+  .e5 td.t-c:empty{display:none}
+  .e5 td[data-label]{display:flex;align-items:center;gap:.7rem;text-align:left}
+  .e5 td[data-label]::before{content:attr(data-label);flex:1;font:600 .8rem/1.3 var(--f-body);color:var(--ink-2)}
+  .e5 td[data-label] small{margin:0;justify-content:flex-end}
+  .e5 .t-per span{text-align:right}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis{gap:1rem}
+  .kpi{padding:1.2rem 1rem}
+  .kpi b{font-size:2.1rem}
+  .kpi p{font-size:.86rem}
+  .id-card .kv div{flex-direction:column;gap:0}
+  .id-card .kv dd{text-align:left}
+  .note-it{flex:1 1 90px;min-height:112px;padding:.85rem .7rem}
+  .note-it b{font-size:2.5rem}
+  .note-it span{font-size:1.02rem}
+  .g2,.g3,.blocs,.soft,.r-grid,.c-grid,.lex-grid,.sheet-groups,.legend-cols,.doc-legend,.nl-stops{grid-template-columns:1fr}
+  .sheet{padding:1.5rem 1.3rem}
+  .sheet h3{padding-right:0;margin-top:2.4rem}
+  .sheet .stamp.big{top:1.2rem;right:auto;left:1.3rem}
+  .f-body{padding:10px}
+  .doc{padding:1.4rem 1.1rem}
+  .gazette{padding:1.6rem 1.3rem;transform:none}
+  .gazette > .stamp{position:static;display:inline-block;margin-bottom:1rem}
+  .postcard{transform:none}
+  .pc-msg,.pc-addr{padding:1.6rem 1.3rem}
+  .pc-lines{margin-top:11rem}
+  .postmark{right:auto;left:1.2rem}
+  .postmark::after{display:none}
+  .nl-stop{display:grid;grid-template-columns:36px 1fr;gap:0 1rem;text-align:left;padding:0}
+  .nl-dot{grid-row:span 3;margin:0}
+  .pin{position:static;translate:none;grid-column:2;margin-bottom:.2rem}
+  .lex-count{margin-left:0}
+  .lid{aspect-ratio:auto;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:.65rem;padding:1.4rem 1rem;border-radius:18px 18px 6px 6px}
+  .lid .logo-lid{display:none}
+  .sticker{position:relative;left:auto!important;top:auto!important;font-size:.82rem;cursor:default}
+  .modal-card{padding:1.6rem 1.3rem}
+  .tape-track span{font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal,.h-anim{opacity:1;translate:none}
+}
+
+/* Impression : uniquement le tableau de synthèse */
+@media print{
+  body.print-synthese{background:#fff}
+  @page{size:A4 landscape;margin:8mm}
+  body.print-synthese{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.print-synthese > *:not(main),body.print-synthese main > *:not(#synthese),body.print-synthese #synthese .sh,body.print-synthese #synthese .lead,body.print-synthese #printTable{display:none!important}
+  body.print-synthese .e5-legend{break-before:page}
+  body.print-synthese .section{padding:0}
+  body.print-synthese .container{max-width:none;padding:0}
+  body.print-synthese .doc{box-shadow:none;border:none;padding:0}
+  body.print-synthese .t-wrap{overflow:visible;border-radius:0}
+  body.print-synthese .e5{min-width:0;font-size:7.5pt}
+  body.print-synthese .e5 th,body.print-synthese .e5 td{border:1px solid #888;padding:4px 5px}
+  body.print-synthese .reveal{opacity:1;translate:none}
+}
+</style>
+<noscript><style>.reveal,.h-anim{opacity:1!important;translate:none!important}</style></noscript>
+</head>
 <body>
 
-<header>
-    <h1>Portfolio de Lugane Luciathe</h1>
-    <p>Étudiant en BTS SIO option SISR à H3 Hitema</p>
+<!-- Icônes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M5 16v-3h14v3M12 8v5"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+</svg>
+
+<!-- Navigation -->
+<header class="nav" id="nav">
+  <div class="container nav-in">
+    <a href="#accueil" class="logo" aria-label="Retour en haut"><span class="logo-box">L</span>Lugane</a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <span class="nav-mark" aria-hidden="true"></span>
+      <a href="#parcours">Parcours</a>
+      <a href="#bts">BTS SIO</a>
+      <a href="#ecole">École</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#competences">Compétences</a>
+      <a href="#veille">Veille</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-act">
+      <a class="btn yellow sm nav-cta" href="#contact">Me contacter</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le sommaire"><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 
-<nav>
-    <a href="index.html">Accueil</a>
-    <a href="#presentation">Présentation</a>
-    <a href="#cv">CV</a>
-    <a href="#stage">Stage</a>
-    <a href="pages/projets.html">Projets</a>
-    <a href="pages/competences.html">Compétences</a>
-    <a href="pages/contact.html">Contact</a>
-</nav>
+<div class="menu" id="menu" inert>
+  <ol>
+    <li><a href="#parcours"><small>01</small><span>Parcours</span></a></li>
+    <li><a href="#bts"><small>02</small><span>Le BTS SIO</span></a></li>
+    <li><a href="#experiences"><small>03</small><span>Expériences</span></a></li>
+    <li><a href="#cv"><small>04</small><span>CV</span></a></li>
+    <li><a href="#entreprise"><small>05</small><span>Mon entreprise</span></a></li>
+    <li><a href="#ecole"><small>06</small><span>Mon école</span></a></li>
+    <li><a href="#realisations"><small>07</small><span>Réalisations E5</span></a></li>
+    <li><a href="#synthese"><small>08</small><span>Tableau de synthèse</span></a></li>
+    <li><a href="#competences"><small>09</small><span>Compétences</span></a></li>
+    <li><a href="#e6"><small>10</small><span>Épreuve E6</span></a></li>
+    <li><a href="#veille"><small>11</small><span>Veille</span></a></li>
+    <li><a href="#certifications"><small>12</small><span>Certifications</span></a></li>
+    <li><a href="#lexique"><small>13</small><span>Lexique</span></a></li>
+    <li><a href="#projet"><small>14</small><span>Projet pro</span></a></li>
+    <li><a href="#contact"><small>15</small><span>Contact</span></a></li>
+  </ol>
+</div>
 
 <main>
 
-<section id="presentation">
-    <h2>Présentation</h2>
-    <p>
-        Bonjour, je m’appelle Lugane Luciathe. Je suis étudiant en BTS SIO option SISR
-        à H3 Hitema. Je m’intéresse principalement aux réseaux, à la cybersécurité
-        et à l’administration des systèmes informatiques.
-    </p>
-    <p>
-        Ce portfolio me permet de présenter mon parcours, mes compétences,
-        mes projets réalisés en formation ainsi que mes expériences professionnelles.
-    </p>
+<!-- ================= ACCUEIL ================= -->
+<section class="hero" id="accueil">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="dispo h-anim" style="--d:0"><i></i>Disponible tout de suite</span>
+      <p class="hello h-anim" style="--d:1">Bonjour <span class="wave">👋</span> je suis</p>
+      <h1 class="h-anim" style="--d:2"><span class="mark">Lugane</span><br>Luciathe.</h1>
+      <p class="intro h-anim" style="--d:3">Étudiant en <strong>BTS SIO option SISR</strong> à H3 Hitema, à Paris. Je cherche une entreprise pour mon <span class="hl">alternance</span> : 3 jours chez vous, 2 jours à l’école.</p>
+      <div class="cta h-anim" style="--d:4">
+        <a class="btn yellow" href="#contact">Me proposer une alternance <svg class="ic mv"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="CV_Lugane_LUCIATHE_2026.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-eye"/></svg>Voir mon CV</a>
+        <a class="btn blue" href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      </div>
+      <div class="notes h-anim" style="--d:5">
+        <div class="note-it n1"><span class="tape-bit"></span><b data-count="4">4</b><span>expériences en entreprise</span></div>
+        <div class="note-it n3"><span class="tape-bit"></span><b data-count="3">3</b><span>ans de Bac Pro réseaux</span></div>
+      </div>
+    </div>
+
+    <div class="badge-zone h-anim" style="--d:2">
+      <div class="badge-wrap" id="badgeWrap">
+        <div class="badge-rig" id="badgeRig">
+          <span class="hook"></span>
+          <div class="strap"><span>LUGANE · BTS SIO SISR · LUGANE · BTS SIO SISR · LUGANE · BTS SIO SISR ·</span></div>
+          <div class="clip"></div>
+          <div class="badge" id="badge" aria-label="Badge de Lugane Luciathe, technicien informatique, BTS SIO SISR, disponible">
+            <span class="b-slot"></span>
+            <div class="b-head"><span>PASS · INFO</span><span>SISR</span></div>
+            <!-- Pour mettre une photo : remplacez <span>LL</span> par <img src="photo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"> -->
+            <div class="b-photo"><span>LL</span></div>
+            <div class="b-name">Lugane<b>LUCIATHE</b></div>
+            <div class="b-role">Étudiant en BTS SIO</div>
+            <dl class="b-info">
+              <div><dt>Option</dt><dd>SISR</dd></div>
+              <div><dt>Promo</dt><dd>2027</dd></div>
+              <div><dt>Statut</dt><dd class="ok">Dispo</dd></div>
+            </dl>
+            <div class="b-code"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pull-hint" id="pullHint" aria-hidden="true">
+        <span>attrapez-le</span>
+        <svg viewBox="0 0 64 46"><path d="M58 4C48 4 30 8 14 30"/><path d="M14 30l1-12M14 30l11-4"/></svg>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="card">
-    <h2>Objectif</h2>
-    <p>
-        Mon objectif est de développer mes compétences en réseau et cybersécurité
-        afin de progresser dans le domaine de l’informatique et préparer mon avenir professionnel.
-    </p>
+<div class="tape" aria-hidden="true">
+  <div class="tape-track">
+    <span>Support utilisateurs</span><span>Déploiement de postes</span><span>PowerShell</span><span>Linux Debian</span><span>Réseaux</span><span>Gestion des comptes</span><span>Maintenance matérielle</span><span>Sécurité des postes</span>
+    <span>Support utilisateurs</span><span>Déploiement de postes</span><span>PowerShell</span><span>Linux Debian</span><span>Réseaux</span><span>Gestion des comptes</span><span>Maintenance matérielle</span><span>Sécurité des postes</span>
+  </div>
+</div>
+
+<!-- ================= 01 PARCOURS ================= -->
+<section class="section" id="parcours" data-nav="parcours">
+  <div class="container">
+    <header class="sh reveal"><span class="sn">01</span><h2>Mon parcours<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">formation &amp; expériences</span></header>
+    <div class="metro-grid">
+      <div class="metro-aside reveal">
+        <p>Un Bac Pro réseaux, quatre passages en entreprise et un BTS SIO. Montez à bord, le train avance quand vous descendez la page.</p>
+        <div class="ticket">
+          <div class="tk-top"><b>TICKET</b><span>LIGNE SISR</span></div>
+          <div class="tk-route">
+            <div><small>Départ</small><b>Cachan</b><span>2021</span></div>
+            <span class="tk-arrow">→</span>
+            <div><small>Direction</small><b>Alternance</b><span>2e année</span></div>
+          </div>
+          <div class="tk-foot">Valable sur toute la ligne · non remboursable</div>
+        </div>
+      </div>
+
+      <div class="metro" id="metro">
+        <div class="m-line"><div class="m-fill"></div></div>
+        <svg class="train" viewBox="0 0 30 50" aria-hidden="true"><rect x="2" y="2" width="26" height="46" rx="9" fill="#fff" stroke="#18181f" stroke-width="2.5"/><rect x="6" y="9" width="7" height="8" rx="2" fill="#a9d6ff" stroke="#18181f" stroke-width="1.8"/><rect x="17" y="9" width="7" height="8" rx="2" fill="#a9d6ff" stroke="#18181f" stroke-width="1.8"/><rect x="6" y="28" width="18" height="11" rx="3" fill="#3b5bfd" stroke="#18181f" stroke-width="1.8"/><circle cx="9" cy="44" r="1.8" fill="#ffd23f"/><circle cx="21" cy="44" r="1.8" fill="#ffd23f"/></svg>
+
+        <div class="stop reveal"><div class="card st-card">
+          <div class="st-meta"><span class="when">2021 – 2022</span><span class="kind k-school">École</span></div>
+          <h3>Brevet des collèges</h3><p class="where">Collège Victor Hugo, Cachan</p>
+        </div></div>
+
+        <div class="stop reveal"><div class="card st-card">
+          <div class="st-meta"><span class="when">2022 – 2025</span><span class="kind k-school">École</span></div>
+          <h3>Bac Pro Systèmes numériques</h3><p class="where">Lycée de Cachan</p>
+          <p>Option réseaux informatiques et systèmes communicants (RISC) : mes premières bases en réseaux et en systèmes.</p>
+        </div></div>
+
+        <div class="stop reveal"><div class="card st-card">
+          <div class="st-meta"><span class="when">Mai – juin 2023</span><span class="kind k-stage">Stage</span></div>
+          <h3>Technicien informatique</h3><p class="where">INFODIS IT, Roissy-en-France (95)</p>
+          <p>Contrôle, test et masterisation de matériel, configuration de smartphones.</p>
+        </div></div>
+
+        <div class="stop reveal"><div class="card st-card">
+          <div class="st-meta"><span class="when">Mars – mai 2024</span><span class="kind k-stage">Stage</span></div>
+          <h3>Technicien informatique</h3><p class="where">Groupe Pasteur Mutualité, Paris (75)</p>
+          <p>Support sur site, enrôlement d’iPhone et d’iPad, réparation de PC portables.</p>
+        </div></div>
+
+        <div class="stop reveal"><div class="card st-card">
+          <div class="st-meta"><span class="when">Déc. 2024 – janv. 2025</span><span class="kind k-stage">Stage</span></div>
+          <h3>Technicien informatique</h3><p class="where">KONECTA, Gennevilliers (92)</p>
+          <p>Assistance aux utilisateurs, déploiement de postes, gestion des comptes et des droits.</p>
+        </div></div>
+
+        <div class="stop reveal"><div class="card st-card">
+          <div class="st-meta"><span class="when">2025 – 2027</span><span class="kind k-school">École</span></div>
+          <h3>BTS SIO option SISR</h3><p class="where">H3 Hitema, Paris</p>
+          <p>Services informatiques aux organisations, spécialité infrastructures, systèmes et réseaux.</p>
+        </div></div>
+
+        <div class="stop reveal"><div class="card st-card">
+          <div class="st-meta"><span class="when">Oct. 2025 – janv. 2026</span><span class="kind k-alt">Alternance</span></div>
+          <h3>Technicien informatique</h3><p class="where">ESPCI Paris, Paris 5e</p>
+          <p>Déploiement de postes, correctifs de sécurité sur 100 postes avec PowerShell, maintenance matérielle.</p>
+        </div></div>
+
+        <div class="stop next reveal"><div class="card st-card">
+          <div class="st-meta"><span class="when">Prochain arrêt</span><span class="kind k-next">À trouver</span></div>
+          <h3>Votre entreprise ?</h3><p class="where">Alternance pour ma 2e année de BTS</p>
+          <p>Rythme 3 jours en entreprise, 2 jours à l’école. <a href="#contact" style="font-weight:700;color:var(--blue)">On en parle ?</a></p>
+        </div></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="cv" class="card">
-    <h2>Mon CV</h2>
-    <p>Vous pouvez télécharger mon CV en cliquant sur le bouton ci-dessous.</p>
-   <a href="CV%20LUCIATHE%20Lugane%202026.pdf" download class="btn">📄 Télécharger mon CV</a>
+<!-- ================= 02 BTS SIO ================= -->
+<section class="section" id="bts" data-nav="bts">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--coral)"><span class="sn">02</span><h2>Le BTS SIO<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">la formation</span></header>
+    <div class="bts">
+      <div class="card bts-intro reveal">
+        <h3>Services Informatiques aux Organisations</h3>
+        <p>Un diplôme <strong>Bac+2</strong> en deux ans, pour devenir technicien informatique en entreprise : installer, administrer et sécuriser les services informatiques, ou développer des applications.</p>
+        <p>Je le prépare à <strong>H3 Hitema</strong>, au rythme de l’alternance (3 jours en entreprise, 2 jours à l’école). En ce moment, je cherche mon entreprise d’accueil.</p>
+        <a class="btn sm" href="#ecole" style="margin-top:1.3rem">Découvrir l’école <svg class="ic mv"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="grid">
+        <article class="card opt mine lift reveal" style="--i:1">
+          <div class="opt-top"><span class="opt-code">SISR</span><span class="stamp red">Mon option</span></div>
+          <h4>Solutions d’Infrastructure, Systèmes et Réseaux</h4>
+          <p>Les réseaux, les serveurs, les postes de travail et le support aux utilisateurs.</p>
+          <ul class="checks">
+            <li>Adressage, routage, VLAN</li>
+            <li>Serveurs Windows et Linux, services réseau</li>
+            <li>Virtualisation, sauvegarde, supervision</li>
+            <li>Sécurité des infrastructures</li>
+          </ul>
+        </article>
+        <article class="card opt other reveal" style="--i:2">
+          <div class="opt-top"><span class="opt-code">SLAM</span></div>
+          <h4>Solutions Logicielles et Applications Métiers</h4>
+          <p>L’autre option : développement d’applications et bases de données.</p>
+        </article>
+      </div>
+    </div>
+    <div class="blocs">
+      <div class="card bloc lift reveal" style="--i:0"><span class="n">1</span><div><h4>Support et mise à disposition de services informatiques</h4><small>Épreuve E5</small></div></div>
+      <div class="card bloc lift reveal" style="--i:1"><span class="n">2</span><div><h4>Administration des systèmes et des réseaux</h4><small>Épreuve E6 · option SISR</small></div></div>
+      <div class="card bloc lift reveal" style="--i:2"><span class="n">3</span><div><h4>Cybersécurité des services informatiques</h4><small>Bloc 3</small></div></div>
+    </div>
+  </div>
 </section>
 
-<section id="stage" class="card">
-    <h2>Stage</h2>
-    <p>
-        Dans cette partie, je présenterai mes expériences en milieu professionnel,
-        notamment les stages effectués dans le cadre de ma formation.
-    </p>
-    <p>
-        Ces stages me permettent de découvrir le fonctionnement d’une entreprise,
-        de mettre en pratique mes connaissances et de développer mes compétences techniques.
-    </p>
+<!-- ================= 03 EXPÉRIENCES ================= -->
+<section class="section" id="experiences" data-nav="experiences">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--green)"><span class="sn">03</span><h2>Mes expériences<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">en entreprise</span></header>
+    <p class="lead reveal">Une alternance et trois stages, toujours côté technique : support aux utilisateurs, postes de travail, comptes et droits. Sélectionnez un onglet pour le détail.</p>
+
+    <div class="folder reveal">
+      <div class="f-tabs" role="tablist" aria-label="Expériences professionnelles">
+        <button class="f-tab active" role="tab" aria-selected="true" aria-controls="f-espci" id="t-espci" style="--fc:var(--yellow)" data-c="yellow"><b>ESPCI Paris</b><small>Alternance · 2025-26</small></button>
+        <button class="f-tab" role="tab" aria-selected="false" aria-controls="f-konecta" id="t-konecta" tabindex="-1" style="--fc:var(--sky)" data-c="sky"><b>KONECTA</b><small>Stage · 2024-25</small></button>
+        <button class="f-tab" role="tab" aria-selected="false" aria-controls="f-gpm" id="t-gpm" tabindex="-1" style="--fc:var(--pink)" data-c="pink"><b>Groupe Pasteur Mutualité</b><small>Stage · 2024</small></button>
+        <button class="f-tab" role="tab" aria-selected="false" aria-controls="f-infodis" id="t-infodis" tabindex="-1" style="--fc:var(--mint)" data-c="mint"><b>INFODIS IT</b><small>Stage · 2023</small></button>
+      </div>
+      <div class="f-body" style="--fc:var(--yellow)">
+        <article class="sheet" id="f-espci" role="tabpanel" aria-labelledby="t-espci">
+          <span class="stamp big">Alternance</span>
+          <h3>Technicien informatique <span>chez ESPCI Paris</span></h3>
+          <div class="sheet-meta"><span><svg class="ic"><use href="#i-cal"/></svg>Octobre 2025 – janvier 2026</span><span><svg class="ic"><use href="#i-pin"/></svg>Paris 5e</span></div>
+          <div class="sheet-groups one"><div><h4>Ce que j’y faisais</h4><ul class="checks">
+            <li>Déployer et configurer les postes de travail des nouveaux utilisateurs</li>
+            <li>Installer les mises à jour et correctifs de sécurité avec un script PowerShell, sur 100 postes</li>
+            <li>Remettre en état les anciens postes : remplacement du disque dur, de la RAM ou de la pile</li>
+            <li>Cloner les systèmes pour préparer les postes plus vite</li>
+          </ul></div></div>
+        </article>
+
+        <article class="sheet" id="f-konecta" role="tabpanel" aria-labelledby="t-konecta" hidden>
+          <span class="stamp big">Stage</span>
+          <h3>Technicien informatique <span>chez KONECTA</span></h3>
+          <div class="sheet-meta"><span><svg class="ic"><use href="#i-cal"/></svg>Décembre 2024 – janvier 2025</span><span><svg class="ic"><use href="#i-pin"/></svg>Gennevilliers (92)</span></div>
+          <div class="sheet-groups">
+            <div><h4>Assistance</h4><ul class="checks">
+              <li>Répondre aux demandes des utilisateurs : incidents, pannes, soucis logiciels ou matériels</li>
+              <li>Diagnostiquer et dépanner</li>
+            </ul></div>
+            <div><h4>Installation</h4><ul class="checks">
+              <li>Déployer postes, logiciels, imprimantes, téléphones et UC</li>
+              <li>Installer les mises à jour et correctifs de sécurité</li>
+              <li>Paramétrer les comptes et l’accès aux ressources</li>
+            </ul></div>
+            <div><h4>Maintenance</h4><ul class="checks">
+              <li>Surveiller l’état des systèmes pour anticiper les pannes</li>
+              <li>Tester les sauvegardes pour garantir la continuité de service</li>
+            </ul></div>
+            <div><h4>Droits et accès</h4><ul class="checks">
+              <li>Créer, modifier ou supprimer des comptes utilisateurs</li>
+              <li>Attribuer les permissions selon les besoins et les règles de sécurité</li>
+            </ul></div>
+          </div>
+        </article>
+
+        <article class="sheet" id="f-gpm" role="tabpanel" aria-labelledby="t-gpm" hidden>
+          <span class="stamp big">Stage</span>
+          <h3>Technicien informatique <span>chez Groupe Pasteur Mutualité</span></h3>
+          <div class="sheet-meta"><span><svg class="ic"><use href="#i-cal"/></svg>Mars – mai 2024</span><span><svg class="ic"><use href="#i-pin"/></svg>Paris (75)</span></div>
+          <div class="sheet-groups">
+            <div><h4>Support et postes</h4><ul class="checks">
+              <li>Aider les utilisateurs directement dans le bâtiment</li>
+              <li>Installer Windows depuis une clé USB</li>
+              <li>Supprimer des profils utilisateurs</li>
+              <li>Enrôler des iPad et des iPhone en suivant la procédure</li>
+            </ul></div>
+            <div><h4>Matériel</h4><ul class="checks">
+              <li>Démonter un PC portable pour changer l’écran, le clavier et les boutons du pavé tactile</li>
+              <li>Tester claviers, souris et écrans</li>
+              <li>Trier le matériel de la réserve</li>
+            </ul></div>
+          </div>
+        </article>
+
+        <article class="sheet" id="f-infodis" role="tabpanel" aria-labelledby="t-infodis" hidden>
+          <span class="stamp big">Stage</span>
+          <h3>Technicien informatique <span>chez INFODIS IT</span></h3>
+          <div class="sheet-meta"><span><svg class="ic"><use href="#i-cal"/></svg>Mai – juin 2023</span><span><svg class="ic"><use href="#i-pin"/></svg>Roissy-en-France (95)</span></div>
+          <div class="sheet-groups">
+            <div><h4>Contrôle et remise à neuf</h4><ul class="checks">
+              <li>Trier les périphériques retournés par les clients</li>
+              <li>Contrôler PC portables, écrans et imprimantes</li>
+              <li>Tester, masteriser et nettoyer des PC portables HP</li>
+            </ul></div>
+            <div><h4>Configuration</h4><ul class="checks">
+              <li>Configurer des smartphones Samsung (A10, A13, A20, A21s)</li>
+              <li>Retirer disques durs et barrettes de RAM, effacer les disques</li>
+            </ul></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 CV ================= -->
+<section class="section" id="cv" data-nav="experiences">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--orange)"><span class="sn">04</span><h2>Mon CV<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2></header>
+    <div class="cv-box">
+      <div class="reveal">
+        <h3>Tout tient sur une page.</h3>
+        <p class="hand">(format PDF, une page)</p>
+        <p style="margin-top:.8rem;color:var(--ink-2);font-size:1.06rem">Formation, expériences, compétences : la version PDF de ce portfolio, à lire en ligne ou à garder.</p>
+        <div class="cv-actions">
+          <a class="btn yellow" href="CV_Lugane_LUCIATHE_2026.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-eye"/></svg>Lire mon CV</a>
+          <a class="btn" href="CV_Lugane_LUCIATHE_2026.pdf" download><svg class="ic"><use href="#i-download"/></svg>Télécharger</a>
+        </div>
+      </div>
+      <a class="paper reveal" style="--i:1" href="CV_Lugane_LUCIATHE_2026.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le CV en PDF">
+        <span class="tape-bit"></span>
+        <div class="nm">Lugane LUCIATHE</div>
+        <div class="rl"></div>
+        <div class="cols">
+          <div class="side"><div class="sk h"></div><div class="sk"></div><div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk h" style="margin-top:10px"></div><div class="sk"></div><div class="sk" style="width:60%"></div><div class="sk h" style="margin-top:10px"></div><div class="sk"></div><div class="sk"></div></div>
+          <div><div class="sk d" style="width:85%;margin:0 auto 9px"></div><div class="sk d"></div><div class="sk"></div><div class="sk"></div><div class="sk" style="width:80%"></div><div class="sk d" style="margin-top:10px"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk d" style="margin-top:10px"></div><div class="sk"></div><div class="sk" style="width:90%"></div></div>
+        </div>
+        <span class="open">ouvrir ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 ENTREPRISE & ÉCOLE ================= -->
+<section class="section" id="entreprise" data-nav="experiences">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--blue)"><span class="sn">05</span><h2>Mon entreprise<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">dernière alternance</span></header>
+    <div class="grid g2">
+      <article class="card org lift reveal" style="--i:0">
+        <svg class="doodle flask" viewBox="0 0 80 90" aria-hidden="true">
+          <path class="liquid" d="M19.3 60Q30 55 40 60T60.7 60L68 76a6 6 0 0 1-5 8H17a6 6 0 0 1-5-8Z"/>
+          <circle class="bub b1" cx="34" cy="74" r="3"/><circle class="bub b2" cx="46" cy="77" r="2.3"/><circle class="bub b3" cx="40" cy="70" r="1.8"/>
+          <path class="glass" d="M29 6h22M33 6v24L12 76a6 6 0 0 0 5 8h46a6 6 0 0 0 5-8L47 30V6"/>
+        </svg>
+        <small class="lbl">Ma dernière alternance</small>
+        <h3>ESPCI Paris</h3>
+        <p>École d’ingénieurs et centre de recherche en physique, chimie et biologie, au cœur du 5e arrondissement. J’y ai été technicien informatique pendant ma 1re année de BTS.</p>
+        <dl class="kv">
+          <div><dt>Poste</dt><dd>Technicien informatique</dd></div>
+          <div><dt>Période</dt><dd>Oct. 2025 – janv. 2026</dd></div>
+          <div><dt>Lieu</dt><dd>Paris 5e</dd></div>
+        </dl>
+      </article>
+      <div class="postit reveal" style="--i:1">
+        <span class="tape-bit"></span>
+        <h3>Et ma prochaine entreprise ?</h3>
+        <p>Pour l’instant, la place est libre. Je cherche une alternance pour ma 2e année de BTS SIO SISR, et je peux commencer tout de suite.</p>
+        <a class="btn" href="#contact">C’est peut-être vous <svg class="ic mv"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 MON ÉCOLE ================= -->
+<section class="section" id="ecole" data-nav="ecole">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--green)"><span class="sn">06</span><h2>Mon école<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">H3 Hitema</span></header>
+    <p class="lead reveal">H3 Hitema est une école d’informatique tournée vers l’alternance, du Bac+2 au Bac+5. J’y prépare le BTS SIO option SISR depuis 2025.</p>
+
+    <div class="school">
+      <article class="card org id-card reveal">
+        <svg class="doodle cap" viewBox="0 0 92 84" aria-hidden="true">
+          <path class="base" d="M22 34v18c0 7 46 7 46 0V34L45 44Z"/>
+          <path class="top" d="M45 8l41 18-41 18L4 26Z"/>
+          <g class="tassel"><path d="M84 26v24"/><circle class="ts" cx="84" cy="54" r="4.5"/></g>
+        </svg>
+        <small class="lbl">Fiche d’identité</small>
+        <h3>H3 Hitema</h3>
+        <dl class="kv">
+          <div><dt>Domaine</dt><dd>Informatique, en alternance ou en initial</dd></div>
+          <div><dt>Niveaux</dt><dd>Bac+2 à Bac+5</dd></div>
+          <div><dt>Formations</dt><dd>BTS, titres pro, Bachelors, Mastères</dd></div>
+          <div><dt>Campus de Paris</dt><dd>34 bis rue du Cotentin, Paris 15e</dd></div>
+          <div><dt>Autre campus</dt><dd>Bordeaux-Mérignac</dd></div>
+          <div><dt>Alternance</dt><dd>100 % des étudiants accompagnés dans leur recherche</dd></div>
+        </dl>
+        <a class="btn sm" href="https://www.h3hitema.fr/" target="_blank" rel="noopener" style="margin-top:1.4rem">Site de l’école ↗</a>
+      </article>
+      <div class="kpis">
+        <div class="kpi reveal" style="--i:0;--bg:var(--yellow)"><b><span data-count="20">20</span> ans</b><p>d’expertise dans la formation informatique</p></div>
+        <div class="kpi reveal" style="--i:1;--bg:var(--sky)"><b>+<span data-count="300">300</span></b><p>étudiants accueillis chaque année</p></div>
+        <div class="kpi reveal" style="--i:2;--bg:var(--mint)"><b><span data-count="97">97</span> %</b><p>d’insertion professionnelle (promotion 2021)</p></div>
+        <div class="kpi reveal" style="--i:3;--bg:var(--pink)"><b><span data-count="600">600</span></b><p>entreprises partenaires à Paris et Bordeaux</p></div>
+      </div>
+    </div>
+
+    <h3 class="sub-h reveal">Le BTS SIO SISR à H3 Hitema <span class="hand">en chiffres</span></h3>
+    <div class="facts">
+      <div class="fact reveal" style="--i:0"><b>2 ans</b><p>de formation</p></div>
+      <div class="fact reveal" style="--i:1"><b><span data-count="1350">1 350</span> h</b><p>de cours</p></div>
+      <div class="fact reveal" style="--i:2"><b><span data-count="120">120</span></b><p>crédits ECTS</p></div>
+      <div class="fact reveal" style="--i:3"><b>~25</b><p>élèves par classe</p></div>
+      <div class="fact reveal" style="--i:4"><b>3 j / 2 j</b><p>entreprise / école</p></div>
+    </div>
+    <div class="school-2">
+      <article class="card chart-card reveal">
+        <h4>Taux de réussite au BTS SIO SISR</h4>
+        <p class="chart-sub">Après rattrapage, chiffres publiés par l’école</p>
+        <div class="bars" role="img" aria-label="Taux de réussite : 88 % en 2022, 67 % en 2023, 79 % en 2024">
+          <div class="bar" style="--v:88" title="Session 2022 : 88 % de réussite"><span class="bv">88 %</span><i></i><span class="bl">2022</span></div>
+          <div class="bar" style="--v:67" title="Session 2023 : 67 % de réussite"><span class="bv">67 %</span><i></i><span class="bl">2023</span></div>
+          <div class="bar" style="--v:79" title="Session 2024 : 79 % de réussite"><span class="bv">79 %</span><i></i><span class="bl">2024</span></div>
+        </div>
+      </article>
+      <article class="card prog-card reveal" style="--i:1">
+        <h4>Au programme</h4>
+        <div class="prog">
+          <div><h5>Enseignement général</h5><div class="chips"><span class="chip">Culture générale</span><span class="chip">Anglais</span><span class="chip">Maths pour l’informatique</span><span class="chip">Culture éco, juridique &amp; managériale</span></div></div>
+          <div><h5>Bloc 1 · Support et services</h5><div class="chips"><span class="chip">Patrimoine informatique</span><span class="chip">Incidents &amp; assistance</span><span class="chip">Mode projet</span><span class="chip">Mise à disposition de services</span></div></div>
+          <div><h5>Bloc 2 · Option SISR</h5><div class="chips"><span class="chip">Administration systèmes &amp; réseaux</span><span class="chip">Conception d’infrastructure</span><span class="chip">Exploitation &amp; supervision</span></div></div>
+          <div><h5>Bloc 3 · Cybersécurité</h5><div class="chips"><span class="chip">Cybersécurisation des services</span></div></div>
+        </div>
+        <p class="note-sm">Diplôme d’État · RNCP 40792 · aucun frais pour l’alternant (hors CVEC)</p>
+      </article>
+    </div>
+    <p class="src reveal">Sources : <a href="https://www.h3hitema.fr/" target="_blank" rel="noopener">h3hitema.fr</a> et la <a href="https://www.h3hitema.fr/formation/bts-sio-option-sisr/" target="_blank" rel="noopener">fiche BTS SIO option SISR</a>, consultées en novembre 2026.</p>
+  </div>
+</section>
+
+<!-- ================= 07 RÉALISATIONS ================= -->
+<section class="section" id="realisations" data-nav="realisations">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--coral)"><span class="sn">07</span><h2>Mes réalisations<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">épreuve E5</span></header>
+    <p class="lead reveal">Les réalisations que je présente pour l’épreuve E5. Cliquez sur une carte pour le détail. Les documents (rapports, captures, procédures) arrivent bientôt.</p>
+    <div class="filters reveal" id="realFilters" role="group" aria-label="Filtrer les réalisations">
+      <button class="active" data-filter="all" aria-pressed="true">Toutes</button>
+      <button data-filter="formation" aria-pressed="false">En formation</button>
+      <button data-filter="pro" aria-pressed="false">En entreprise</button>
+      <button data-filter="termine" aria-pressed="false">Terminées</button>
+      <button data-filter="encours" aria-pressed="false">En cours</button>
+    </div>
+    <div id="realWrap"></div>
+  </div>
+</section>
+
+<!-- ================= 07 TABLEAU DE SYNTHÈSE ================= -->
+<section class="section" id="synthese" data-nav="realisations">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--green)"><span class="sn">08</span><h2>Tableau de synthèse<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2></header>
+    <p class="lead reveal">Le tableau officiel de l’épreuve E5 (Annexe 6-1), rempli avec mes réalisations. Cliquez sur une réalisation pour son détail.</p>
+    <div class="card doc reveal">
+      <div class="doc-head">
+        <div>
+          <small>BTS Services informatiques aux organisations · Session 2027</small>
+          <h3>Tableau de synthèse des réalisations professionnelles</h3>
+        </div>
+        <button class="btn sm" id="printTable"><svg class="ic"><use href="#i-print"/></svg>Imprimer</button>
+      </div>
+      <dl class="doc-info">
+        <div><dt>Nom et prénom</dt><dd>LUCIATHE Lugane</dd></div>
+        <div><dt>N° candidat</dt><dd class="na">À compléter</dd></div>
+        <div><dt>Centre de formation</dt><dd>H3 Hitema</dd></div>
+        <div><dt>Option</dt><dd>☒ SISR &nbsp;&nbsp;☐ SLAM</dd></div>
+        <div class="wide"><dt>Adresse URL du portfolio</dt><dd><a href="https://lugane14.github.io/Monportofolio/" style="color:var(--blue)">https://lugane14.github.io/Monportofolio/</a></dd></div>
+      </dl>
+      <div class="t-wrap">
+        <table class="e5">
+          <colgroup><col class="c-a"><col class="c-b"><col span="6" class="c-comp"></colgroup>
+          <thead>
+            <tr id="synthCols">
+              <th scope="col">Réalisations professionnelles<small>Intitulé et documents associés</small></th>
+              <th scope="col" class="e5-per">Période<small>du JJ/MM/AA au JJ/MM/AA</small></th>
+            </tr>
+          </thead>
+          <tbody id="synthBody"></tbody>
+          <tfoot><tr id="synthFoot"></tr></tfoot>
+        </table>
+      </div>
+      <div class="e5-legend">
+        <h4>Les compétences du bloc 1 <span>✔ = sous-compétence couverte par au moins une réalisation</span></h4>
+        <div class="e5-legend-grid" id="synthLegend"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 COMPÉTENCES ================= -->
+<section class="section" id="competences" data-nav="competences">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--blue)"><span class="sn">09</span><h2>Compétences<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">bloc 1 du référentiel</span></header>
+    <p class="lead reveal">Les six compétences du bloc 1, avec les réalisations qui les prouvent.<br><span class="legend-dots"><span><i style="background:var(--mint)"></i>terminée</span><span><i style="background:var(--yellow)"></i>en cours</span><span><i style="background:#ececf0"></i>à venir</span></span></p>
+    <div class="c-grid" id="compGrid"></div>
+
+    <h3 class="sub-h reveal">Outils et technologies</h3>
+    <div class="lvl-legend reveal">
+      <span><i class="lv" data-l="3" aria-hidden="true"><b></b><b></b><b></b></i><strong>Maîtrisé</strong> utilisé régulièrement en entreprise</span>
+      <span><i class="lv" data-l="2" aria-hidden="true"><b></b><b></b><b></b></i><strong>Pratiqué</strong> utilisé en entreprise ou en formation</span>
+      <span><i class="lv" data-l="1" aria-hidden="true"><b></b><b></b><b></b></i><strong>Notions</strong> vu en formation, en cours d’apprentissage</span>
+    </div>
+    <div class="tools-grid" id="toolsGrid"></div>
+
+    <div class="soft">
+      <article class="card lift reveal" style="--i:0"><div class="emoji">🤝</div><h4>Savoir-être</h4><p>Travail en équipe, capacité d’adaptation, gestion des priorités, sens de l’organisation.</p></article>
+      <article class="card lift reveal" style="--i:1"><div class="emoji">🌍</div><h4>Langue</h4><p>Anglais niveau scolaire, suffisant pour lire de la documentation technique.</p></article>
+      <article class="card lift reveal" style="--i:2"><div class="emoji">🏸</div><h4>En dehors</h4><p>Badminton et volley-ball.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 E6 ================= -->
+<section class="section" id="e6" data-nav="competences">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--orange)"><span class="sn">10</span><h2>Épreuve E6<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">systèmes &amp; réseaux</span></header>
+    <p class="lead reveal">L’épreuve E6 porte sur l’administration des systèmes et des réseaux. Mes fiches de situation arriveront pendant ma 2e année. Voici les pistes.</p>
+    <div class="grid g3">
+      <article class="fiche reveal" style="--i:0;--rot:-1.2deg"><span class="tape-bit"></span><small>Fiche 01</small><h4>Annuaire et gestion des accès</h4><p>Active Directory, unités d’organisation, groupes, GPO et droits de partage.</p><div class="chips"><span class="chip">AD</span><span class="chip">GPO</span><span class="chip">NTFS</span></div><span class="stamp todo">À venir</span></article>
+      <article class="fiche reveal" style="--i:1;--rot:.8deg"><span class="tape-bit"></span><small>Fiche 02</small><h4>Services réseau</h4><p>DHCP, DNS, découpage en VLAN et routage entre VLAN.</p><div class="chips"><span class="chip">DHCP</span><span class="chip">DNS</span><span class="chip">VLAN</span></div><span class="stamp todo">À venir</span></article>
+      <article class="fiche reveal" style="--i:2;--rot:-.5deg"><span class="tape-bit"></span><small>Fiche 03</small><h4>Virtualisation et sauvegarde</h4><p>Hyperviseur, machines virtuelles, stratégie de sauvegarde et restauration.</p><div class="chips"><span class="chip">Proxmox</span><span class="chip">VM</span><span class="chip">3-2-1</span></div><span class="stamp todo">À venir</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 VEILLE ================= -->
+<section class="section" id="veille" data-nav="veille">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--coral)"><span class="sn">11</span><h2>Veille<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">technologique &amp; juridique</span></header>
+    <div class="card pending reveal">
+      <span class="stamp todo">En attente</span>
+      <h3>Veille technologique et juridique</h3>
+      <p>Cette partie sera complétée prochainement : sujet de veille, sources suivies et synthèse.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11 CERTIFICATIONS ================= -->
+<section class="section" id="certifications" data-nav="veille">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--green)"><span class="sn">12</span><h2>Certifications<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">objectifs pendant le BTS</span></header>
+    <p class="lead reveal">Les certifications que je vise pendant le BTS. Les médailles se colorent quand elles sont obtenues.</p>
+    <div class="grid g2 certs">
+      <article class="card medal reveal" style="--i:0"><div class="m-hang" style="--c1:var(--blue)"><div class="m-ribbon"></div><div class="m-disc"><svg class="ic"><use href="#i-shield"/></svg></div></div><small>ANSSI</small><h4>SecNumacadémie</h4><p>Le MOOC de sensibilisation à la sécurité du numérique.</p><span class="stamp todo">En attente</span></article>
+      <article class="card medal reveal" style="--i:1"><div class="m-hang" style="--c1:var(--green)"><div class="m-ribbon"></div><div class="m-disc"><svg class="ic"><use href="#i-award"/></svg></div></div><small>Pix</small><h4>Certification Pix</h4><p>La certification des compétences numériques.</p><span class="stamp todo">Objectif</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12 LEXIQUE ================= -->
+<section class="section" id="lexique" data-nav="veille">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--blue)"><span class="sn">13</span><h2>Lexique<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">les termes clés</span></header>
+    <p class="lead reveal">Les termes techniques de ce portfolio, expliqués simplement.</p>
+    <div class="lex-tools reveal">
+      <label class="search"><svg class="ic"><use href="#i-search"/></svg><span class="sr">Chercher un terme</span><input type="search" id="lexSearch" placeholder="Chercher un terme…" autocomplete="off"></label>
+      <div class="filters" id="lexFilters" role="group" aria-label="Filtrer par catégorie">
+        <button class="active" data-cat="all" aria-pressed="true">Tout</button>
+        <button data-cat="reseau" aria-pressed="false">Réseau</button>
+        <button data-cat="systeme" aria-pressed="false">Système</button>
+        <button data-cat="support" aria-pressed="false">Support</button>
+        <button data-cat="securite" aria-pressed="false">Sécurité</button>
+      </div>
+      <span class="lex-count" id="lexCount"></span>
+    </div>
+    <div class="lex-grid" id="lexGrid"></div>
+    <p class="lex-empty" id="lexEmpty" hidden>Aucun terme ne correspond à la recherche.</p>
+  </div>
+</section>
+
+<!-- ================= 13 PROJET PRO ================= -->
+<section class="section" id="projet" data-nav="contact">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--orange)"><span class="sn">14</span><h2>Projet professionnel<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">objectifs à moyen terme</span></header>
+    <p class="lead reveal">Mon objectif : devenir administrateur systèmes et réseaux, puis me spécialiser en cybersécurité. Ce projet pourra s’affiner au fil de mes expériences.</p>
+    <div class="nextline reveal">
+      <div class="nl-track"><i></i></div>
+      <div class="nl-stops">
+        <div class="nl-stop done"><span class="nl-dot"></span><small>2022 – 2025</small><b>Bac Pro SN réseaux</b><p>Les bases : réseaux et systèmes communicants.</p></div>
+        <div class="nl-stop here"><span class="nl-dot"></span><span class="pin">aujourd’hui</span><small>2025 – 2027</small><b>BTS SIO SISR</b><p>À H3 Hitema, en recherche d’alternance.</p></div>
+        <div class="nl-stop"><span class="nl-dot"></span><small>Après le BTS</small><b>Bachelor ou licence</b><p>Systèmes, réseaux et sécurité, en alternance (envisagé).</p></div>
+        <div class="nl-stop end"><span class="nl-dot"></span><small>Terminus</small><b>Administrateur systèmes &amp; réseaux</b><p>Et pourquoi pas la cybersécurité ensuite.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 14 CONTACT ================= -->
+<section class="section" id="contact" data-nav="contact">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--coral)"><span class="sn">15</span><h2>Me contacter<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2></header>
+    <p class="lead reveal">Une offre d’alternance, une question sur mon parcours ? Écrivez-moi un petit mot, ou retrouvez-moi sur <a href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue)">LinkedIn</a>.</p>
+    <div class="postcard reveal">
+      <form class="pc-msg" id="contactForm" novalidate>
+        <p class="pc-title">Bonjour Lugane,</p>
+        <label class="pc-field"><span>De la part de</span><input name="nom" required autocomplete="name" placeholder="Votre nom ou votre entreprise"></label>
+        <label class="pc-field"><span>Votre e-mail</span><input name="mail" type="email" required autocomplete="email" placeholder="vous@entreprise.fr"></label>
+        <label class="pc-field"><span>Message</span><textarea name="message" required placeholder="On cherche un alternant en informatique…"></textarea></label>
+        <div class="pc-send">
+          <small>Ça ouvre votre messagerie, rien n’est envoyé ailleurs.</small>
+          <button class="btn yellow" type="submit"><svg class="ic"><use href="#i-send"/></svg>Poster la carte</button>
+        </div>
+      </form>
+      <div class="pc-addr">
+        <div class="pc-stamp" aria-hidden="true"><div class="pst-in"><b>LL</b><small>BAGNEUX · 92</small></div></div>
+        <div class="postmark" aria-hidden="true">BAGNEUX<br>92<br>2026</div>
+        <div class="pc-lines">
+          <p class="pc-to">À l’attention de</p>
+          <p class="pc-line">Lugane Luciathe</p>
+          <p class="pc-line"><a href="mailto:lugane.luciathe@outlook.com">lugane.luciathe@outlook.com</a><button class="copy" data-copy="lugane.luciathe@outlook.com" aria-label="Copier l’adresse e-mail"><svg class="ic"><use href="#i-copy"/></svg></button></p>
+          <p class="pc-line"><a href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener">LinkedIn : Lugane Luciathe</a><a class="copy" href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener" aria-label="Ouvrir mon profil LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a></p>
+          <p class="pc-line">92220 Bagneux</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 </main>
 
 <footer>
-    <p>&copy; 2026 - Portfolio de Lugane</p>
+  <div class="container foot">
+    <span>Fait main par Lugane Luciathe · <span id="year">2026</span></span>
+    <span class="hand">Merci de votre visite.</span>
+    <span><a href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="#accueil">Retour en haut ↑</a></span>
+  </div>
 </footer>
 
+<button class="to-top" id="toTop" aria-label="Revenir en haut"><svg class="ic"><use href="#i-up"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div id="modalBody"></div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+"use strict";
+
+/* =========================================================
+   DONNÉES : réalisations, compétences, lexique
+   statut : "termine" | "encours" | "avenir"
+   groupe : "formation" | "pro1" | "pro2"
+   ========================================================= */
+const REAL = [
+  { id:"R1", groupe:"formation", statut:"termine", titre:"Installation de GLPI", sous:"Serveur Debian, pile LAMP et outil de gestion de parc",
+    contexte:"Devoir de formation · H3 Hitema", periode:"À compléter",
+    desc:"Monter un serveur Debian avec Apache, MariaDB et PHP, y installer GLPI, puis configurer les profils, les tickets et l’inventaire du parc.",
+    etapes:["Installer Debian et sécuriser l’accès SSH","Installer la pile LAMP (Apache, MariaDB, PHP)","Créer la base de données et l’utilisateur pour GLPI","Installer GLPI et terminer l’assistant web","Configurer les profils, les tickets et l’inventaire"],
+    outils:["Debian","Apache","MariaDB","PHP","GLPI","SSH"], comp:["1.1","1.3","2.1","5.1","5.2"], docs:"Rapport PDF, captures d’écran (à ajouter)",
+    du:"JJ/MM/AA", au:"JJ/MM/AA" },
+  { id:"R2", groupe:"formation", statut:"termine", titre:"Création de VM Linux", sous:"Machines virtuelles sous Debian",
+    du:"JJ/MM/AA", au:"JJ/MM/AA",
+    contexte:"Travaux pratiques · H3 Hitema", periode:"À compléter",
+    desc:"Créer et configurer des machines virtuelles sous Linux Debian, pour disposer d’un environnement de test isolé et reproductible.",
+    etapes:["Créer la machine virtuelle et lui attribuer ses ressources (processeur, mémoire, disque)","Installer Debian","Configurer le réseau de la machine (carte réseau, adresse IP)","Créer les comptes utilisateurs et activer l’accès SSH","Mettre le système à jour et prendre un instantané (snapshot)"],
+    outils:["Linux Debian","Virtualisation","SSH"], comp:["5.2","6.1"], docs:"Captures d’écran de l’installation (à ajouter)" },
+  { id:"R3", groupe:"formation", statut:"encours", titre:"Portfolio en ligne", sous:"Ce site, la vitrine de mon parcours",
+    du:"JJ/MM/AA", au:"JJ/MM/AA",
+    contexte:"Projet personnel · BTS SIO", periode:"2026, en cours",
+    desc:"Concevoir et mettre en ligne un portfolio qui présente mon parcours, mes réalisations et mes compétences, selon les attendus du BTS SIO.",
+    etapes:["Organiser le contenu selon les attendus de l’épreuve E5","Concevoir le site en HTML, CSS et JavaScript","Le mettre en ligne et le tenir à jour"],
+    outils:["HTML","CSS","JavaScript"], comp:["6.1","6.3","6.4"], docs:"Site du portfolio, CV en PDF" },
+  { id:"R4", groupe:"pro1", statut:"termine", titre:"Correctifs de sécurité par script", sous:"Mises à jour automatisées sur 100 postes",
+    du:"JJ/10/25", au:"JJ/01/26",
+    contexte:"Alternance · ESPCI Paris", periode:"10/2025 – 01/2026",
+    desc:"Installer les mises à jour et correctifs de sécurité sur une centaine de postes avec un script PowerShell, au lieu de passer poste par poste.",
+    etapes:["Recenser les postes concernés","Préparer et tester le script PowerShell","Déployer les mises à jour sur le parc (100 postes)","Vérifier les postes et reprendre ceux en échec"],
+    outils:["PowerShell","Windows Update","Windows"], comp:["1.4","2.2","5.2"], docs:"Extrait du script, captures (à compléter)" },
+  { id:"R5", groupe:"pro1", statut:"termine", titre:"Déploiement et clonage de postes", sous:"Préparer les postes des nouveaux arrivants",
+    du:"JJ/10/25", au:"JJ/01/26",
+    contexte:"Alternance · ESPCI Paris", periode:"10/2025 – 01/2026",
+    desc:"Déployer et configurer des postes de travail pour les nouveaux utilisateurs, en s’appuyant sur le clonage d’une image système.",
+    etapes:["Préparer le poste et cloner l’image système","Installer les logiciels nécessaires","Paramétrer le poste et les accès de l’utilisateur","Remettre le poste à l’utilisateur"],
+    outils:["Clonage système","Windows"], comp:["1.1","2.2","5.2","5.3"], docs:"Procédure de déploiement (à compléter)" },
+  { id:"R6", groupe:"pro1", statut:"termine", titre:"Maintenance matérielle du parc", sous:"Redonner vie aux anciens postes",
+    du:"JJ/10/25", au:"JJ/01/26",
+    contexte:"Alternance · ESPCI Paris", periode:"10/2025 – 01/2026",
+    desc:"Prolonger la vie des anciens postes en remplaçant les composants usés ou trop justes : disque dur, RAM, pile.",
+    etapes:["Diagnostiquer les postes","Remplacer les composants (disque dur, RAM, pile)","Tester et remettre le poste en service"],
+    outils:["Disque dur","RAM","Diagnostic"], comp:["1.1","2.2"], docs:"Fiche d’intervention (à compléter)" },
+  { id:"R7", groupe:"pro2", statut:"avenir", placeholder:true, titre:"Bientôt ici", sous:"Une réalisation de ma 2e année d’alternance",
+    du:"JJ/MM/AA", au:"JJ/MM/AA",
+    contexte:"2e année · entreprise à trouver", periode:"À compléter",
+    desc:"Cette réalisation sera ajoutée pendant ma 2e année d’alternance.", etapes:[], outils:[], comp:[], docs:"À compléter" },
+  { id:"R8", groupe:"pro2", statut:"avenir", placeholder:true, titre:"Bientôt ici", sous:"Une réalisation de ma 2e année d’alternance",
+    du:"JJ/MM/AA", au:"JJ/MM/AA",
+    contexte:"2e année · entreprise à trouver", periode:"À compléter",
+    desc:"Cette réalisation sera ajoutée pendant ma 2e année d’alternance.", etapes:[], outils:[], comp:[], docs:"À compléter" }
+];
+
+/* Outils et technologies : niveau 3 = Maîtrisé, 2 = Pratiqué, 1 = Notions */
+const LEVELS = { 3:"Maîtrisé", 2:"Pratiqué", 1:"Notions" };
+const TOOLS = [
+  { cat:"Systèmes d’exploitation", items:[["Windows 10 / 11",3],["Linux Debian",2],["Windows Server",1]] },
+  { cat:"Support et gestion de parc", items:[["Support utilisateurs (niveau 1)",3],["Gestion des comptes et des droits",2],["GLPI : tickets et inventaire",2],["Enrôlement iPhone / iPad",2]] },
+  { cat:"Déploiement et automatisation", items:[["Installation et configuration de postes",3],["Clonage et masterisation",2],["Scripts PowerShell",2]] },
+  { cat:"Matériel", items:[["Diagnostic de pannes",3],["Remplacement de composants",3],["Tests et reconditionnement",2]] },
+  { cat:"Réseaux et infrastructure", items:[["Routage",1],["Active Directory",1],["Virtualisation (Proxmox)",1],["Cisco Packet Tracer",1]] }
+];
+
+/* Intitulés des groupes, repris du modèle officiel (Annexe 6-1) */
+const GROUPS_TAB = {
+  formation:"Réalisations en cours de formation",
+  pro1:"Réalisations en milieu professionnel en cours de première année",
+  pro2:"Réalisations en milieu professionnel en cours de seconde année"
+};
+
+const GROUPS = {
+  formation:"En formation",
+  pro1:"En entreprise, 1re année",
+  pro2:"En entreprise, 2e année"
+};
+
+const COMP = [
+  { n:1, court:"Patrimoine informatique", titre:"Gérer le patrimoine informatique", items:[
+    ["1.1","Recenser et identifier les ressources numériques"],
+    ["1.2","Exploiter des référentiels, normes et standards adoptés par le prestataire informatique"],
+    ["1.3","Mettre en place et vérifier les niveaux d’habilitation associés à un service"],
+    ["1.4","Vérifier les conditions de la continuité d’un service informatique"],
+    ["1.5","Gérer des sauvegardes"],
+    ["1.6","Vérifier le respect des règles d’utilisation des ressources numériques"]]},
+  { n:2, court:"Incidents et assistance", titre:"Répondre aux incidents et aux demandes d’assistance et d’évolution", items:[
+    ["2.1","Collecter, suivre et orienter des demandes"],
+    ["2.2","Traiter des demandes concernant les services réseau et système, applicatifs"],
+    ["2.3","Traiter des demandes concernant les applications"]]},
+  { n:3, court:"Présence en ligne", titre:"Développer la présence en ligne de l’organisation", items:[
+    ["3.1","Participer à la valorisation de l’image de l’organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques"],
+    ["3.2","Référencer les services en ligne de l’organisation et mesurer leur visibilité"],
+    ["3.3","Participer à l’évolution d’un site Web exploitant les données de l’organisation"]]},
+  { n:4, court:"Mode projet", titre:"Travailler en mode projet", items:[
+    ["4.1","Analyser les objectifs et les modalités d’organisation d’un projet"],
+    ["4.2","Planifier les activités"],
+    ["4.3","Évaluer les indicateurs de suivi d’un projet et analyser les écarts"]]},
+  { n:5, court:"Mise à disposition d’un service", titre:"Mettre à disposition des utilisateurs un service informatique", items:[
+    ["5.1","Réaliser les tests d’intégration et d’acceptation d’un service"],
+    ["5.2","Déployer un service"],
+    ["5.3","Accompagner les utilisateurs dans la mise en place d’un service"]]},
+  { n:6, court:"Développement professionnel", titre:"Organiser son développement professionnel", items:[
+    ["6.1","Mettre en place son environnement d’apprentissage personnel"],
+    ["6.2","Mettre en œuvre des outils et stratégies de veille informationnelle"],
+    ["6.3","Gérer son identité professionnelle"],
+    ["6.4","Développer son projet professionnel"]]}
+];
+
+const CATS = { reseau:"Réseau", systeme:"Système", support:"Support", securite:"Sécurité" };
+const LEX = [
+  { t:"Adresse IP", c:"reseau", d:"Le numéro d’un appareil sur un réseau, un peu comme une adresse postale (ex. 192.168.1.10)." },
+  { t:"Masque de sous-réseau", c:"reseau", d:"Indique quelle partie de l’adresse IP désigne le réseau, et quelle partie désigne la machine." },
+  { t:"Passerelle", c:"reseau", d:"L’équipement, souvent le routeur, par lequel les données sortent du réseau local." },
+  { t:"DHCP", c:"reseau", d:"Le service qui donne automatiquement une adresse IP aux appareils qui se connectent." },
+  { t:"DNS", c:"reseau", d:"L’annuaire d’Internet : il traduit un nom (exemple.fr) en adresse IP." },
+  { t:"VLAN", c:"reseau", d:"Un réseau virtuel qui sépare des machines branchées pourtant sur le même switch." },
+  { t:"Routage", c:"reseau", d:"Le choix du chemin que prennent les données pour passer d’un réseau à un autre." },
+  { t:"Switch", c:"reseau", d:"Le boîtier qui relie les appareils d’un réseau local et envoie chaque trame au bon port." },
+  { t:"Debian", c:"systeme", d:"Une distribution Linux libre, réputée stable, très utilisée sur les serveurs." },
+  { t:"Active Directory", c:"systeme", d:"L’annuaire Microsoft qui centralise les comptes, les groupes et les ordinateurs d’une entreprise." },
+  { t:"GPO", c:"systeme", d:"Une stratégie de groupe : une règle appliquée automatiquement aux utilisateurs ou aux postes d’un domaine." },
+  { t:"PowerShell", c:"systeme", d:"La console et le langage de script de Microsoft pour automatiser l’administration de Windows." },
+  { t:"Masterisation", c:"systeme", d:"Préparer une image système type, puis la copier sur plusieurs postes identiques." },
+  { t:"Virtualisation", c:"systeme", d:"Faire tourner plusieurs machines virtuelles sur un seul ordinateur physique." },
+  { t:"Proxmox", c:"systeme", d:"Une plateforme libre pour créer et gérer des machines virtuelles et des conteneurs." },
+  { t:"SSH", c:"systeme", d:"Le protocole qui permet d’administrer une machine à distance, de façon chiffrée." },
+  { t:"Ticket", c:"support", d:"Une demande ou un incident enregistré par le support et suivi jusqu’à sa résolution." },
+  { t:"GLPI", c:"support", d:"Un logiciel libre de gestion de parc et d’assistance : tickets, inventaire, matériel." },
+  { t:"MDM", c:"support", d:"La gestion des appareils mobiles : enrôler, configurer et sécuriser les smartphones et tablettes de l’entreprise." },
+  { t:"Incident", c:"support", d:"Une panne ou un service dégradé, à remettre en route le plus vite possible." },
+  { t:"Support N1", c:"support", d:"Le premier niveau d’assistance : il prend les demandes des utilisateurs et règle les problèmes courants." },
+  { t:"Correctif (patch)", c:"securite", d:"Une mise à jour qui corrige une faille de sécurité ou un bug." },
+  { t:"Phishing", c:"securite", d:"Hameçonnage : un faux message qui pousse à donner ses identifiants ou à cliquer sur un lien piégé." },
+  { t:"Sauvegarde 3-2-1", c:"securite", d:"Trois copies des données, sur deux supports différents, dont une hors site." },
+  { t:"RGPD", c:"securite", d:"Le règlement européen qui encadre la collecte et l’utilisation des données personnelles." },
+  { t:"Moindre privilège", c:"securite", d:"Un principe de sécurité : chaque compte n’a que les droits dont il a vraiment besoin." }
+];
+
+/* =========================================================
+   OUTILS
+   ========================================================= */
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+const root = document.documentElement;
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const STATUS = { termine:{ label:"Terminé", cls:"ok" }, encours:{ label:"En cours", cls:"wip" }, avenir:{ label:"À venir", cls:"todo" } };
+const stamp = st => `<span class="stamp ${STATUS[st].cls}">${STATUS[st].label}</span>`;
+const ICON = id => `<svg class="ic"><use href="#i-${id}"/></svg>`;
+const compLabel = {};
+COMP.forEach(b => b.items.forEach(([c, l]) => { compLabel[c] = l; }));
+
+/* =========================================================
+   RENDU
+   ========================================================= */
+function renderReal() {
+  $("#realWrap").innerHTML = Object.entries(GROUPS).map(([g, label]) => {
+    const items = REAL.filter(r => r.groupe === g);
+    return `<div class="r-group" data-group="${g}">
+      <h3 class="r-group-title reveal">${label}<span class="hand">${items.length} réalisation${items.length > 1 ? "s" : ""}</span></h3>
+      <div class="r-grid">${items.map((r, i) => `
+        <article class="card r-card lift reveal${r.placeholder ? " ph" : ""}" style="--i:${i}" data-id="${r.id}" data-groupe="${r.groupe}" data-statut="${r.statut}" tabindex="0" role="button" aria-label="Détail de ${r.id} : ${esc(r.titre)}">
+          <div class="r-top"><span class="r-id g-${r.groupe}">${r.id}</span>${stamp(r.statut)}</div>
+          <h4>${esc(r.titre)}</h4>
+          <p class="r-sub">${esc(r.sous)}</p>
+          <p class="r-ctx">${esc(r.contexte)}</p>
+          ${r.outils.length ? `<div class="chips">${r.outils.map(o => `<span class="chip">${esc(o)}</span>`).join("")}</div>` : ""}
+          <div class="r-foot"><span class="mono">${r.comp.length ? r.comp.join(" · ") : "compétences à définir"}</span><span class="r-more">Détail ${ICON("arrow")}</span></div>
+        </article>`).join("")}
+      </div></div>`;
+  }).join("");
+}
+
+function renderTable() {
+  // En-têtes : les 6 compétences du bloc 1 (intitulés officiels de l’Annexe 6-1)
+  $("#synthCols").insertAdjacentHTML("beforeend", COMP.map(b => `<th scope="col" class="e5-comp"><span class="n">${b.n}</span>${esc(b.titre)}</th>`).join(""));
+  let html = "";
+  Object.entries(GROUPS_TAB).forEach(([g, label]) => {
+    const rows = REAL.filter(r => r.groupe === g);
+    html += `<tr class="grp"><td colspan="8">${label}<span>${rows.length} réalisation${rows.length > 1 ? "s" : ""}</span></td></tr>`;
+    rows.forEach(r => {
+      const d = s => /JJ|MM|AA/.test(s) ? `<span class="t-na">${esc(s)}</span>` : esc(s);
+      html += `<tr${r.placeholder ? ` class="ph"` : ""}><td class="t-real"><button class="t-link" data-open="${r.id}"><span class="t-id g-${r.groupe}">${r.id}</span>${esc(r.titre)}</button><small>${esc(r.docs)}</small></td>`
+        + `<td class="t-per" data-label="Période"><span>du ${d(r.du)}<br>au ${d(r.au)}</span></td>`;
+      COMP.forEach(b => {
+        const cs = r.comp.filter(c => c.startsWith(b.n + "."));
+        html += cs.length
+          ? `<td class="t-c" data-label="${b.n}. ${esc(b.court)}"><span class="tick" aria-label="Compétence mise en œuvre">✔</span><small>${cs.map(c => `<span title="${esc(compLabel[c])}">${c}</span>`).join("")}</small></td>`
+          : `<td class="t-c"></td>`;
+      });
+      html += "</tr>";
+    });
+  });
+  $("#synthBody").innerHTML = html;
+  // Pied de tableau : nombre de sous-compétences couvertes par compétence
+  $("#synthFoot").innerHTML = `<td colspan="2">Sous-compétences couvertes</td>` + COMP.map(b => {
+    const n = b.items.filter(([c]) => REAL.some(r => r.comp.includes(c))).length;
+    return `<td class="t-c"><b>${n}</b> / ${b.items.length}</td>`;
+  }).join("");
+  // Légende : intitulés complets, sous-compétences cochées si couvertes
+  $("#synthLegend").innerHTML = COMP.map(b => `<div><h5><span class="n">${b.n}</span>${esc(b.titre)}</h5><ul>${b.items.map(([c, l]) => {
+    const ok = REAL.some(r => r.comp.includes(c));
+    return `<li class="${ok ? "ok" : ""}"><b>${c}</b>${esc(l)}</li>`;
+  }).join("")}</ul></div>`).join("");
+}
+
+function renderComp() {
+  $("#compGrid").innerHTML = COMP.map((b, i) => {
+    const covered = b.items.filter(([c]) => REAL.some(r => r.comp.includes(c))).length;
+    const ratio = covered / b.items.length;
+    const lvl = ratio >= .6 ? "hi" : ratio >= .3 ? "mid" : "lo";
+    const rows = b.items.map(([code, label]) => {
+      const rs = REAL.filter(r => r.comp.includes(code));
+      return `<li><span class="code">${code}</span><span>${esc(label)}</span><span class="rs">${rs.length ? rs.map(r => `<button class="r-chip ${STATUS[r.statut].cls}" data-open="${r.id}" title="${esc(r.titre)}">${r.id}</button>`).join("") : "<em>—</em>"}</span></li>`;
+    }).join("");
+    return `<article class="card c-card reveal" style="--i:${i % 3}">
+      <header><div class="batt" data-l="${lvl}" style="--lvl:${ratio.toFixed(3)}"><i></i></div><span class="c-count">${covered}/${b.items.length}</span></header>
+      <span class="c-num">compétence ${b.n}</span><h4>${esc(b.titre)}</h4>
+      <ul>${rows}</ul></article>`;
+  }).join("");
+}
+
+function renderLex() {
+  $("#lexGrid").innerHTML = LEX.slice().sort((a, b) => a.t.localeCompare(b.t, "fr")).map((l, i) => `
+    <article class="lex reveal" style="--i:${i % 3}" data-cat="${l.c}" data-txt="${esc(norm(l.t + " " + l.d))}">
+      <div class="lex-top"><h4>${esc(l.t)}</h4><span class="cat cat-${l.c}">${CATS[l.c]}</span></div>
+      <p>${esc(l.d)}</p>
+    </article>`).join("");
+  $("#lexCount").textContent = `${LEX.length} mots`;
+}
+
+function renderTools() {
+  $("#toolsGrid").innerHTML = TOOLS.map((t, i) => `
+    <article class="card tool-cat reveal" style="--i:${i % 3}">
+      <h4>${esc(t.cat)}<small>${t.items.length} outils</small></h4>
+      <ul class="tool-rows">${t.items.map(([n, l]) => `<li><span>${esc(n)}</span><span class="lvl"><i class="lv" data-l="${l}" aria-hidden="true"><b></b><b></b><b></b></i><em>${LEVELS[l]}</em></span></li>`).join("")}</ul>
+    </article>`).join("");
+}
+
+renderReal(); renderTable(); renderComp(); renderLex(); renderTools();
+
+/* =========================================================
+   APPARITIONS
+   ========================================================= */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.add("in");
+    revealObs.unobserve(el);
+    const d = parseFloat(el.style.getPropertyValue("--i")) || 0;
+    setTimeout(() => { el.classList.remove("reveal"); }, 900 + d * 80);
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+$$(".reveal").forEach(el => revealObs.observe(el));
+const forceIn = els => els.forEach(el => { el.classList.add("in"); revealObs.unobserve(el); });
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+const nav = $("#nav"), menu = $("#menu"), menuBtn = $("#menuBtn"), toTop = $("#toTop"), mark = $(".nav-mark");
+function setMenu(open) {
+  document.body.classList.toggle("menu-open", open);
+  document.body.classList.toggle("lock", open);
+  menu.inert = !open;
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", open ? "Fermer le sommaire" : "Ouvrir le sommaire");
+}
+menuBtn.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+$$(".menu a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("menu-open")) setMenu(false); });
+
+function moveMark() {
+  const a = $(".nav-links a.active");
+  if (!a || !a.offsetWidth) { mark.style.opacity = 0; return; }
+  mark.style.opacity = 1;
+  mark.style.width = (a.offsetWidth - 14) + "px";
+  mark.style.transform = `translateX(${a.offsetLeft + 7}px) skewX(-12deg)`;
+}
+const secObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const key = e.target.dataset.nav, id = e.target.id;
+    $$(".nav-links a").forEach(a => a.classList.toggle("active", !!key && a.getAttribute("href") === "#" + key));
+    $$(".menu a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+    moveMark();
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+$$("main section[id]").forEach(s => secObs.observe(s));
+
+const metro = $("#metro"), stops = $$(".stop", metro);
+let ticking = false;
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    const y = window.scrollY, max = root.scrollHeight - innerHeight;
+    nav.style.setProperty("--p", (max > 0 ? y / max : 0).toFixed(4));
+    nav.classList.toggle("scrolled", y > 12);
+    toTop.classList.toggle("show", y > innerHeight * .9);
+    const r = metro.getBoundingClientRect();
+    const p = clamp((innerHeight * .55 - r.top) / r.height, 0, 1);
+    metro.style.setProperty("--prog", p.toFixed(4));
+    const h = metro.offsetHeight * p;
+    stops.forEach(s => s.classList.toggle("passed", !s.classList.contains("next") && s.offsetTop + 30 <= h));
+  });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", () => { onScroll(); moveMark(); });
+onScroll();
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
+
+/* =========================================================
+   EXPÉRIENCES : dossiers à onglets
+   ========================================================= */
+const ftabs = $$(".f-tab"), fbody = $(".f-body");
+function selectF(t, focus) {
+  ftabs.forEach(x => {
+    const on = x === t;
+    x.classList.toggle("active", on);
+    x.setAttribute("aria-selected", on);
+    x.tabIndex = on ? 0 : -1;
+    const p = document.getElementById(x.getAttribute("aria-controls"));
+    p.hidden = !on;
+    if (on) { p.classList.remove("swap"); void p.offsetWidth; p.classList.add("swap"); }
+  });
+  fbody.style.setProperty("--fc", `var(--${t.dataset.c})`);
+  if (focus) t.focus();
+}
+ftabs.forEach((t, i) => {
+  t.addEventListener("click", () => selectF(t));
+  t.addEventListener("keydown", e => {
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    let n = i;
+    if (e.key === "ArrowRight") n = (i + 1) % ftabs.length;
+    if (e.key === "ArrowLeft") n = (i - 1 + ftabs.length) % ftabs.length;
+    if (e.key === "Home") n = 0;
+    if (e.key === "End") n = ftabs.length - 1;
+    selectF(ftabs[n], true);
+  });
+});
+
+/* =========================================================
+   RÉALISATIONS : filtres + détail
+   ========================================================= */
+$$("#realFilters button").forEach(b => b.addEventListener("click", () => {
+  $$("#realFilters button").forEach(x => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); });
+  const f = b.dataset.filter;
+  let k = 0;
+  $$(".r-card").forEach(c => {
+    const show = f === "all" || (f === "formation" && c.dataset.groupe === "formation") || (f === "pro" && c.dataset.groupe !== "formation") || c.dataset.statut === f;
+    c.hidden = !show;
+    if (show) { forceIn([c]); c.classList.remove("reveal"); c.style.setProperty("--i", k++ % 6); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
+  });
+  $$(".r-group").forEach(g => { g.hidden = !$$(".r-card", g).some(c => !c.hidden); forceIn($$(".r-group-title", g)); });
+}));
+
+const modal = $("#modal"), modalBody = $("#modalBody");
+function openReal(id) {
+  const r = REAL.find(x => x.id === id);
+  if (!r) return;
+  modalBody.innerHTML = `
+    <div class="m-head"><span class="r-id g-${r.groupe}">${r.id}</span>${stamp(r.statut)}</div>
+    <h3 id="modalTitle">${esc(r.titre)}</h3>
+    <p class="m-sub">${esc(r.sous)}</p>
+    <div class="m-meta"><span>${ICON("cal")}${esc(r.periode)}</span><span>${ICON("briefcase")}${esc(r.contexte)}</span></div>
+    <p class="m-desc">${esc(r.desc)}</p>
+    ${r.etapes.length ? `<h5>Comment j’ai fait</h5><ol class="m-steps">${r.etapes.map((s, i) => `<li style="--i:${i}">${esc(s)}</li>`).join("")}</ol>` : ""}
+    ${r.outils.length ? `<h5>Outils</h5><div class="chips">${r.outils.map(o => `<span class="chip">${esc(o)}</span>`).join("")}</div>` : ""}
+    <h5>Compétences mobilisées</h5>
+    ${r.comp.length ? `<ul class="m-comp">${r.comp.map(c => `<li><b>${c}</b>${esc(compLabel[c])}</li>`).join("")}</ul>` : `<p class="m-desc">À définir.</p>`}
+    <h5>Documents</h5><p class="m-desc">${esc(r.docs)}</p>`;
+  modal.classList.remove("closing");
+  if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
+  document.body.classList.add("lock");
+}
+function closeModal() {
+  if (!modal.open) return;
+  modal.classList.add("closing");
+  setTimeout(() => {
+    modal.classList.remove("closing");
+    if (modal.close) modal.close(); else modal.removeAttribute("open");
+    document.body.classList.remove("lock");
+  }, reduce ? 0 : 220);
+}
+modal.addEventListener("close", () => document.body.classList.remove("lock"));
+modal.addEventListener("cancel", e => { e.preventDefault(); closeModal(); });
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+$("#modalClose").addEventListener("click", closeModal);
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-open]");
+  if (t) { openReal(t.dataset.open); return; }
+  const c = e.target.closest(".r-card");
+  if (c) openReal(c.dataset.id);
+});
+document.addEventListener("keydown", e => {
+  const c = e.target.closest && e.target.closest(".r-card");
+  if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openReal(c.dataset.id); }
+});
+
+$("#printTable").addEventListener("click", () => {
+  document.body.classList.add("print-synthese");
+  window.print();
+});
+window.addEventListener("afterprint", () => document.body.classList.remove("print-synthese"));
+
+/* =========================================================
+   LEXIQUE
+   ========================================================= */
+let lexCat = "all";
+function filterLex(animate) {
+  const q = norm($("#lexSearch").value.trim());
+  let n = 0;
+  $$(".lex").forEach(c => {
+    const ok = (lexCat === "all" || c.dataset.cat === lexCat) && c.dataset.txt.includes(q);
+    c.hidden = !ok;
+    if (ok) {
+      forceIn([c]); c.classList.remove("reveal");
+      if (animate) { c.style.setProperty("--i", n % 6); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
+      n++;
+    }
+  });
+  $("#lexCount").textContent = `${n} mot${n > 1 ? "s" : ""}`;
+  $("#lexEmpty").hidden = n > 0;
+}
+$("#lexSearch").addEventListener("input", () => filterLex(false));
+$$("#lexFilters button").forEach(b => b.addEventListener("click", () => {
+  lexCat = b.dataset.cat;
+  $$("#lexFilters button").forEach(x => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); });
+  filterLex(true);
+}));
+
+/* =========================================================
+   BADGE SUSPENDU (on peut l’attraper et le lancer)
+   ========================================================= */
+function initBadge() {
+  const wrap = $("#badgeWrap"), rig = $("#badgeRig"), card = $("#badge"), hint = $("#pullHint");
+  let a1 = reduce ? 0 : -0.42, v1 = 0, a2 = reduce ? 0 : 0.3, v2 = 0;
+  let lastA1 = a1, lastVel = 0, drag = false, running = false;
+  const K1 = .011, D1 = .02, K2 = .055, D2 = .085, C = 1.7;
+  const apply = () => {
+    rig.style.transform = `rotate(${a1.toFixed(4)}rad)`;
+    card.style.transform = `translateX(-50%) rotate(${a2.toFixed(4)}rad)`;
+  };
+  const step = () => {
+    if (!drag) { v1 += -K1 * Math.sin(a1) - D1 * v1; a1 += v1; }
+    const vel = a1 - lastA1; lastA1 = a1;
+    const acc = vel - lastVel; lastVel = vel;
+    if (drag) v1 = vel;
+    v2 += -K2 * a2 - D2 * v2 - C * acc; a2 += v2;
+    apply();
+    if (!drag && Math.abs(a1) < 4e-4 && Math.abs(v1) < 1e-4 && Math.abs(a2) < 4e-4 && Math.abs(v2) < 1e-4) {
+      a1 = a2 = v1 = v2 = lastA1 = lastVel = 0; apply(); running = false; return;
+    }
+    requestAnimationFrame(step);
+  };
+  const kick = () => { if (!running && !reduce) { running = true; requestAnimationFrame(step); } };
+  apply();
+  if (reduce) return;
+  setTimeout(kick, 500);
+  const anchor = () => { const r = wrap.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top }; };
+  card.addEventListener("pointerdown", e => {
+    drag = true; card.setPointerCapture(e.pointerId); card.classList.add("grab");
+    hint.classList.add("gone"); kick();
+  });
+  card.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const A = anchor();
+    const target = clamp(Math.atan2(-(e.clientX - A.x), Math.max(60, e.clientY - A.y)), -1.15, 1.15);
+    a1 += (target - a1) * .35;
+  });
+  const up = () => { if (!drag) return; drag = false; v1 = clamp(v1, -.09, .09); card.classList.remove("grab"); kick(); };
+  card.addEventListener("pointerup", up);
+  card.addEventListener("pointercancel", up);
+  wrap.parentElement.addEventListener("pointermove", e => {
+    if (drag || e.pointerType !== "mouse") return;
+    v1 += clamp(e.movementX, -30, 30) * .00006; kick();
+  }, { passive: true });
+}
+initBadge();
+
+/* =========================================================
+   STICKERS À DÉPLACER
+   ========================================================= */
+(function initStickers() {
+  const lid = $("#lid");
+  if (!lid) return;
+  let z = 20;
+  $$(".sticker", lid).forEach(s => {
+    s.addEventListener("pointerdown", e => {
+      if (getComputedStyle(s).position !== "absolute") return;
+      e.preventDefault();
+      const L = lid.getBoundingClientRect();
+      const bx = L.left + lid.clientLeft, by = L.top + lid.clientTop;
+      const ox = e.clientX - bx - s.offsetLeft, oy = e.clientY - by - s.offsetTop;
+      const W = lid.clientWidth, H = lid.clientHeight;
+      s.setPointerCapture(e.pointerId);
+      s.style.zIndex = ++z;
+      s.classList.add("drag");
+      const move = ev => {
+        const x = clamp(ev.clientX - bx - ox, -s.offsetWidth * .3, W - s.offsetWidth * .7);
+        const y = clamp(ev.clientY - by - oy, -s.offsetHeight * .3, H - s.offsetHeight * .7);
+        s.style.left = (x / W * 100) + "%";
+        s.style.top = (y / H * 100) + "%";
+      };
+      const up = () => {
+        s.classList.remove("drag");
+        s.removeEventListener("pointermove", move);
+        s.removeEventListener("pointerup", up);
+        s.removeEventListener("pointercancel", up);
+      };
+      s.addEventListener("pointermove", move);
+      s.addEventListener("pointerup", up);
+      s.addEventListener("pointercancel", up);
+    });
+  });
+})();
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+const toastEl = $("#toast");
+let toastT;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => toastEl.classList.remove("show"), 2400);
+}
+$$("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); toast("Copié !"); }
+  catch (e) { toast(b.dataset.copy); }
+}));
+$("#contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  if (!f.reportValidity()) return;
+  const nom = f.elements.nom.value.trim(), mail = f.elements.mail.value.trim(), msg = f.elements.message.value.trim();
+  const subject = `Portfolio : message de ${nom}`;
+  const body = `${msg}\n\n${nom} (${mail})`;
+  window.location.href = `mailto:lugane.luciathe@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  toast("Ouverture de votre messagerie…");
+});
+$("#year").textContent = new Date().getFullYear();
+
+/* =========================================================
+   DÉMARRAGE
+   ========================================================= */
+function countUp(el) {
+  const end = +el.dataset.count;
+  if (reduce) { el.textContent = end; return; }
+  const dur = 1500, t0 = performance.now(), fmt = n => n.toLocaleString("fr-FR");
+  const tick = now => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+    el.textContent = fmt(Math.round(end * e));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  el.textContent = 0;
+  requestAnimationFrame(tick);
+}
+const countObs = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { countUp(e.target); countObs.unobserve(e.target); }
+}), { threshold: .6 });
+requestAnimationFrame(() => {
+  document.body.classList.add("loaded");
+  setTimeout(() => $$(".hero [data-count]").forEach(countUp), 700);
+  $$("[data-count]").filter(el => !el.closest(".hero")).forEach(el => countObs.observe(el));
+});
+})();
+</script>
 </body>
 </html>
-```
