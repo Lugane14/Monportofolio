@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 146 62">
+  <!-- Generator: Adobe Illustrator 29.8.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 2)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#Dégradé_sans_nom_101);
+      }
+
+      .st0, .st1, .st2, .st3 {
+        fill-rule: evenodd;
+      }
+
+      .st1 {
+        fill: url(#Dégradé_sans_nom_108);
+      }
+
+      .st2 {
+        fill: url(#Dégradé_sans_nom_107);
+      }
+
+      .st4 {
+        fill: url(#Dégradé_sans_nom_7);
+      }
+
+      .st5 {
+        fill: #071f38;
+      }
+
+      .st3 {
+        fill: url(#Dégradé_sans_nom_10);
+      }
+
+      .st6 {
+        fill: url(#Dégradé_sans_nom_102);
+      }
+
+      .st7 {
+        fill: url(#Dégradé_sans_nom_104);
+      }
+
+      .st8 {
+        fill: url(#Dégradé_sans_nom_106);
+      }
+
+      .st9 {
+        fill: url(#Dégradé_sans_nom_103);
+      }
+
+      .st10 {
+        fill: url(#Dégradé_sans_nom_105);
+      }
+    </style>
+    <linearGradient id="Dégradé_sans_nom_10" data-name="Dégradé sans nom 10" x1="66.7" y1="33" x2="66.7" y2="63.3" gradientTransform="translate(0 64) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c56dec"/>
+      <stop offset="1" stop-color="#0a05c4"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_101" data-name="Dégradé sans nom 10" x1="79.3" y1="33" x2="79.3" y2="63.3" xlink:href="#Dégradé_sans_nom_10"/>
+    <linearGradient id="Dégradé_sans_nom_7" data-name="Dégradé sans nom 7" x1="83.3" y1="22.5" x2="96" y2="22.5" gradientTransform="translate(0 64) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0a05c4"/>
+      <stop offset=".2" stop-color="#3f22cf"/>
+      <stop offset=".5" stop-color="#7842db"/>
+      <stop offset=".7" stop-color="#a259e4"/>
+      <stop offset=".9" stop-color="#bb67e9"/>
+      <stop offset="1" stop-color="#c56dec"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_102" data-name="Dégradé sans nom 10" x1="58.7" y1="2.8" x2="58.7" y2="8" xlink:href="#Dégradé_sans_nom_10"/>
+    <linearGradient id="Dégradé_sans_nom_103" data-name="Dégradé sans nom 10" x1="64.9" y1="2.8" x2="64.9" y2="8" xlink:href="#Dégradé_sans_nom_10"/>
+    <linearGradient id="Dégradé_sans_nom_104" data-name="Dégradé sans nom 10" x1="73.9" y1="2.8" x2="73.9" y2="8" xlink:href="#Dégradé_sans_nom_10"/>
+    <linearGradient id="Dégradé_sans_nom_105" data-name="Dégradé sans nom 10" x1="80.8" y1="2.8" x2="80.8" y2="8" xlink:href="#Dégradé_sans_nom_10"/>
+    <linearGradient id="Dégradé_sans_nom_106" data-name="Dégradé sans nom 10" x1="87.3" y1="2.8" x2="87.3" y2="8" xlink:href="#Dégradé_sans_nom_10"/>
+    <linearGradient id="Dégradé_sans_nom_107" data-name="Dégradé sans nom 10" x1="25.8" y1="2.8" x2="25.8" y2="8" xlink:href="#Dégradé_sans_nom_10"/>
+    <linearGradient id="Dégradé_sans_nom_108" data-name="Dégradé sans nom 10" x1="358.9" y1="955.8" x2="358.9" y2="961" gradientTransform="translate(479 -898.5) rotate(-180) scale(1 -1)" xlink:href="#Dégradé_sans_nom_10"/>
+  </defs>
+  <g>
+    <path class="st5" d="M12,40.2c-.2,0-.2,0-.2.2v11.7c0,.2,0,.2.2.2h1.2c.2,0,.2,0,.2-.2v-5.2h9.8v5.2c0,.2,0,.2.3.2h1.2c.2,0,.2,0,.2-.2v-11.7c0-.2,0-.2-.2-.2h-1.2c-.2,0-.3,0-.3.2v5.1h-9.8v-5.1c0-.2,0-.2-.2-.2h-1.2ZM27.3,40.2c-.2,0-.2,0-.2.2v1c0,.2,0,.3.2.3h8.7c1.4,0,1.9.5,1.9,1.6v.8c0,1-.5,1.5-2.3,1.5h-8.2c-.2,0-.2,0-.2.2v.8c0,.2,0,.3.2.3h8.2c1.9,0,2.4.6,2.4,1.6v.9c0,1.1-.5,1.6-1.9,1.6h-8.7c-.2,0-.2,0-.2.3v1c0,.2,0,.2.2.2h9.1c2.3,0,3.1-1,3.1-2.8v-1c0-1.1-.4-1.9-1.4-2.3.9-.4,1.3-1.2,1.3-2.3v-.9c0-1.8-.9-2.8-3.2-2.8h-8.9ZM48,40.2c-.3,0-.4.1-.4.4v11.4c0,.3.1.4.4.4h1.9c.3,0,.4-.1.4-.4v-4.6h8.1v4.6c0,.3.1.4.4.4h1.9c.3,0,.4-.1.4-.4v-11.4c0-.3-.1-.4-.4-.4h-1.9c-.3,0-.4.1-.4.4v4.5h-8.1v-4.5c0-.3-.1-.4-.4-.4h-1.9ZM63.8,40.2c-.3,0-.4.1-.4.4v11.4c0,.3.1.4.4.4h1.9c.3,0,.4-.1.4-.4v-11.4c0-.3-.1-.4-.4-.4h-1.9ZM68,40.2c-.3,0-.4.1-.4.4v1.7c0,.3.1.4.4.4h5.5v9.3c0,.3.1.4.4.4h1.9c.3,0,.4-.1.4-.4v-9.3h5.5c.3,0,.4-.1.4-.4v-1.7c0-.3-.1-.4-.4-.4h-13.6,0ZM83.1,45.2v2.6c0,3.3,1.4,4.6,4.9,4.6h7.7c.3,0,.4-.1.4-.4v-1.6c0-.3-.1-.4-.4-.4h-7.6c-1.8,0-2.3-.5-2.3-2.4v-.3h9.8c.3,0,.4-.1.4-.4v-1.4c0-.3-.1-.4-.4-.4h-12.4ZM99.5,40.2c-1.2,0-1.5.5-1.5,1.8v10c0,.3.1.4.4.4h1.8c.3,0,.4-.1.4-.4v-9.1c0-.1,0-.2.1-.2h.2c.1,0,.2,0,.2.1l3.5,7.8c.6,1.3,1.1,1.7,2.2,1.7h.8c1.2,0,1.6-.4,2.2-1.7l3.5-7.8c0-.1.1-.1.2-.1h.2c.1,0,.1,0,.1.2v9.1c0,.3.1.4.4.4h1.8c.3,0,.4-.1.4-.4v-10c0-1.3-.3-1.8-1.5-1.8h-1.9c-1,0-1.4.2-1.8,1.3l-3.6,8.3c0,.1-.1.2-.2.2h-.2c-.1,0-.2,0-.2-.2l-3.6-8.3c-.5-1.1-.8-1.3-1.9-1.3h-1.9ZM125.4,40.2c-.7,0-1.3.3-1.8,1.3l-5.7,10.5c-.1.2,0,.4.2.4h2.3c.2,0,.3,0,.4-.2l1.2-2.2,1.1-2,2.7-5.1c0,0,.1-.1.2-.1h.1c0,0,.1,0,.2.1l2.8,5.1,1.1,2,1.2,2.2c0,.2.2.2.4.2h2.2c.3,0,.3-.2.2-.4l-5.8-10.5c-.6-1-1.1-1.3-2-1.3h-1Z"/>
+    <g>
+      <path class="st3" d="M66.1,17.8c-1.5,0-2.7,1.2-2.7,2.7s.5,1.8,1.2,2.2v5.5h-4v-14.4h13.7v-6.2c.7-.5,1.2-1.3,1.2-2.2,0-1.5-1.2-2.7-2.7-2.7s-2.7,1.2-2.7,2.7.5,1.9,1.4,2.3v3.3h-10.9V3.5h4.1v4.7h2.8V.7h-9.7v30.3h9.6v-8.2c.8-.5,1.3-1.3,1.3-2.3,0-1.5-1.2-2.7-2.7-2.7h0Z"/>
+      <path class="st0" d="M87.9.7h-9.4v8.2c-.8.5-1.3,1.3-1.3,2.3,0,1.5,1.2,2.7,2.7,2.7s2.7-1.2,2.7-2.7-.5-1.8-1.2-2.2V3.5h4v14.4h-13.7v6.2c-.7.5-1.2,1.3-1.2,2.2,0,1.5,1.2,2.7,2.7,2.7s2.7-1.2,2.7-2.7-.5-1.9-1.4-2.3v-3.3h10.9v7.5h-4.1v-4.7h-2.8v7.5h9.7V.7h-.2Z"/>
+    </g>
+    <path class="st4" d="M95.6,42.7c.2,0,.3-.1.3-.4v-1.7c0-.3-.1-.4-.4-.4h-7.6c-2.6,0-4,.7-4.6,2.4h12.3,0Z"/>
+  </g>
+  <g>
+    <path class="st6" d="M60.1,56.1c.9,0,1.2.5,1.2,1.1v.5c0,.8-.4,1.2-1.2,1.2h-2.7c-.3,0-.4.1-.4.4v.6c0,0,0,.1.1.1h4c.1,0,.2,0,.2.2v.6c0,.1,0,.2-.2.2h-4.5c-.5,0-.7-.2-.7-.6v-1.1c0-.8.4-1.2,1.2-1.2h2.7c.3,0,.4-.1.4-.4v-.3c0-.2-.1-.4-.4-.4h-3.6c-.1,0-.2,0-.2-.2v-.6c0-.1,0-.2.2-.2h3.7,0Z"/>
+    <path class="st9" d="M65.7,56.1c1.4,0,2,.5,2,1.9v1.2c0,1.4-.5,1.9-2,1.9h-1.6c-1.4,0-2-.5-2-1.9v-1.2c0-1.4.5-1.9,2-1.9h1.6ZM63.2,59.2c0,.7.2,1,.9,1h1.6c.7,0,.9-.2.9-1v-1.1c0-.7-.2-1-.9-1h-1.6c-.7,0-.9.2-.9,1v1.1Z"/>
+    <path class="st7" d="M74.1,56.1c.4,0,.6.1.8.5l2.3,4.2c0,0,0,.2,0,.2h-.9c0,0-.1,0-.2,0l-.5-.9h-3.3l-.5.9c0,0,0,0-.2,0h-.9c-.1,0-.1,0,0-.2l2.3-4.2c.2-.4.4-.5.7-.5h.4,0ZM72.7,59.3h2.4l-1.1-2.1s0,0,0,0h0s0,0,0,0l-1.1,2.1h0Z"/>
+    <path class="st10" d="M79.1,56.1c.5,0,.5,0,.8.4l2.6,3.4s0,0,0,0h0s0,0,0,0v-3.7c0-.1,0-.2.2-.2h.7c.1,0,.2,0,.2.2v4.1c0,.6-.2.7-.6.7h-.6c-.4,0-.5,0-.8-.4l-2.6-3.4s0,0,0,0h0s0,0,0,0v3.7c0,.1,0,.2-.2.2h-.7c-.1,0-.2,0-.2-.2v-4.1c0-.6.2-.7.6-.7h.6,0Z"/>
+    <path class="st8" d="M89.6,56.1c.1,0,.2,0,.2.2v.7c0,.1,0,.2-.2.2h-3.5c-.3,0-.4.1-.4.4v.2c0,.3.1.4.4.4h2.6c.8,0,1.2.4,1.2,1.2v.6c0,.7-.4,1.1-1.2,1.1h-3.9c-.1,0-.2,0-.2-.2v-.7c0-.1,0-.2.2-.2h3.7c.3,0,.4-.1.4-.4v-.3c0-.3-.1-.4-.4-.4h-2.6c-.8,0-1.2-.4-1.2-1.2v-.5c0-.7.4-1.1,1.2-1.1h3.7Z"/>
+  </g>
+  <path class="st2" d="M40,59.3c0,1.1-.9,2-2,2s-1.6-.5-1.9-1.2H11.7v-1.6h24.4c.3-.7,1-1.2,1.9-1.2s2,.9,2,2h0Z"/>
+  <path class="st1" d="M106,59.3c0-1.1.9-2,2-2s1.6.5,1.9,1.2h24.4v1.6h-24.4c-.3.7-1,1.2-1.9,1.2s-2-.9-2-2h0Z"/>
+</svg>

@@ -309,6 +309,7 @@ svg{display:block}
 /* ---------- 06 Mon école ---------- */
 .school{display:grid;grid-template-columns:.95fr 1.05fr;gap:1.5rem;align-items:stretch}
 .id-card .kv{margin-top:.6rem}
+.school-logo{display:block;width:auto;height:64px;margin-bottom:1.2rem}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
 .kpi{display:flex;flex-direction:column;justify-content:center;padding:1.5rem 1.4rem;background:var(--bg);border:var(--b);border-radius:var(--r);box-shadow:var(--sh);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .kpi:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:9px 9px 0 var(--ink)}
@@ -760,6 +761,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
   <symbol id="i-net" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M5 16v-3h14v3M12 8v5"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
   <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
 </svg>
 
@@ -1132,11 +1134,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 
     <div class="school">
       <article class="card org id-card reveal">
-        <svg class="doodle cap" viewBox="0 0 92 84" aria-hidden="true">
-          <path class="base" d="M22 34v18c0 7 46 7 46 0V34L45 44Z"/>
-          <path class="top" d="M45 8l41 18-41 18L4 26Z"/>
-          <g class="tassel"><path d="M84 26v24"/><circle class="ts" cx="84" cy="54" r="4.5"/></g>
-        </svg>
+        <img class="school-logo" src="h3hitema-logo.svg" alt="Logo de l’école H3 Hitema" width="146" height="62">
         <small class="lbl">Fiche d’identité</small>
         <h3>H3 Hitema</h3>
         <dl class="kv">
@@ -1349,7 +1347,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <section class="section" id="contact" data-nav="contact">
   <div class="container">
     <header class="sh reveal" style="--c:var(--coral)"><span class="sn">15</span><h2>Me contacter<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2></header>
-    <p class="lead reveal">Une offre d’alternance, une question sur mon parcours ? Écrivez-moi un petit mot, ou retrouvez-moi sur <a href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue)">LinkedIn</a>.</p>
+    <p class="lead reveal">Une offre d’alternance, une question sur mon parcours ? Écrivez-moi un petit mot, ou retrouvez-moi sur <a href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue)">LinkedIn</a> et <a href="https://github.com/Lugane14" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue)">GitHub</a>.</p>
     <div class="postcard reveal">
       <form class="pc-msg" id="contactForm" novalidate>
         <p class="pc-title">Bonjour Lugane,</p>
@@ -1369,6 +1367,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
           <p class="pc-line">Lugane Luciathe</p>
           <p class="pc-line"><a href="mailto:lugane.luciathe@outlook.com">lugane.luciathe@outlook.com</a><button class="copy" data-copy="lugane.luciathe@outlook.com" aria-label="Copier l’adresse e-mail"><svg class="ic"><use href="#i-copy"/></svg></button></p>
           <p class="pc-line"><a href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener">LinkedIn : Lugane Luciathe</a><a class="copy" href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener" aria-label="Ouvrir mon profil LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a></p>
+          <p class="pc-line"><a href="https://github.com/Lugane14" target="_blank" rel="noopener">GitHub : Lugane14</a><a class="copy" href="https://github.com/Lugane14" target="_blank" rel="noopener" aria-label="Ouvrir mon profil GitHub"><svg class="ic"><use href="#i-github"/></svg></a></p>
           <p class="pc-line">92220 Bagneux</p>
         </div>
       </div>
