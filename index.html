@@ -405,22 +405,37 @@ svg{display:block}
 .e5-legend li.ok b{color:var(--ink)}
 .e5-legend li.ok::before{content:"✔";position:absolute;left:-1.25rem;top:0;font-size:.75rem;font-weight:800;color:var(--green)}
 
-/* ---------- 08 Compétences ---------- */
-.c-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
-.c-card{display:flex;flex-direction:column;gap:.9rem;padding:1.15rem 1.25rem;box-shadow:var(--sh-s)}
-.c-head{display:flex;align-items:center;gap:.75rem}
-.c-n{flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border:var(--b);border-radius:8px;background:var(--sky);font:800 1rem var(--f-head)}
-.c-card:nth-child(3n+2) .c-n{background:var(--yellow)} .c-card:nth-child(3n) .c-n{background:var(--pink)}
-.c-card h4{margin:0;font-size:1.02rem;line-height:1.25}
-.c-meter{display:flex;align-items:center;gap:.95rem}
-.c-rs{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:auto;padding-top:.75rem;border-top:1.5px dashed var(--rule)}
-.c-rs em{font-style:normal;font-size:.82rem;color:var(--grey)}
-.batt{position:relative;width:54px;height:26px;padding:2px;border:var(--b);border-radius:6px}
-.batt::after{content:"";position:absolute;right:-8px;top:6px;width:5px;height:9px;border-radius:0 2px 2px 0;background:var(--ink)}
-.batt i{display:block;width:0;height:100%;border-radius:2px;background:var(--bc);transition:width 1.3s var(--ease) .3s}
-.c-card.in .batt i{width:calc(var(--lvl)*100%)}
-.batt[data-l="hi"]{--bc:var(--green)} .batt[data-l="mid"]{--bc:var(--yellow)} .batt[data-l="lo"]{--bc:var(--coral)}
-.c-count{font:600 .76rem var(--f-mono);color:var(--muted)}
+/* ---------- 08 Compétences : liste compacte, un bloc s'ouvre au clic ---------- */
+.cl-hint{margin:-.6rem 0 1rem;font-size:.88rem;color:var(--ink-2)}
+.comp-list{background:var(--card);border:var(--b);border-radius:var(--r);box-shadow:var(--sh-s);overflow:hidden}
+.cl{border-top:1.5px dashed var(--rule)}
+.cl:first-child{border-top:none}
+.cl summary{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:.8rem;padding:.6rem 1.1rem;cursor:pointer;list-style:none;transition:background-color .2s}
+.cl summary::-webkit-details-marker{display:none}
+.cl summary:hover,.cl[open] summary{background:var(--yellow-l)}
+.cl summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.c-n{flex:none;display:grid;place-items:center;width:1.8rem;height:1.8rem;border:var(--b);border-radius:7px;background:var(--sky);font:800 .88rem var(--f-head)}
+.cl:nth-child(3n+2) .c-n{background:var(--yellow)} .cl:nth-child(3n) .c-n{background:var(--pink)}
+.cl-t{font:800 .95rem/1.25 var(--f-head)}
+.cl-c{font:600 .74rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-chev{display:grid;place-items:center;width:1.45rem;height:1.45rem;border:1.5px solid var(--ink);border-radius:50%;background:#fff;font:800 .95rem/1 var(--f-head);transition:transform .25s var(--spring)}
+.cl[open] .cl-chev{transform:rotate(45deg)}
+.cl-body{padding:.8rem 1.1rem 1rem 3.7rem}
+.cl-items{list-style:none;display:grid;gap:.75rem}
+.cl-items li{display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem}
+.cl-items b{font:700 .78rem/1.5 var(--f-mono);color:var(--blue)}
+.cl-lbl{display:block;font-size:.76rem;line-height:1.35;color:var(--muted)}
+.cl-items p{margin:.15rem 0 .35rem;font-size:.92rem;line-height:1.45}
+.cl-rs{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem}
+.cl-rs a{font:700 .72rem var(--f-mono);color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.cl-todo{margin-top:.75rem;font-size:.8rem;color:var(--muted)}
+.cl-items + .cl-todo{padding-top:.6rem;border-top:1.5px dashed var(--rule)}
+.cl-body > .cl-todo:first-child{margin-top:0}
+.sub-h.tight{margin-top:2.6rem}
+@media (max-width:600px){
+  .cl summary{gap:.6rem;padding:.6rem .85rem}
+  .cl-body{padding:.7rem .85rem .9rem}
+}
 .r-chip{padding:.12rem .38rem;border:1.5px solid var(--ink);border-radius:5px;font:700 .68rem var(--f-mono);transition:transform .2s var(--spring)}
 .r-chip:hover{transform:translateY(-2px) rotate(-3deg)}
 .r-chip.ok{background:var(--mint)} .r-chip.wip{background:var(--yellow)} .r-chip.todo{background:#ececf0}
@@ -1270,13 +1285,10 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <section class="section" id="competences" data-nav="competences">
   <div class="container">
     <header class="sh reveal" style="--c:var(--blue)"><span class="sn">08</span><h2>Compétences<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">bloc 1 du référentiel</span></header>
-    <div class="card pending reveal">
-      <span class="stamp todo">En attente</span>
-      <h3>Les compétences du bloc 1</h3>
-      <p>Cette partie sera complétée prochainement.</p>
-    </div>
+    <p class="cl-hint reveal">Cliquez sur un bloc pour voir comment je mets chaque compétence en œuvre, et dans quelles réalisations.</p>
+    <div class="comp-list reveal" id="compGrid"></div>
 
-    <h3 class="sub-h reveal">Outils et technologies</h3>
+    <h3 class="sub-h tight reveal">Outils et technologies</h3>
     <div class="lvl-legend reveal">
       <span><i class="dot" data-l="3" aria-hidden="true"></i><strong>Maîtrisé</strong> utilisé souvent en entreprise</span>
       <span><i class="dot" data-l="2" aria-hidden="true"></i><strong>Pratiqué</strong> en entreprise ou en formation</span>
@@ -1760,18 +1772,36 @@ function renderTable() {
   }).join("")}</ul></div>`).join("");
 }
 
+/* Compétences du bloc 1 : ce que je sais faire. Les réalisations qui le prouvent sont retrouvées
+   dans REAL ; [texte, lien, libellé du lien] quand la preuve est ailleurs sur le site. */
+const COMP_TXT = {
+  "1.1": ["J’ai inventorié le parc avec GLPI et diagnostiqué le matériel des postes (disque, RAM)."],
+  "1.3": ["J’ai créé des profils dans GLPI pour que chaque compte n’ait accès qu’à ce qui lui est utile."],
+  "1.4": ["J’ai appliqué des correctifs de sécurité par script sur 100 postes, sans bloquer les utilisateurs."],
+  "2.1": ["J’enregistre et je suis les demandes sous forme de tickets dans GLPI."],
+  "2.2": ["Je traite des demandes sur les postes : mises à jour, réinstallation, pannes matérielles."],
+  "5.1": ["Je teste un service avant de le livrer : connexion, tickets et inventaire dans GLPI."],
+  "5.2": ["Je déploie des services : GLPI, machines virtuelles Debian, hyperviseur Proxmox."],
+  "5.3": ["J’accompagne les utilisateurs quand je leur remets un poste préparé."],
+  "6.1": ["Je me suis monté un labo virtuel avec VMware, Debian et Proxmox."],
+  "6.2": ["Je fais une veille sur les rançongiciels.", "#veille", "Ma veille"],
+  "6.3": ["Je présente mon parcours sur ce portfolio, LinkedIn et GitHub.", "https://www.linkedin.com/in/lugane-luciathe-62610438b/", "LinkedIn"],
+  "6.4": ["Je cherche une alternance en systèmes et réseaux pour ma 2e année.", "#contact", "Me contacter"]
+};
+
 function renderComp() {
-  $("#compGrid").innerHTML = COMP.map((b, i) => {
-    const covered = b.items.filter(([c]) => REAL.some(r => r.comp.includes(c))).length;
-    const ratio = covered / b.items.length;
-    const lvl = ratio >= .6 ? "hi" : ratio >= .3 ? "mid" : "lo";
-    // Réalisations qui couvrent au moins une sous-compétence de ce bloc
-    const rs = REAL.filter(r => r.comp.some(c => c.startsWith(b.n + ".")));
-    return `<article class="card c-card reveal" style="--i:${i % 3}">
-      <div class="c-head"><span class="c-n">${b.n}</span><h4 title="${esc(b.titre)}">${esc(b.court)}</h4></div>
-      <div class="c-meter"><div class="batt" data-l="${lvl}" style="--lvl:${ratio.toFixed(3)}"><i></i></div><span class="c-count">${covered} / ${b.items.length} sous-compétences</span></div>
-      <div class="c-rs">${rs.length ? rs.map(r => `<button class="r-chip ${STATUS[r.statut].cls}" data-open="${r.id}" title="${esc(r.titre)}">${r.id}</button>`).join("") : `<em>Aucune réalisation pour l’instant</em>`}</div>
-    </article>`;
+  $("#compGrid").innerHTML = COMP.map(b => {
+    const done = b.items.filter(([c]) => COMP_TXT[c]);
+    const todo = b.items.filter(([c]) => !COMP_TXT[c]).map(([c]) => c);
+    const body = done.length
+      ? `<ul class="cl-items">${done.map(([c, l]) => {
+          const [txt, href, lien] = COMP_TXT[c];
+          const rs = REAL.filter(r => r.comp.includes(c));
+          const link = href ? `<a href="${esc(href)}"${href.startsWith("http") ? ` target="_blank" rel="noopener"` : ""}>${esc(lien)}</a>` : "";
+          return `<li><b>${c}</b><div><span class="cl-lbl">${esc(l)}</span><p>${esc(txt)}</p>${rs.length || link ? `<div class="cl-rs">${rs.map(r => `<button class="r-chip ${STATUS[r.statut].cls}" data-open="${r.id}" title="${esc(r.titre)}">${r.id}</button>`).join("")}${link}</div>` : ""}</div></li>`;
+        }).join("")}</ul>${todo.length ? `<p class="cl-todo">À venir : ${todo.join(", ")}</p>` : ""}`
+      : `<p class="cl-todo">À venir : ces compétences viendront avec mes projets de 2e année.</p>`;
+    return `<details class="cl"><summary><span class="c-n">${b.n}</span><span class="cl-t" title="${esc(b.titre)}">${esc(b.court)}</span><span class="cl-c">${done.length} / ${b.items.length}</span><span class="cl-chev" aria-hidden="true">+</span></summary><div class="cl-body">${body}</div></details>`;
   }).join("");
 }
 
@@ -1812,8 +1842,7 @@ function renderTools() {
     </div>`).join("");
 }
 
-renderReal(); renderTable(); renderLex(); renderTools();
-if ($("#compGrid")) renderComp(); // cartes de compétences : section en attente pour l’instant
+renderReal(); renderTable(); renderLex(); renderTools(); renderComp();
 
 /* =========================================================
    APPARITIONS
