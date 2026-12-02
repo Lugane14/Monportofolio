@@ -591,15 +591,21 @@ svg{display:block}
 /* ---------- 14 Contact : carte postale ---------- */
 .postcard{position:relative;display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden;background:#fffdf6;border:var(--b);border-radius:10px;box-shadow:var(--sh);transform:rotate(-.7deg)}
 .pc-msg{padding:2.2rem 2.4rem;border-right:2px solid var(--rule)}
-.pc-title{margin-bottom:1.2rem;font:700 2.6rem/1 var(--f-hand);color:var(--blue);transform:rotate(-2deg);transform-origin:left}
-.pc-field{display:block;margin-bottom:1.15rem}
-.pc-field span{display:block;font:700 .68rem var(--f-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
-.pc-field input,.pc-field textarea{width:100%;padding:.35rem 0;border:none;border-bottom:2px solid var(--ink);background:transparent;font:700 1.45rem/1.2 var(--f-hand);color:var(--ink);outline:none;transition:border-color .2s}
-.pc-field input:focus{border-color:var(--blue)}
-.pc-field textarea{min-height:170px;border-bottom:none;line-height:34px;resize:vertical;background:repeating-linear-gradient(transparent 0 32px,var(--rule) 32px 34px)}
-.pc-field ::placeholder{color:#b9b4a6}
-.pc-send{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:.4rem}
-.pc-send small{font-size:.82rem;color:var(--muted)}
+.pc-title{margin-bottom:1.3rem;font:800 1.5rem/1.2 var(--f-head);letter-spacing:-.02em;color:var(--ink)}
+.pc-field{display:block;margin-bottom:1.1rem}
+.pc-field span{display:block;margin-bottom:.4rem;font:600 .92rem/1.3 var(--f-body);color:var(--ink)}
+.pc-field input,.pc-field textarea{width:100%;padding:.8rem .95rem;border:2px solid var(--ink);border-radius:10px;background:#fff;font:500 1rem/1.5 var(--f-body);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.pc-field input:focus,.pc-field textarea:focus{border-color:var(--blue);box-shadow:3px 3px 0 var(--blue)}
+.pc-field textarea{min-height:160px;resize:vertical}
+.pc-field ::placeholder{color:#9a968c}
+.pc-field input:user-invalid,.pc-field textarea:user-invalid{border-color:var(--coral)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pc-send{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:.4rem}
+.pc-send small{font-size:.84rem;color:var(--muted)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.pc-status{margin-top:1rem;padding:.8rem 1rem;border:2px solid currentColor;border-radius:10px;font-weight:600;font-size:.95rem}
+.pc-status.ok{color:var(--green);background:#e9f8ef}
+.pc-status.err{color:#c0392b;background:#fdeceb}
 .pc-addr{position:relative;min-height:400px;padding:2rem 2.2rem}
 .pc-stamp{position:absolute;top:1.6rem;right:1.6rem;width:112px;height:140px;padding:9px;background:#fff;
   -webkit-mask:radial-gradient(circle 5px,#0000 95%,#000) -7px -7px/14px 14px round,linear-gradient(#000 0 0) 7px 7px/calc(100% - 14px) calc(100% - 14px) no-repeat;
@@ -611,8 +617,8 @@ svg{display:block}
 .postmark{position:absolute;top:5.4rem;right:7.6rem;display:grid;place-items:center;width:98px;height:98px;border:2.5px solid rgba(24,24,31,.55);border-radius:50%;text-align:center;font:700 .66rem/1.35 var(--f-mono);color:rgba(24,24,31,.6);transform:rotate(-14deg)}
 .postmark::after{content:"";position:absolute;left:80%;top:28%;width:120px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3Cg fill='none' stroke='%2318181f' stroke-opacity='.5' stroke-width='2.4'%3E%3Cpath d='M0 6q10-6 20 0t20 0 20 0 20 0 20 0 20 0'/%3E%3Cpath d='M0 20q10-6 20 0t20 0 20 0 20 0 20 0 20 0'/%3E%3Cpath d='M0 34q10-6 20 0t20 0 20 0 20 0 20 0 20 0'/%3E%3C/g%3E%3C/svg%3E") no-repeat}
 .pc-lines{margin-top:12.5rem}
-.pc-to{font:700 1.55rem var(--f-hand);color:var(--coral)}
-.pc-line{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem 0;border-bottom:2px solid var(--rule);font-weight:700}
+.pc-to{font:700 .78rem var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.pc-line{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.65rem 0;border-bottom:2px solid var(--rule);font:600 .98rem var(--f-body)}
 .pc-line a{text-decoration:none;word-break:break-all}
 .pc-line a:hover{color:var(--blue)}
 .copy{flex:none;display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--ink);border-radius:9px;background:#fff;transition:transform .2s var(--spring),background-color .2s}
@@ -789,8 +795,8 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
     <nav class="nav-links" aria-label="Navigation principale">
       <span class="nav-mark" aria-hidden="true"></span>
       <a href="#parcours">Parcours</a>
-      <a href="#bts">BTS SIO</a>
       <a href="#ecole">École</a>
+      <a href="#bts">BTS SIO</a>
       <a href="#experiences">Expériences</a>
       <a href="#realisations">Réalisations</a>
       <a href="#competences">Compétences</a>
@@ -808,20 +814,19 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <div class="menu" id="menu" inert>
   <ol>
     <li><a href="#parcours"><small>01</small><span>Parcours</span></a></li>
-    <li><a href="#bts"><small>02</small><span>Le BTS SIO</span></a></li>
-    <li><a href="#experiences"><small>03</small><span>Expériences</span></a></li>
-    <li><a href="#cv"><small>04</small><span>CV</span></a></li>
-    <li><a href="#entreprise"><small>05</small><span>Mon entreprise</span></a></li>
-    <li><a href="#ecole"><small>06</small><span>Mon école</span></a></li>
-    <li><a href="#realisations"><small>07</small><span>Réalisations E5</span></a></li>
-    <li><a href="#synthese"><small>08</small><span>Tableau de synthèse</span></a></li>
-    <li><a href="#competences"><small>09</small><span>Compétences</span></a></li>
-    <li><a href="#e6"><small>10</small><span>Épreuve E6</span></a></li>
-    <li><a href="#veille"><small>11</small><span>Veille</span></a></li>
-    <li><a href="#certifications"><small>12</small><span>Certifications</span></a></li>
-    <li><a href="#lexique"><small>13</small><span>Lexique</span></a></li>
-    <li><a href="#projet"><small>14</small><span>Projet pro</span></a></li>
-    <li><a href="#contact"><small>15</small><span>Contact</span></a></li>
+    <li><a href="#ecole"><small>02</small><span>Mon école</span></a></li>
+    <li><a href="#bts"><small>03</small><span>Le BTS SIO</span></a></li>
+    <li><a href="#experiences"><small>04</small><span>Expériences</span></a></li>
+    <li><a href="#cv"><small>05</small><span>CV</span></a></li>
+    <li><a href="#realisations"><small>06</small><span>Réalisations E5</span></a></li>
+    <li><a href="#synthese"><small>07</small><span>Tableau de synthèse</span></a></li>
+    <li><a href="#competences"><small>08</small><span>Compétences</span></a></li>
+    <li><a href="#e6"><small>09</small><span>Épreuve E6</span></a></li>
+    <li><a href="#veille"><small>10</small><span>Veille</span></a></li>
+    <li><a href="#certifications"><small>11</small><span>Certifications</span></a></li>
+    <li><a href="#lexique"><small>12</small><span>Lexique</span></a></li>
+    <li><a href="#projet"><small>13</small><span>Projet pro</span></a></li>
+    <li><a href="#contact"><small>14</small><span>Contact</span></a></li>
   </ol>
 </div>
 
@@ -961,16 +966,48 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
   </div>
 </section>
 
-<!-- ================= 02 BTS SIO ================= -->
+<!-- ================= 02 MON ÉCOLE ================= -->
+<section class="section" id="ecole" data-nav="ecole">
+  <div class="container">
+    <header class="sh reveal" style="--c:var(--green)"><span class="sn">02</span><h2>Mon école<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">H3 Hitema</span></header>
+    <p class="lead reveal">H3 Hitema est une école d’informatique tournée vers l’alternance, du Bac+2 au Bac+5. J’y prépare le BTS SIO option SISR depuis 2025.</p>
+
+    <div class="school">
+      <article class="card org id-card reveal">
+        <img class="school-logo" src="h3hitema-logo.svg" alt="Logo de l’école H3 Hitema" width="146" height="62">
+        <small class="lbl">Fiche d’identité</small>
+        <h3>H3 Hitema</h3>
+        <dl class="kv">
+          <div><dt>Domaine</dt><dd>Informatique, en alternance ou en initial</dd></div>
+          <div><dt>Niveaux</dt><dd>Bac+2 à Bac+5</dd></div>
+          <div><dt>Formations</dt><dd>BTS, titres pro, Bachelors, Mastères</dd></div>
+          <div><dt>Campus de Paris</dt><dd>34 bis rue du Cotentin, Paris 15e</dd></div>
+          <div><dt>Autre campus</dt><dd>Bordeaux-Mérignac</dd></div>
+          <div><dt>Alternance</dt><dd>100 % des étudiants accompagnés dans leur recherche</dd></div>
+        </dl>
+        <a class="btn sm" href="https://www.h3hitema.fr/" target="_blank" rel="noopener" style="margin-top:1.4rem">Site de l’école ↗</a>
+      </article>
+      <div class="kpis">
+        <div class="kpi reveal" style="--i:0;--bg:var(--yellow)"><b><span data-count="20">20</span> ans</b><p>d’expertise dans la formation informatique</p></div>
+        <div class="kpi reveal" style="--i:1;--bg:var(--sky)"><b>+<span data-count="300">300</span></b><p>étudiants accueillis chaque année</p></div>
+        <div class="kpi reveal" style="--i:2;--bg:var(--mint)"><b><span data-count="97">97</span> %</b><p>d’insertion professionnelle (promotion 2021)</p></div>
+        <div class="kpi reveal" style="--i:3;--bg:var(--pink)"><b><span data-count="600">600</span></b><p>entreprises partenaires à Paris et Bordeaux</p></div>
+      </div>
+    </div>
+
+    <p class="src reveal">Source : <a href="https://www.h3hitema.fr/" target="_blank" rel="noopener">h3hitema.fr</a>, consulté en novembre 2026.</p>
+  </div>
+</section>
+
+<!-- ================= 03 BTS SIO ================= -->
 <section class="section" id="bts" data-nav="bts">
   <div class="container">
-    <header class="sh reveal" style="--c:var(--coral)"><span class="sn">02</span><h2>Le BTS SIO<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">la formation</span></header>
+    <header class="sh reveal" style="--c:var(--coral)"><span class="sn">03</span><h2>Le BTS SIO<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">la formation</span></header>
     <div class="bts">
       <div class="card bts-intro reveal">
         <h3>Services Informatiques aux Organisations</h3>
         <p>Un diplôme <strong>Bac+2</strong> en deux ans, pour devenir technicien informatique en entreprise : installer, administrer et sécuriser les services informatiques, ou développer des applications.</p>
         <p>Je le prépare à <strong>H3 Hitema</strong>, au rythme de l’alternance (3 jours en entreprise, 2 jours à l’école). En ce moment, je cherche mon entreprise d’accueil.</p>
-        <a class="btn sm" href="#ecole" style="margin-top:1.3rem">Découvrir l’école <svg class="ic mv"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="grid">
         <article class="card opt mine lift reveal" style="--i:1">
@@ -996,13 +1033,44 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
       <div class="card bloc lift reveal" style="--i:1"><span class="n">2</span><div><h4>Administration des systèmes et des réseaux</h4><small>Épreuve E6 · option SISR</small></div></div>
       <div class="card bloc lift reveal" style="--i:2"><span class="n">3</span><div><h4>Cybersécurité des services informatiques</h4><small>Bloc 3</small></div></div>
     </div>
+
+    <h3 class="sub-h reveal">Le BTS SIO SISR à H3 Hitema <span class="hand">en chiffres</span></h3>
+    <div class="facts">
+      <div class="fact reveal" style="--i:0"><b>2 ans</b><p>de formation</p></div>
+      <div class="fact reveal" style="--i:1"><b><span data-count="1350">1 350</span> h</b><p>de cours</p></div>
+      <div class="fact reveal" style="--i:2"><b><span data-count="120">120</span></b><p>crédits ECTS</p></div>
+      <div class="fact reveal" style="--i:3"><b>~25</b><p>élèves par classe</p></div>
+      <div class="fact reveal" style="--i:4"><b>3 j / 2 j</b><p>entreprise / école</p></div>
+    </div>
+    <div class="school-2">
+      <article class="card chart-card reveal">
+        <h4>Taux de réussite au BTS SIO SISR</h4>
+        <p class="chart-sub">Après rattrapage, chiffres publiés par l’école</p>
+        <div class="bars" role="img" aria-label="Taux de réussite : 88 % en 2022, 67 % en 2023, 79 % en 2024">
+          <div class="bar" style="--v:88" title="Session 2022 : 88 % de réussite"><span class="bv">88 %</span><i></i><span class="bl">2022</span></div>
+          <div class="bar" style="--v:67" title="Session 2023 : 67 % de réussite"><span class="bv">67 %</span><i></i><span class="bl">2023</span></div>
+          <div class="bar" style="--v:79" title="Session 2024 : 79 % de réussite"><span class="bv">79 %</span><i></i><span class="bl">2024</span></div>
+        </div>
+      </article>
+      <article class="card prog-card reveal" style="--i:1">
+        <h4>Au programme</h4>
+        <div class="prog">
+          <div><h5>Enseignement général</h5><div class="chips"><span class="chip">Culture générale</span><span class="chip">Anglais</span><span class="chip">Maths pour l’informatique</span><span class="chip">Culture éco, juridique &amp; managériale</span></div></div>
+          <div><h5>Bloc 1 · Support et services</h5><div class="chips"><span class="chip">Patrimoine informatique</span><span class="chip">Incidents &amp; assistance</span><span class="chip">Mode projet</span><span class="chip">Mise à disposition de services</span></div></div>
+          <div><h5>Bloc 2 · Option SISR</h5><div class="chips"><span class="chip">Administration systèmes &amp; réseaux</span><span class="chip">Conception d’infrastructure</span><span class="chip">Exploitation &amp; supervision</span></div></div>
+          <div><h5>Bloc 3 · Cybersécurité</h5><div class="chips"><span class="chip">Cybersécurisation des services</span></div></div>
+        </div>
+        <p class="note-sm">Diplôme d’État · RNCP 40792 · aucun frais pour l’alternant (hors CVEC)</p>
+      </article>
+    </div>
+    <p class="src reveal">Source : <a href="https://www.h3hitema.fr/formation/bts-sio-option-sisr/" target="_blank" rel="noopener">fiche BTS SIO option SISR de H3 Hitema</a>, consultée en novembre 2026.</p>
   </div>
 </section>
 
-<!-- ================= 03 EXPÉRIENCES ================= -->
+<!-- ================= 04 EXPÉRIENCES ================= -->
 <section class="section" id="experiences" data-nav="experiences">
   <div class="container">
-    <header class="sh reveal" style="--c:var(--green)"><span class="sn">03</span><h2>Mes expériences<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">en entreprise</span></header>
+    <header class="sh reveal" style="--c:var(--green)"><span class="sn">04</span><h2>Mes expériences<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">en entreprise</span></header>
     <p class="lead reveal">Une alternance et trois stages, toujours côté technique : support aux utilisateurs, postes de travail, comptes et droits. Sélectionnez un onglet pour le détail.</p>
 
     <div class="folder reveal">
@@ -1094,10 +1162,10 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
   </div>
 </section>
 
-<!-- ================= 04 CV ================= -->
+<!-- ================= 05 CV ================= -->
 <section class="section" id="cv" data-nav="experiences">
   <div class="container">
-    <header class="sh reveal" style="--c:var(--orange)"><span class="sn">04</span><h2>Mon CV<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2></header>
+    <header class="sh reveal" style="--c:var(--orange)"><span class="sn">05</span><h2>Mon CV<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2></header>
     <div class="cv-box">
       <div class="reveal">
         <h3>Tout tient sur une page.</h3>
@@ -1122,98 +1190,10 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
   </div>
 </section>
 
-<!-- ================= 05 ENTREPRISE & ÉCOLE ================= -->
-<section class="section" id="entreprise" data-nav="experiences">
-  <div class="container">
-    <header class="sh reveal" style="--c:var(--blue)"><span class="sn">05</span><h2>Mon entreprise<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">dernière alternance</span></header>
-    <div class="grid g2">
-      <article class="card org lift reveal" style="--i:0">
-        <img class="school-logo" src="espci-logo.svg" alt="Logo ESPCI Paris">
-        <small class="lbl">Ma dernière alternance</small>
-        <h3>ESPCI Paris</h3>
-        <p>École d’ingénieurs et centre de recherche en physique, chimie et biologie, au cœur du 5e arrondissement. J’y ai été technicien informatique pendant ma 1re année de BTS.</p>
-        <dl class="kv">
-          <div><dt>Poste</dt><dd>Technicien informatique</dd></div>
-          <div><dt>Période</dt><dd>Oct. 2025 – janv. 2026</dd></div>
-          <div><dt>Lieu</dt><dd>Paris 5e</dd></div>
-        </dl>
-      </article>
-      <div class="postit reveal" style="--i:1">
-        <span class="tape-bit"></span>
-        <h3>Et ma prochaine entreprise ?</h3>
-        <p>Pour l’instant, la place est libre. Je cherche une alternance pour ma 2e année de BTS SIO SISR, et je peux commencer tout de suite.</p>
-        <a class="btn" href="#contact">C’est peut-être vous <svg class="ic mv"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 06 MON ÉCOLE ================= -->
-<section class="section" id="ecole" data-nav="ecole">
-  <div class="container">
-    <header class="sh reveal" style="--c:var(--green)"><span class="sn">06</span><h2>Mon école<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">H3 Hitema</span></header>
-    <p class="lead reveal">H3 Hitema est une école d’informatique tournée vers l’alternance, du Bac+2 au Bac+5. J’y prépare le BTS SIO option SISR depuis 2025.</p>
-
-    <div class="school">
-      <article class="card org id-card reveal">
-        <img class="school-logo" src="h3hitema-logo.svg" alt="Logo de l’école H3 Hitema" width="146" height="62">
-        <small class="lbl">Fiche d’identité</small>
-        <h3>H3 Hitema</h3>
-        <dl class="kv">
-          <div><dt>Domaine</dt><dd>Informatique, en alternance ou en initial</dd></div>
-          <div><dt>Niveaux</dt><dd>Bac+2 à Bac+5</dd></div>
-          <div><dt>Formations</dt><dd>BTS, titres pro, Bachelors, Mastères</dd></div>
-          <div><dt>Campus de Paris</dt><dd>34 bis rue du Cotentin, Paris 15e</dd></div>
-          <div><dt>Autre campus</dt><dd>Bordeaux-Mérignac</dd></div>
-          <div><dt>Alternance</dt><dd>100 % des étudiants accompagnés dans leur recherche</dd></div>
-        </dl>
-        <a class="btn sm" href="https://www.h3hitema.fr/" target="_blank" rel="noopener" style="margin-top:1.4rem">Site de l’école ↗</a>
-      </article>
-      <div class="kpis">
-        <div class="kpi reveal" style="--i:0;--bg:var(--yellow)"><b><span data-count="20">20</span> ans</b><p>d’expertise dans la formation informatique</p></div>
-        <div class="kpi reveal" style="--i:1;--bg:var(--sky)"><b>+<span data-count="300">300</span></b><p>étudiants accueillis chaque année</p></div>
-        <div class="kpi reveal" style="--i:2;--bg:var(--mint)"><b><span data-count="97">97</span> %</b><p>d’insertion professionnelle (promotion 2021)</p></div>
-        <div class="kpi reveal" style="--i:3;--bg:var(--pink)"><b><span data-count="600">600</span></b><p>entreprises partenaires à Paris et Bordeaux</p></div>
-      </div>
-    </div>
-
-    <h3 class="sub-h reveal">Le BTS SIO SISR à H3 Hitema <span class="hand">en chiffres</span></h3>
-    <div class="facts">
-      <div class="fact reveal" style="--i:0"><b>2 ans</b><p>de formation</p></div>
-      <div class="fact reveal" style="--i:1"><b><span data-count="1350">1 350</span> h</b><p>de cours</p></div>
-      <div class="fact reveal" style="--i:2"><b><span data-count="120">120</span></b><p>crédits ECTS</p></div>
-      <div class="fact reveal" style="--i:3"><b>~25</b><p>élèves par classe</p></div>
-      <div class="fact reveal" style="--i:4"><b>3 j / 2 j</b><p>entreprise / école</p></div>
-    </div>
-    <div class="school-2">
-      <article class="card chart-card reveal">
-        <h4>Taux de réussite au BTS SIO SISR</h4>
-        <p class="chart-sub">Après rattrapage, chiffres publiés par l’école</p>
-        <div class="bars" role="img" aria-label="Taux de réussite : 88 % en 2022, 67 % en 2023, 79 % en 2024">
-          <div class="bar" style="--v:88" title="Session 2022 : 88 % de réussite"><span class="bv">88 %</span><i></i><span class="bl">2022</span></div>
-          <div class="bar" style="--v:67" title="Session 2023 : 67 % de réussite"><span class="bv">67 %</span><i></i><span class="bl">2023</span></div>
-          <div class="bar" style="--v:79" title="Session 2024 : 79 % de réussite"><span class="bv">79 %</span><i></i><span class="bl">2024</span></div>
-        </div>
-      </article>
-      <article class="card prog-card reveal" style="--i:1">
-        <h4>Au programme</h4>
-        <div class="prog">
-          <div><h5>Enseignement général</h5><div class="chips"><span class="chip">Culture générale</span><span class="chip">Anglais</span><span class="chip">Maths pour l’informatique</span><span class="chip">Culture éco, juridique &amp; managériale</span></div></div>
-          <div><h5>Bloc 1 · Support et services</h5><div class="chips"><span class="chip">Patrimoine informatique</span><span class="chip">Incidents &amp; assistance</span><span class="chip">Mode projet</span><span class="chip">Mise à disposition de services</span></div></div>
-          <div><h5>Bloc 2 · Option SISR</h5><div class="chips"><span class="chip">Administration systèmes &amp; réseaux</span><span class="chip">Conception d’infrastructure</span><span class="chip">Exploitation &amp; supervision</span></div></div>
-          <div><h5>Bloc 3 · Cybersécurité</h5><div class="chips"><span class="chip">Cybersécurisation des services</span></div></div>
-        </div>
-        <p class="note-sm">Diplôme d’État · RNCP 40792 · aucun frais pour l’alternant (hors CVEC)</p>
-      </article>
-    </div>
-    <p class="src reveal">Sources : <a href="https://www.h3hitema.fr/" target="_blank" rel="noopener">h3hitema.fr</a> et la <a href="https://www.h3hitema.fr/formation/bts-sio-option-sisr/" target="_blank" rel="noopener">fiche BTS SIO option SISR</a>, consultées en novembre 2026.</p>
-  </div>
-</section>
-
 <!-- ================= 07 RÉALISATIONS ================= -->
 <section class="section" id="realisations" data-nav="realisations">
   <div class="container">
-    <header class="sh reveal" style="--c:var(--coral)"><span class="sn">07</span><h2>Mes réalisations<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">épreuve E5</span></header>
+    <header class="sh reveal" style="--c:var(--coral)"><span class="sn">06</span><h2>Mes réalisations<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">épreuve E5</span></header>
     <p class="lead reveal">Les réalisations que je présente pour l’épreuve E5. Cliquez sur une carte pour le détail. Les documents (rapports, captures, procédures) arrivent bientôt.</p>
     <div class="filters reveal" id="realFilters" role="group" aria-label="Filtrer les réalisations">
       <button class="active" data-filter="all" aria-pressed="true">Toutes</button>
@@ -1229,7 +1209,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <!-- ================= 07 TABLEAU DE SYNTHÈSE ================= -->
 <section class="section" id="synthese" data-nav="realisations">
   <div class="container">
-    <header class="sh reveal" style="--c:var(--green)"><span class="sn">08</span><h2>Tableau de synthèse<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2></header>
+    <header class="sh reveal" style="--c:var(--green)"><span class="sn">07</span><h2>Tableau de synthèse<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2></header>
     <p class="lead reveal">Le tableau officiel de l’épreuve E5 (Annexe 6-1), rempli avec mes réalisations. Cliquez sur une réalisation pour son détail.</p>
     <div class="card doc reveal">
       <div class="doc-head">
@@ -1270,7 +1250,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <!-- ================= 08 COMPÉTENCES ================= -->
 <section class="section" id="competences" data-nav="competences">
   <div class="container">
-    <header class="sh reveal" style="--c:var(--blue)"><span class="sn">09</span><h2>Compétences<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">bloc 1 du référentiel</span></header>
+    <header class="sh reveal" style="--c:var(--blue)"><span class="sn">08</span><h2>Compétences<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">bloc 1 du référentiel</span></header>
     <p class="lead reveal">Les six compétences du bloc 1, avec les réalisations qui les prouvent.<br><span class="legend-dots"><span><i style="background:var(--mint)"></i>terminée</span><span><i style="background:var(--yellow)"></i>en cours</span><span><i style="background:#ececf0"></i>à venir</span></span></p>
     <div class="c-grid" id="compGrid"></div>
 
@@ -1293,7 +1273,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <!-- ================= 09 E6 ================= -->
 <section class="section" id="e6" data-nav="competences">
   <div class="container">
-    <header class="sh reveal" style="--c:var(--orange)"><span class="sn">10</span><h2>Épreuve E6<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">systèmes &amp; réseaux</span></header>
+    <header class="sh reveal" style="--c:var(--orange)"><span class="sn">09</span><h2>Épreuve E6<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">systèmes &amp; réseaux</span></header>
     <p class="lead reveal">L’épreuve E6 porte sur l’administration des systèmes et des réseaux. Mes fiches de situation arriveront pendant ma 2e année. Voici les pistes.</p>
     <div class="grid g3">
       <article class="fiche reveal" style="--i:0;--rot:-1.2deg"><span class="tape-bit"></span><small>Fiche 01</small><h4>Annuaire et gestion des accès</h4><p>Active Directory, unités d’organisation, groupes, GPO et droits de partage.</p><div class="chips"><span class="chip">AD</span><span class="chip">GPO</span><span class="chip">NTFS</span></div><span class="stamp todo">À venir</span></article>
@@ -1306,7 +1286,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <!-- ================= 10 VEILLE ================= -->
 <section class="section" id="veille" data-nav="veille">
   <div class="container">
-    <header class="sh reveal" style="--c:var(--coral)"><span class="sn">11</span><h2>Veille<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">technologique &amp; juridique</span></header>
+    <header class="sh reveal" style="--c:var(--coral)"><span class="sn">10</span><h2>Veille<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">technologique &amp; juridique</span></header>
     <div class="card pending reveal">
       <span class="stamp todo">En attente</span>
       <h3>Veille technologique et juridique</h3>
@@ -1318,7 +1298,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <!-- ================= 11 CERTIFICATIONS ================= -->
 <section class="section" id="certifications" data-nav="veille">
   <div class="container">
-    <header class="sh reveal" style="--c:var(--green)"><span class="sn">12</span><h2>Certifications<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">objectifs pendant le BTS</span></header>
+    <header class="sh reveal" style="--c:var(--green)"><span class="sn">11</span><h2>Certifications<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">objectifs pendant le BTS</span></header>
     <p class="lead reveal">Mes certifications : celles que j’ai obtenues et celles que je vise pendant le BTS. Les médailles se colorent quand elles sont obtenues.</p>
     <div class="grid g2 certs">
       <article class="card medal reveal" style="--i:0"><div class="m-hang" style="--c1:var(--blue)"><div class="m-ribbon"></div><div class="m-disc"><svg class="ic"><use href="#i-shield"/></svg></div></div><small>ANSSI</small><h4>SecNumacadémie</h4><p>Le MOOC de sensibilisation à la sécurité du numérique.</p><p class="maint">⚠ La plateforme SecNumacadémie est actuellement en maintenance : je reprendrai le MOOC dès sa réouverture.</p><span class="stamp wip">En cours</span></article>
@@ -1344,7 +1324,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <!-- ================= 12 LEXIQUE ================= -->
 <section class="section" id="lexique" data-nav="veille">
   <div class="container">
-    <header class="sh reveal" style="--c:var(--blue)"><span class="sn">13</span><h2>Lexique<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">les termes clés</span></header>
+    <header class="sh reveal" style="--c:var(--blue)"><span class="sn">12</span><h2>Lexique<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">les termes clés</span></header>
     <p class="lead reveal">Les termes techniques de ce portfolio, expliqués simplement.</p>
     <div class="lex-tools reveal">
       <label class="search"><svg class="ic"><use href="#i-search"/></svg><span class="sr">Chercher un terme</span><input type="search" id="lexSearch" placeholder="Chercher un terme…" autocomplete="off"></label>
@@ -1365,7 +1345,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <!-- ================= 13 PROJET PRO ================= -->
 <section class="section" id="projet" data-nav="contact">
   <div class="container">
-    <header class="sh reveal" style="--c:var(--orange)"><span class="sn">14</span><h2>Projet professionnel<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">objectifs à moyen terme</span></header>
+    <header class="sh reveal" style="--c:var(--orange)"><span class="sn">13</span><h2>Projet professionnel<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">objectifs à moyen terme</span></header>
     <p class="lead reveal">Mon objectif : devenir administrateur systèmes et réseaux, puis me spécialiser en cybersécurité. Ce projet pourra s’affiner au fil de mes expériences.</p>
     <div class="nextline reveal">
       <div class="nl-track"><i></i></div>
@@ -1382,18 +1362,20 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <!-- ================= 14 CONTACT ================= -->
 <section class="section" id="contact" data-nav="contact">
   <div class="container">
-    <header class="sh reveal" style="--c:var(--coral)"><span class="sn">15</span><h2>Me contacter<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2></header>
-    <p class="lead reveal">Une offre d’alternance, une question sur mon parcours ? Écrivez-moi un petit mot, ou retrouvez-moi sur <a href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue)">LinkedIn</a> et <a href="https://github.com/Lugane14" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue)">GitHub</a>.</p>
+    <header class="sh reveal" style="--c:var(--coral)"><span class="sn">14</span><h2>Me contacter<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2></header>
+    <p class="lead reveal">Une offre d’alternance, une question sur mon parcours ? Écrivez-moi directement avec ce formulaire, ou retrouvez-moi sur <a href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue)">LinkedIn</a> et <a href="https://github.com/Lugane14" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue)">GitHub</a>.</p>
     <div class="postcard reveal">
       <form class="pc-msg" id="contactForm" novalidate>
-        <p class="pc-title">Bonjour Lugane,</p>
-        <label class="pc-field"><span>De la part de</span><input name="nom" required autocomplete="name" placeholder="Votre nom ou votre entreprise"></label>
-        <label class="pc-field"><span>Votre e-mail</span><input name="mail" type="email" required autocomplete="email" placeholder="vous@entreprise.fr"></label>
-        <label class="pc-field"><span>Message</span><textarea name="message" required placeholder="On cherche un alternant en informatique…"></textarea></label>
+        <h3 class="pc-title">Envoyer un message</h3>
+        <label class="pc-field"><span>Votre adresse e-mail</span><input name="email" type="email" required autocomplete="email" placeholder="vous@entreprise.fr"></label>
+        <label class="pc-field"><span>Votre nom ou celui de l’entreprise</span><input name="nom" required autocomplete="organization" placeholder="Ex. : Marie Dupont, Société ABC"></label>
+        <label class="pc-field"><span>Votre message</span><textarea name="message" required rows="6" placeholder="Bonjour, nous recherchons un alternant en informatique…"></textarea></label>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="pc-send">
-          <small>Ça ouvre votre messagerie, rien n’est envoyé ailleurs.</small>
-          <button class="btn yellow" type="submit"><svg class="ic"><use href="#i-send"/></svg>Poster la carte</button>
+          <button class="btn yellow" type="submit" id="sendBtn"><svg class="ic"><use href="#i-send"/></svg><span>Envoyer le message</span></button>
+          <small>Vos informations servent uniquement à vous répondre.</small>
         </div>
+        <p class="pc-status" id="formStatus" role="status" aria-live="polite" hidden></p>
       </form>
       <div class="pc-addr">
         <div class="pc-stamp" aria-hidden="true"><div class="pst-in"><b>LL</b><small>BAGNEUX · 92</small></div></div>
@@ -1401,7 +1383,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
         <div class="pc-lines">
           <p class="pc-to">À l’attention de</p>
           <p class="pc-line">Lugane Luciathe</p>
-          <p class="pc-line"><a href="mailto:lugane.luciathe@outlook.com">lugane.luciathe@outlook.com</a><button class="copy" data-copy="lugane.luciathe@outlook.com" aria-label="Copier l’adresse e-mail"><svg class="ic"><use href="#i-copy"/></svg></button></p>
+          <p class="pc-line"><a href="mailto:portfolio@lugane.fr">portfolio@lugane.fr</a><button class="copy" data-copy="portfolio@lugane.fr" aria-label="Copier l’adresse e-mail"><svg class="ic"><use href="#i-copy"/></svg></button></p>
           <p class="pc-line"><a href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener">LinkedIn : Lugane Luciathe</a><a class="copy" href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener" aria-label="Ouvrir mon profil LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a></p>
           <p class="pc-line"><a href="https://github.com/Lugane14" target="_blank" rel="noopener">GitHub : Lugane14</a><a class="copy" href="https://github.com/Lugane14" target="_blank" rel="noopener" aria-label="Ouvrir mon profil GitHub"><svg class="ic"><use href="#i-github"/></svg></a></p>
           <p class="pc-line">92220 Bagneux</p>
@@ -1970,15 +1952,43 @@ $$("[data-copy]").forEach(b => b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); toast("Copié !"); }
   catch (e) { toast(b.dataset.copy); }
 }));
-$("#contactForm").addEventListener("submit", e => {
+/* Formulaire de contact : envoi réel via FormSubmit vers portfolio@lugane.fr
+   (redirigé vers la boîte Outlook). Le visiteur reste sur la page. */
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/portfolio@lugane.fr";
+$("#contactForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const f = e.currentTarget;
+  const f = e.currentTarget, btn = $("#sendBtn"), status = $("#formStatus");
   if (!f.reportValidity()) return;
-  const nom = f.elements.nom.value.trim(), mail = f.elements.mail.value.trim(), msg = f.elements.message.value.trim();
-  const subject = `Portfolio : message de ${nom}`;
-  const body = `${msg}\n\n${nom} (${mail})`;
-  window.location.href = `mailto:lugane.luciathe@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  toast("Ouverture de votre messagerie…");
+  if (f.elements._honey.value) return; // robot
+  const email = f.elements.email.value.trim(), nom = f.elements.nom.value.trim(), message = f.elements.message.value.trim();
+  const show = (cls, txt) => { status.className = "pc-status " + cls; status.textContent = txt; status.hidden = false; };
+  btn.disabled = true;
+  $("span", btn).textContent = "Envoi en cours…";
+  status.hidden = true;
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        "Adresse e-mail": email,
+        "Nom ou entreprise": nom,
+        "Message": message,
+        email,
+        _subject: `Portfolio lugane.fr : nouveau message de ${nom}`,
+        _template: "table",
+        _captcha: "false"
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
+    f.reset();
+    show("ok", "Merci ! Votre message a bien été envoyé. Je vous réponds au plus vite.");
+  } catch (err) {
+    show("err", "L’envoi n’a pas fonctionné. Vous pouvez m’écrire directement à portfolio@lugane.fr.");
+  } finally {
+    btn.disabled = false;
+    $("span", btn).textContent = "Envoyer le message";
+  }
 });
 $("#year").textContent = new Date().getFullYear();
 
