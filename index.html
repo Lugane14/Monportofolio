@@ -53,6 +53,7 @@ svg{display:block}
 .btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .btn.yellow{background:var(--yellow)}
 .btn.blue{background:var(--blue);color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
 .btn.sm{padding:.55rem .95rem;font-size:.88rem}
 .btn .ic{transition:transform .25s var(--ease)}
 .btn:hover .ic.mv{transform:translateX(4px)}
@@ -419,21 +420,21 @@ svg{display:block}
 .e5-legend li.ok::before{content:"✔";position:absolute;left:-1.25rem;top:0;font-size:.75rem;font-weight:800;color:var(--green)}
 
 /* ---------- 08 Compétences ---------- */
-.c-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
-.c-card header{display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem}
+.c-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.c-card{display:flex;flex-direction:column;gap:.9rem;padding:1.15rem 1.25rem;box-shadow:var(--sh-s)}
+.c-head{display:flex;align-items:center;gap:.75rem}
+.c-n{flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border:var(--b);border-radius:8px;background:var(--sky);font:800 1rem var(--f-head)}
+.c-card:nth-child(3n+2) .c-n{background:var(--yellow)} .c-card:nth-child(3n) .c-n{background:var(--pink)}
+.c-card h4{margin:0;font-size:1.02rem;line-height:1.25}
+.c-meter{display:flex;align-items:center;gap:.95rem}
+.c-rs{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:auto;padding-top:.75rem;border-top:1.5px dashed var(--rule)}
+.c-rs em{font-style:normal;font-size:.82rem;color:var(--grey)}
 .batt{position:relative;width:54px;height:26px;padding:2px;border:var(--b);border-radius:6px}
 .batt::after{content:"";position:absolute;right:-8px;top:6px;width:5px;height:9px;border-radius:0 2px 2px 0;background:var(--ink)}
 .batt i{display:block;width:0;height:100%;border-radius:2px;background:var(--bc);transition:width 1.3s var(--ease) .3s}
 .c-card.in .batt i{width:calc(var(--lvl)*100%)}
 .batt[data-l="hi"]{--bc:var(--green)} .batt[data-l="mid"]{--bc:var(--yellow)} .batt[data-l="lo"]{--bc:var(--coral)}
-.c-count{font:700 .85rem var(--f-mono)}
-.c-num{display:block;font:700 1.25rem/1 var(--f-hand);color:var(--coral)}
-.c-card h4{margin:.2rem 0 .9rem;font-size:1.05rem}
-.c-card ul{list-style:none}
-.c-card li{display:grid;grid-template-columns:2.3rem 1fr auto;gap:.5rem;padding:.55rem 0;border-top:1.5px dashed var(--rule);font-size:.85rem;line-height:1.38;color:var(--ink-2)}
-.c-card .code{font:700 .78rem var(--f-mono);color:var(--ink);padding-top:.05rem}
-.c-card .rs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem;max-width:98px}
-.c-card .rs em{font-style:normal;color:var(--grey)}
+.c-count{font:600 .76rem var(--f-mono);color:var(--muted)}
 .r-chip{padding:.12rem .38rem;border:1.5px solid var(--ink);border-radius:5px;font:700 .68rem var(--f-mono);transition:transform .2s var(--spring)}
 .r-chip:hover{transform:translateY(-2px) rotate(-3deg)}
 .r-chip.ok{background:var(--mint)} .r-chip.wip{background:var(--yellow)} .r-chip.todo{background:#ececf0}
@@ -458,26 +459,22 @@ svg{display:block}
 .stick-legend span{display:inline-flex;align-items:center;gap:.5rem}
 .stick-legend i{width:30px;height:18px;border:2px solid var(--ink);border-radius:6px}
 .stick-hint{text-align:center;margin-top:.6rem;font:700 1.35rem var(--f-hand);color:var(--blue)}
-.lvl-legend{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin:-.4rem 0 1.6rem;font-size:.9rem;color:var(--ink-2)}
-.lvl-legend span{display:inline-flex;align-items:center;gap:.55rem}
+.lvl-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin:-.6rem 0 1.2rem;font-size:.88rem;color:var(--ink-2)}
+.lvl-legend span{display:inline-flex;align-items:center;gap:.45rem}
 .lvl-legend strong{color:var(--ink)}
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.5rem}
-.tool-cat h4{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.4rem;padding-bottom:.7rem;border-bottom:2.5px solid var(--ink)}
-.tool-cat h4 small{font:600 .72rem var(--f-mono);color:var(--muted);white-space:nowrap}
-.tool-rows{list-style:none}
-.tool-rows li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--rule);font-size:.94rem;font-weight:500;line-height:1.35}
-.tool-rows li:last-child{border-bottom:none}
-.tool-rows .lvl{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.25rem}
-.tool-rows em{font:700 .62rem var(--f-mono);font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.lv{display:inline-flex;gap:3px}
-.lv b{width:18px;height:9px;border:1.5px solid var(--ink);border-radius:2px;background:#fff;transition:background-color .35s ease}
-.lv b:nth-child(2){transition-delay:.1s} .lv b:nth-child(3){transition-delay:.2s}
-.lv[data-l="3"] b{background:var(--green)}
-.lv[data-l="2"] b:nth-child(-n+2){background:var(--blue)}
-.lv[data-l="1"] b:first-child{background:var(--orange)}
-.tool-cat:not(.in) .lv b{background:#fff}
-.soft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:3rem}
-.soft .emoji{font-size:1.8rem;line-height:1;margin-bottom:.6rem}
+.dot{flex:none;width:10px;height:10px;border:1.5px solid var(--ink);border-radius:50%;background:var(--dc,#fff)}
+[data-l="3"]>.dot,.dot[data-l="3"]{--dc:var(--green)} [data-l="2"]>.dot,.dot[data-l="2"]{--dc:var(--blue)} [data-l="1"]>.dot,.dot[data-l="1"]{--dc:var(--orange)}
+.tools-list{background:var(--card);border:var(--b);border-radius:var(--r);box-shadow:var(--sh-s);overflow:hidden}
+.tool-line{display:grid;grid-template-columns:minmax(150px,210px) 1fr;align-items:center;gap:.6rem 1.2rem;padding:.85rem 1.25rem;border-top:1.5px dashed var(--rule)}
+.tool-line:first-child{border-top:none}
+.tool-line h4{font:800 .95rem/1.25 var(--f-head)}
+.tool-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.tchip{display:inline-flex;align-items:center;gap:.42rem;padding:.26rem .65rem;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font-size:.84rem;font-weight:600;line-height:1.2;transition:transform .2s var(--spring),background-color .2s}
+.tchip:hover{transform:translateY(-2px) rotate(-1.5deg);background:var(--yellow-l)}
+.tchip i{width:9px;height:9px;border:1.5px solid var(--ink);border-radius:50%;background:#fff;transition:background-color .4s ease .2s}
+.tools-list.in .tchip[data-l="3"] i{background:var(--green)}
+.tools-list.in .tchip[data-l="2"] i{background:var(--blue)}
+.tools-list.in .tchip[data-l="1"] i{background:var(--orange)}
 
 /* ---------- 09 E6 : fiches ---------- */
 .fiche{position:relative;padding:1.8rem 1.6rem 3.4rem;background:#fff;border:var(--b);border-radius:6px;box-shadow:var(--sh-s);transform:rotate(var(--rot,0deg));transition:transform .35s var(--spring)}
@@ -523,6 +520,26 @@ svg{display:block}
 .in > .stamp,.gazette.in > .stamp{animation-name:thump2}
 @keyframes thump2{from{opacity:0;transform:scale(2.3) rotate(20deg)}to{opacity:.92;transform:scale(1) rotate(8deg)}}
 
+.veille .v-title{margin:.2rem 0 .9rem;font:400 clamp(1.5rem,3vw,2.1rem)/1.15 "DM Serif Display",Georgia,serif;color:var(--ink)}
+.v-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.4rem 0 1.8rem}
+.v-stat{padding:1rem 1.1rem;background:#fff;border:2px solid var(--ink);border-radius:10px}
+.v-stat b{display:block;font:800 2rem/1 var(--f-head);letter-spacing:-.03em;color:var(--ink)}
+.v-stat span{display:block;margin-top:.4rem;font-size:.86rem;line-height:1.4;color:var(--ink-2)}
+.v-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 2.2rem}
+.v-wide{grid-column:1/-1}
+.v-block p{margin-bottom:.7rem;font-size:.98rem;line-height:1.6;color:#2b2b33}
+.v-block .g-h{margin-top:0}
+.v-steps{display:grid;gap:.45rem;padding-left:1.3rem;font-size:.97rem;line-height:1.55;color:#2b2b33}
+.v-steps li::marker{font-weight:800;color:var(--coral)}
+.v-news{list-style:none;display:grid;gap:.7rem}
+.v-news li{display:grid;grid-template-columns:7.2rem 1fr;gap:.8rem;font-size:.95rem;line-height:1.5;color:#2b2b33}
+.v-news time{font:700 .78rem/1.9 var(--f-mono);color:var(--blue)}
+.v-table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink);font-size:.93rem}
+.v-table th,.v-table td{padding:.65rem .8rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.v-table th{background:var(--ink);color:#fff;font-weight:600}
+.v-table td:first-child{width:36%;font-weight:700}
+.v-table tbody tr:nth-child(even) td{background:#fcfbf8}
+.v-note{margin-top:.8rem;font-size:.92rem}
 .pending{max-width:720px;margin:0 auto;padding:3rem 2rem;text-align:center;background:transparent;border-style:dashed;box-shadow:none}
 .pending .stamp{margin-bottom:1.2rem}
 .pending h3{margin-bottom:.5rem}
@@ -552,23 +569,45 @@ svg{display:block}
 .maint{max-width:300px;margin:1rem auto 0;padding:.6rem .8rem;border:2px dashed var(--orange);border-radius:10px;background:#fff6e6;font-size:.84rem;color:var(--ink-2)!important}
 .pix-code a{font-weight:700;color:var(--blue)}
 
-/* ---------- 12 Lexique : fiches bristol ---------- */
-.lex-tools{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-bottom:2rem}
+/* ---------- 12 Lexique : encart + fenêtre ---------- */
+.lex-teaser{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:2rem}
+.lex-teaser .lead{margin-bottom:1.4rem}
+.lex-cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;padding:1.6rem 1.2rem;background:repeating-linear-gradient(transparent 0 27px,#d5e2ff 27px 28px),#fff;border:var(--b);border-radius:6px;box-shadow:var(--sh-s);transform:rotate(.6deg)}
+.lex-cloud button{padding:.35rem .75rem;border:2px solid var(--ink);border-radius:8px;background:var(--cc,#fff);font:700 .88rem var(--f-head);transform:rotate(var(--r,0deg));transition:transform .25s var(--spring)}
+.lex-cloud button:hover{transform:rotate(0deg) translateY(-3px) scale(1.06)}
+.lex-n{padding:.05rem .45rem;border-radius:999px;background:#fff;color:var(--ink);font:700 .75rem var(--f-mono)}
+.lexdlg{width:min(980px,calc(100% - 24px));max-width:none;height:min(88vh,900px);max-height:none;margin:auto;padding:0;border:var(--b);border-radius:var(--r);background:var(--paper);color:var(--ink);box-shadow:10px 10px 0 var(--ink);overflow:hidden}
+.lexdlg[open]{display:flex;flex-direction:column;animation:sheetIn .45s var(--spring)}
+.lexdlg.closing{animation:sheetOut .2s ease forwards}
+.lexdlg::backdrop{background:rgba(24,24,31,.55);backdrop-filter:blur(3px)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sheetOut{to{opacity:0;transform:translateY(18px) scale(.98)}}
+.lexdlg-bar{display:flex;align-items:center;gap:.9rem;padding:1rem 1.4rem;background:var(--yellow);border-bottom:var(--b)}
+.lexdlg-bar h2{font:800 1.6rem/1 var(--f-head);letter-spacing:-.03em}
+.lexdlg-count{font:700 1.3rem var(--f-hand);color:var(--ink-2)}
+.lexdlg-close{margin-left:auto;padding:.45rem .9rem;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:700;font-size:.9rem;box-shadow:2px 2px 0 var(--ink);transition:transform .2s var(--spring),box-shadow .2s}
+.lexdlg-close:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.lexdlg .lexdlg-search{flex:none;max-width:none;margin:1.1rem 1.4rem .3rem}
+.lexdlg-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:.6rem 1.4rem 2rem}
+.lx-group h3{display:flex;align-items:baseline;gap:.7rem;margin:1.4rem 0 .8rem;font:800 1.15rem var(--f-head)}
+.lx-group h3::before{content:"";width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;background:var(--gc);transform:rotate(45deg)}
+.lx-group h3 small{font:700 1.15rem var(--f-hand);color:var(--coral)}
+.lx-group[data-g="reseau"]{--gc:var(--sky)} .lx-group[data-g="systeme"]{--gc:var(--lilac)} .lx-group[data-g="virtu"]{--gc:var(--yellow)} .lx-group[data-g="support"]{--gc:var(--mint)} .lx-group[data-g="securite"]{--gc:var(--pink)}
+.lx-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.lx{padding:.85rem 1rem;background:#fff;border:2px solid var(--ink);border-left:7px solid var(--gc);border-radius:8px}
+.lexdlg[open] .lx{animation:lxPop .4s var(--spring) both;animation-delay:calc(var(--d,0) * 30ms + 120ms)}
+@keyframes lxPop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.lx dt{font:800 1rem var(--f-head)}
+.lx dd{margin-top:.3rem;font-size:.9rem;line-height:1.5;color:var(--ink-2)}
+.lx dd ul{list-style:none;display:grid;gap:.35rem;margin-top:.55rem}
+.lx dd li{padding:.4rem .6rem;border:1.5px dashed var(--rule);border-radius:6px;font-size:.86rem}
+.lx dd li b{color:var(--ink)}
+.lexdlg[open] .lx.flash{animation:lxFlash 1.4s ease}
+@keyframes lxFlash{0%,60%{background:var(--yellow-l)}100%{background:#fff}}
 .search{position:relative;flex:1 1 280px;max-width:400px}
 .search .ic{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--muted)}
 .search input{width:100%;padding:.85rem 1rem .85rem 2.75rem;border:var(--b);border-radius:12px;background:#fff;box-shadow:var(--sh-s);font:inherit;font-size:.95rem;color:var(--ink);outline:none;transition:box-shadow .2s}
 .search input:focus{box-shadow:4px 4px 0 var(--blue)}
-.lex-tools .filters{margin:0}
-.lex-count{margin-left:auto;font:700 1.3rem var(--f-hand);color:var(--coral)}
-.lex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
-.lex{overflow:hidden;background:#fff;border:var(--b);border-radius:6px;box-shadow:var(--sh-s);transform:rotate(var(--rot,0deg));transition:transform .3s var(--spring)}
-.lex:nth-child(3n+1){--rot:-.7deg} .lex:nth-child(3n+2){--rot:.6deg} .lex:nth-child(3n){--rot:-.25deg}
-.lex:hover{transform:rotate(0deg) translateY(-4px)}
-.lex-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.85rem 1.1rem .6rem;border-bottom:2px solid var(--coral)}
-.lex-top h4{font:800 1.08rem var(--f-head)}
-.lex p{padding:6px 1.1rem 12px;font-size:.92rem;line-height:28px;color:var(--ink-2);background:repeating-linear-gradient(transparent 0 27px,#d5e2ff 27px 28px);background-position:0 6px}
-.cat{flex:none;padding:.15rem .45rem;border:1.5px solid var(--ink);border-radius:5px;font:700 .62rem var(--f-mono);text-transform:uppercase;letter-spacing:.05em;background:var(--cc)}
-.cat-reseau{--cc:var(--sky)} .cat-systeme{--cc:var(--lilac)} .cat-support{--cc:var(--mint)} .cat-securite{--cc:var(--pink)}
 .lex-empty{padding:3rem 1rem;text-align:center;font:700 1.6rem var(--f-hand);color:var(--muted)}
 
 /* ---------- 13 Projet pro : prochains arrêts ---------- */
@@ -671,7 +710,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 }
 @media (max-width:1100px){
   .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .r-grid,.c-grid,.lex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r-grid,.c-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:960px){
   .hero{padding-top:110px}
@@ -682,7 +721,8 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
   .metro-grid,.bts,.cv-box,.g-cols,.postcard,.school,.school-2{grid-template-columns:1fr}
   .e5-legend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .metro-aside{position:static}
-  .g3,.blocs,.soft,.legend-cols,.doc-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3,.blocs,.legend-cols,.doc-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lex-teaser{grid-template-columns:1fr}
   .doc-info{grid-template-columns:repeat(2,minmax(0,1fr))}
   .doc-info div:nth-child(3){border-left:none}
   .doc-info div:nth-child(n+3){border-top:2px solid var(--ink)}
@@ -696,6 +736,9 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
   .nav-cta{display:none}
   .menu ol{columns:1}
   .e5-legend-grid{grid-template-columns:1fr}
+  .v-stats,.v-grid{grid-template-columns:1fr}
+  .v-news li{grid-template-columns:1fr;gap:.1rem}
+  .v-table td:first-child{width:auto}
   .t-wrap{overflow:visible;border:none;border-radius:0}
   .e5{min-width:0;table-layout:auto}
   .e5 colgroup,.e5 thead,.e5 tfoot{display:none}
@@ -719,7 +762,10 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
   .note-it{flex:1 1 90px;min-height:112px;padding:.85rem .7rem}
   .note-it b{font-size:2.5rem}
   .note-it span{font-size:1.02rem}
-  .g2,.g3,.blocs,.soft,.r-grid,.c-grid,.lex-grid,.sheet-groups,.legend-cols,.doc-legend,.nl-stops{grid-template-columns:1fr}
+  .g2,.g3,.blocs,.r-grid,.c-grid,.lx-list,.sheet-groups,.legend-cols,.doc-legend,.nl-stops,.tool-line{grid-template-columns:1fr}
+  .lexdlg{width:100%;height:100%;max-height:100dvh;border-radius:0;box-shadow:none}
+  .lexdlg-bar,.lexdlg-body{padding-left:1rem;padding-right:1rem}
+  .lexdlg .lexdlg-search{margin-left:1rem;margin-right:1rem}
   .sheet{padding:1.5rem 1.3rem}
   .sheet h3{padding-right:0}
   .sheet .stamp.big{position:static;display:inline-block;margin-bottom:1rem}
@@ -846,6 +892,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
         <a class="btn yellow" href="#contact">Me proposer une alternance <svg class="ic mv"><use href="#i-arrow"/></svg></a>
         <a class="btn" href="CV_Lugane_LUCIATHE_2026.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-eye"/></svg>Voir mon CV</a>
         <a class="btn blue" href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        <a class="btn dark" href="https://github.com/Lugane14" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>GitHub</a>
       </div>
       <div class="notes h-anim" style="--d:5">
         <div class="note-it n1"><span class="tape-bit"></span><b data-count="4">4</b><span>expériences en entreprise</span></div>
@@ -973,6 +1020,14 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
   <div class="container">
     <header class="sh reveal" style="--c:var(--green)"><span class="sn">02</span><h2>Mon école<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">H3 Hitema</span></header>
     <p class="lead reveal">H3 Hitema est une école d’informatique tournée vers l’alternance, du Bac+2 au Bac+5. J’y prépare le BTS SIO option SISR depuis 2025.</p>
+    <h3 class="sub-h reveal" style="margin-top:0">Le BTS SIO SISR à H3 Hitema <span class="hand">en chiffres</span></h3>
+    <div class="facts">
+      <div class="fact reveal" style="--i:0"><b>2 ans</b><p>de formation</p></div>
+      <div class="fact reveal" style="--i:1"><b><span data-count="1350">1 350</span> h</b><p>de cours</p></div>
+      <div class="fact reveal" style="--i:2"><b><span data-count="120">120</span></b><p>crédits ECTS</p></div>
+      <div class="fact reveal" style="--i:3"><b>~25</b><p>élèves par classe</p></div>
+      <div class="fact reveal" style="--i:4"><b>3 j / 2 j</b><p>entreprise / école</p></div>
+    </div>
 
     <div class="school">
       <article class="card org id-card reveal">
@@ -1036,14 +1091,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
       <div class="card bloc lift reveal" style="--i:2"><span class="n">3</span><div><h4>Cybersécurité des services informatiques</h4><small>Bloc 3</small></div></div>
     </div>
 
-    <h3 class="sub-h reveal">Le BTS SIO SISR à H3 Hitema <span class="hand">en chiffres</span></h3>
-    <div class="facts">
-      <div class="fact reveal" style="--i:0"><b>2 ans</b><p>de formation</p></div>
-      <div class="fact reveal" style="--i:1"><b><span data-count="1350">1 350</span> h</b><p>de cours</p></div>
-      <div class="fact reveal" style="--i:2"><b><span data-count="120">120</span></b><p>crédits ECTS</p></div>
-      <div class="fact reveal" style="--i:3"><b>~25</b><p>élèves par classe</p></div>
-      <div class="fact reveal" style="--i:4"><b>3 j / 2 j</b><p>entreprise / école</p></div>
-    </div>
+    <h3 class="sub-h reveal">Le BTS SIO SISR à H3 Hitema <span class="hand">résultats et programme</span></h3>
     <div class="school-2">
       <article class="card chart-card reveal">
         <h4>Taux de réussite au BTS SIO SISR</h4>
@@ -1258,17 +1306,11 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 
     <h3 class="sub-h reveal">Outils et technologies</h3>
     <div class="lvl-legend reveal">
-      <span><i class="lv" data-l="3" aria-hidden="true"><b></b><b></b><b></b></i><strong>Maîtrisé</strong> utilisé régulièrement en entreprise</span>
-      <span><i class="lv" data-l="2" aria-hidden="true"><b></b><b></b><b></b></i><strong>Pratiqué</strong> utilisé en entreprise ou en formation</span>
-      <span><i class="lv" data-l="1" aria-hidden="true"><b></b><b></b><b></b></i><strong>Notions</strong> vu en formation, en cours d’apprentissage</span>
+      <span><i class="dot" data-l="3" aria-hidden="true"></i><strong>Maîtrisé</strong> utilisé souvent en entreprise</span>
+      <span><i class="dot" data-l="2" aria-hidden="true"></i><strong>Pratiqué</strong> en entreprise ou en formation</span>
+      <span><i class="dot" data-l="1" aria-hidden="true"></i><strong>Notions</strong> en cours d’apprentissage</span>
     </div>
-    <div class="tools-grid" id="toolsGrid"></div>
-
-    <div class="soft">
-      <article class="card lift reveal" style="--i:0"><div class="emoji">🤝</div><h4>Savoir-être</h4><p>Travail en équipe, capacité d’adaptation, gestion des priorités, sens de l’organisation.</p></article>
-      <article class="card lift reveal" style="--i:1"><div class="emoji">🌍</div><h4>Langue</h4><p>Anglais niveau scolaire, suffisant pour lire de la documentation technique.</p></article>
-      <article class="card lift reveal" style="--i:2"><div class="emoji">🏸</div><h4>En dehors</h4><p>Badminton et volley-ball.</p></article>
-    </div>
+    <div class="tools-list reveal" id="toolsGrid"></div>
   </div>
 </section>
 
@@ -1289,11 +1331,119 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <section class="section" id="veille" data-nav="veille">
   <div class="container">
     <header class="sh reveal" style="--c:var(--coral)"><span class="sn">10</span><h2>Veille<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">technologique &amp; juridique</span></header>
-    <div class="card pending reveal">
-      <span class="stamp todo">En attente</span>
-      <h3>Veille technologique et juridique</h3>
-      <p>Cette partie sera complétée prochainement : sujet de veille, sources suivies et synthèse.</p>
-    </div>
+    <article class="gazette veille reveal">
+      <span class="stamp ok">À jour</span>
+      <header class="g-mast">
+        <h3>Veille technologique &amp; juridique</h3>
+        <div class="g-meta"><span>Cybersécurité</span><span>Lugane Luciathe · BTS SIO SISR</span><span>Mise à jour : décembre 2026</span></div>
+      </header>
+
+      <h4 class="v-title">Les rançongiciels : comment évoluent-ils et comment s’en protéger ?</h4>
+      <p class="g-q">Problématique : comment les rançongiciels évoluent-ils, et quels moyens une entreprise peut-elle mettre en place pour s’en protéger ?</p>
+
+      <div class="v-stats">
+        <div class="v-stat"><b>128</b><span>attaques par rançongiciel signalées à l’ANSSI en France en 2025, un peu moins qu’en 2024 <sup><a href="#vsrc-2">[2]</a></sup></span></div>
+        <div class="v-stat"><b>896 To</b><span>de données volées dans le monde entre avril 2025 et mars 2026, soit +275 % en un an <sup><a href="#vsrc-3">[3]</a></sup></span></div>
+        <div class="v-stat"><b>+700</b><span>victimes revendiquées en 2025 par Qilin, le groupe le plus actif de l’année <sup><a href="#vsrc-2">[2]</a></sup></span></div>
+      </div>
+
+      <div class="v-grid">
+        <section class="v-block">
+          <h5 class="g-h">1. C’est quoi, un rançongiciel ?</h5>
+          <p>Un rançongiciel (<em>ransomware</em> en anglais) est un logiciel malveillant qui bloque l’accès aux ordinateurs ou aux données, en les chiffrant et souvent en les copiant. Les pirates réclament ensuite une rançon pour les débloquer <sup><a href="#vsrc-1">[1]</a></sup>.</p>
+          <p>Les victimes sont surtout des entreprises (de la TPE à l’entreprise de taille intermédiaire), des collectivités, des hôpitaux et des établissements d’enseignement <sup><a href="#vsrc-2">[2]</a></sup>.</p>
+        </section>
+
+        <section class="v-block">
+          <h5 class="g-h">2. Comment se passe une attaque ?</h5>
+          <ol class="v-steps">
+            <li><b>L’entrée :</b> un e-mail piégé (hameçonnage) ou une faille de sécurité non corrigée.</li>
+            <li><b>L’installation :</b> les pirates s’installent dans le réseau et cherchent à détruire les sauvegardes.</li>
+            <li><b>Le vol et le chiffrement :</b> les données sont copiées puis rendues illisibles.</li>
+            <li><b>La rançon :</b> les pirates demandent de l’argent pour débloquer les données ou ne pas les publier <sup><a href="#vsrc-1">[1]</a></sup>.</li>
+          </ol>
+        </section>
+
+        <section class="v-block">
+          <h5 class="g-h">3. Comment ils évoluent</h5>
+          <ul class="g-list">
+            <li><b>La double, voire triple extorsion :</b> les pirates chiffrent les données, menacent de publier ce qu’ils ont volé, et peuvent aussi faire pression sur les clients ou partenaires de la victime <sup><a href="#vsrc-2">[2]</a></sup>.</li>
+            <li><b>Le « rançongiciel à louer » (RaaS) :</b> un groupe crée l’outil et le loue à d’autres pirates, les « affiliés », contre un pourcentage des rançons <sup><a href="#vsrc-2">[2]</a></sup>. Des personnes peu expérimentées peuvent ainsi attaquer.</li>
+            <li><b>L’intelligence artificielle :</b> les pirates utilisent l’IA générative pour aller plus vite, et visent surtout les employés qui ont des accès importants <sup><a href="#vsrc-3">[3]</a></sup>.</li>
+          </ul>
+        </section>
+
+        <section class="v-block">
+          <h5 class="g-h">4. Les actualités suivies</h5>
+          <ul class="v-news">
+            <li><time>11 mars 2026</time><span>L’ANSSI publie son <b>Panorama de la cybermenace 2025</b> : les rançongiciels restent une menace importante en France, avec 128 attaques traitées <sup><a href="#vsrc-2">[2]</a></sup>.</span></li>
+            <li><time>30 sept. 2026</time><span>Zscaler publie son <b>rapport 2026 sur les rançongiciels</b> : les pirates volent de plus en plus de données et utilisent l’IA <sup><a href="#vsrc-3">[3]</a></sup>.</span></li>
+          </ul>
+        </section>
+
+        <section class="v-block v-wide">
+          <h5 class="g-h">5. Comment une entreprise peut se protéger</h5>
+          <table class="v-table">
+            <thead><tr><th scope="col">Mesure</th><th scope="col">À quoi ça sert</th></tr></thead>
+            <tbody>
+              <tr><td>Sauvegardes régulières, dont une copie déconnectée</td><td>Récupérer les données sans payer. Il faut aussi tester la restauration <sup><a href="#vsrc-1">[1]</a></sup> <sup><a href="#vsrc-6">[6]</a></sup>.</td></tr>
+              <tr><td>Mises à jour de sécurité</td><td>Corriger les failles, surtout sur ce qui est exposé à Internet (VPN, pare-feu) <sup><a href="#vsrc-1">[1]</a></sup>.</td></tr>
+              <tr><td>Antivirus ou EDR</td><td>Détecter et bloquer les programmes malveillants sur les postes et les serveurs <sup><a href="#vsrc-1">[1]</a></sup>.</td></tr>
+              <tr><td>Pare-feu</td><td>Filtrer les connexions entre Internet et le réseau de l’entreprise <sup><a href="#vsrc-1">[1]</a></sup>.</td></tr>
+              <tr><td>VPN et double authentification</td><td>Protéger les accès à distance, même si un mot de passe est volé <sup><a href="#vsrc-1">[1]</a></sup>.</td></tr>
+              <tr><td>Droits limités (moindre privilège)</td><td>Chaque compte n’a que les droits dont il a besoin, ce qui limite les dégâts <sup><a href="#vsrc-1">[1]</a></sup>.</td></tr>
+              <tr><td>Sensibilisation des utilisateurs</td><td>Apprendre à reconnaître un e-mail suspect <sup><a href="#vsrc-1">[1]</a></sup>.</td></tr>
+            </tbody>
+          </table>
+          <p class="v-note">Une règle simple souvent utilisée pour les sauvegardes : <b>3-2-1</b>, soit 3 copies des données, sur 2 supports différents, dont 1 hors du réseau.</p>
+        </section>
+
+        <section class="v-block">
+          <h5 class="g-h">6. En cas d’attaque</h5>
+          <ol class="v-steps">
+            <li>Couper l’accès à Internet et débrancher du réseau les machines touchées.</li>
+            <li>Prévenir tout de suite le service informatique.</li>
+            <li><b>Ne pas payer la rançon</b> : rien ne garantit de récupérer les données.</li>
+            <li>Garder les preuves et porter plainte <b>avant</b> de réinstaller les machines.</li>
+            <li>Restaurer depuis des sauvegardes saines, et vérifier sur No More Ransom s’il existe un outil de déchiffrement gratuit <sup><a href="#vsrc-1">[1]</a></sup> <sup><a href="#vsrc-7">[7]</a></sup>.</li>
+          </ol>
+        </section>
+
+        <section class="v-block">
+          <h5 class="g-h">7. Côté juridique</h5>
+          <ul class="g-list">
+            <li><b>RGPD :</b> si des données personnelles sont touchées, l’entreprise doit prévenir la CNIL, si possible dans les 72 heures <sup><a href="#vsrc-4">[4]</a></sup>.</li>
+            <li><b>Assurance :</b> depuis le 24 avril 2023, une entreprise assurée doit porter plainte dans les 72 heures pour être indemnisée après une cyberattaque (article L12-10-1 du Code des assurances) <sup><a href="#vsrc-5">[5]</a></sup>.</li>
+            <li><b>Code pénal :</b> l’extorsion de fonds est punie de 7 ans de prison et 100 000 € d’amende (article 312-1) <sup><a href="#vsrc-1">[1]</a></sup>.</li>
+          </ul>
+        </section>
+
+        <section class="v-block">
+          <h5 class="g-h">8. Le lien avec mon BTS SISR</h5>
+          <p>Le technicien systèmes et réseaux est en première ligne : il gère les sauvegardes, installe les mises à jour, configure le pare-feu, gère les comptes et leurs droits, et aide à remettre les systèmes en route après un incident.</p>
+          <p>En alternance chez ESPCI Paris, j’ai déployé des correctifs de sécurité sur une centaine de postes avec PowerShell : c’est l’une des protections de base contre les rançongiciels.</p>
+        </section>
+
+        <section class="v-block">
+          <h5 class="g-h">9. Ce que j’en retiens</h5>
+          <p>En France, le nombre d’attaques signalées baisse légèrement, mais les attaques deviennent plus efficaces : plus de vol de données, des outils loués à d’autres pirates, et l’IA. La meilleure défense reste les bases bien appliquées : sauvegardes testées, mises à jour, droits limités et utilisateurs sensibilisés.</p>
+        </section>
+      </div>
+
+      <div class="g-sources">
+        <h5>Sources</h5>
+        <ol>
+          <li id="vsrc-1"><a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/rancongiciels-ransomwares" target="_blank" rel="noopener">Cybermalveillance.gouv.fr</a>, « Rançongiciel ou ransomware : que faire si votre organisation est victime d’une attaque ? ».</li>
+          <li id="vsrc-2"><a href="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-002/" target="_blank" rel="noopener">ANSSI / CERT-FR</a>, « Panorama de la cybermenace 2025 » (CERTFR-2026-CTI-002), 11 mars 2026.</li>
+          <li id="vsrc-3"><a href="https://www.zscaler.com/press/new-zscaler-report-reveals-ai-assisted-attackers-move-massive-data-theft-executive-targeting" target="_blank" rel="noopener">Zscaler</a>, « ThreatLabz 2026 Ransomware Report », communiqué du 30 septembre 2026 (données d’avril 2025 à mars 2026).</li>
+          <li id="vsrc-4"><a href="https://www.cnil.fr/fr/notifier-une-violation-de-donnees-personnelles" target="_blank" rel="noopener">CNIL</a>, « Notifier une violation de données personnelles ».</li>
+          <li id="vsrc-5"><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047048152" target="_blank" rel="noopener">Légifrance</a>, Code des assurances, article L12-10-1 (créé par la loi n° 2023-22 du 24 janvier 2023, dite LOPMI).</li>
+          <li id="vsrc-6"><a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/sauvegardes" target="_blank" rel="noopener">Cybermalveillance.gouv.fr</a>, « Pourquoi et comment bien gérer ses sauvegardes ? ».</li>
+          <li id="vsrc-7"><a href="https://www.nomoreransom.org/fr/index.html" target="_blank" rel="noopener">No More Ransom</a>, outils gratuits de déchiffrement (Europol et partenaires).</li>
+        </ol>
+        <p class="g-note">Liens consultés en décembre 2026.</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -1327,22 +1477,25 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <section class="section" id="lexique" data-nav="veille">
   <div class="container">
     <header class="sh reveal" style="--c:var(--blue)"><span class="sn">12</span><h2>Lexique<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">les termes clés</span></header>
-    <p class="lead reveal">Les termes techniques de ce portfolio, expliqués simplement.</p>
-    <div class="lex-tools reveal">
-      <label class="search"><svg class="ic"><use href="#i-search"/></svg><span class="sr">Chercher un terme</span><input type="search" id="lexSearch" placeholder="Chercher un terme…" autocomplete="off"></label>
-      <div class="filters" id="lexFilters" role="group" aria-label="Filtrer par catégorie">
-        <button class="active" data-cat="all" aria-pressed="true">Tout</button>
-        <button data-cat="reseau" aria-pressed="false">Réseau</button>
-        <button data-cat="systeme" aria-pressed="false">Système</button>
-        <button data-cat="support" aria-pressed="false">Support</button>
-        <button data-cat="securite" aria-pressed="false">Sécurité</button>
+    <div class="lex-teaser">
+      <div class="reveal">
+        <p class="lead">Un mot technique vous échappe en lisant ce portfolio&nbsp;? Le lexique les explique simplement, classés par thème.</p>
+        <button class="btn blue" type="button" id="lexOpen" aria-haspopup="dialog"><svg class="ic"><use href="#i-search"/></svg>Ouvrir le lexique <span class="lex-n" id="lexN"></span></button>
       </div>
-      <span class="lex-count" id="lexCount"></span>
+      <div class="lex-cloud reveal" id="lexCloud" style="--i:1" aria-label="Quelques termes du lexique"></div>
     </div>
-    <div class="lex-grid" id="lexGrid"></div>
-    <p class="lex-empty" id="lexEmpty" hidden>Aucun terme ne correspond à la recherche.</p>
   </div>
 </section>
+
+<dialog class="lexdlg" id="lexdlg" aria-labelledby="lexTitle">
+  <div class="lexdlg-bar">
+    <h2 id="lexTitle">Lexique</h2>
+    <span class="lexdlg-count" id="lexCount"></span>
+    <button class="lexdlg-close" type="button" id="lexClose">Fermer <span aria-hidden="true">×</span></button>
+  </div>
+  <label class="search lexdlg-search"><svg class="ic"><use href="#i-search"/></svg><span class="sr">Chercher un terme</span><input type="search" id="lexSearch" placeholder="DHCP, VLAN, hyperviseur, phishing…" autocomplete="off"></label>
+  <div class="lexdlg-body" id="lexBody"></div>
+</dialog>
 
 <!-- ================= 13 PROJET PRO ================= -->
 <section class="section" id="projet" data-nav="contact">
@@ -1400,7 +1553,6 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 
 <footer>
   <div class="container foot">
-    <span>Fait main par Lugane Luciathe · <span id="year">2026</span></span>
     <span class="hand">Merci de votre visite.</span>
     <span><a href="https://www.linkedin.com/in/lugane-luciathe-62610438b/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="#accueil">Retour en haut ↑</a></span>
   </div>
@@ -1489,10 +1641,10 @@ const GROUPS_TAB = {
   pro2:"Réalisations en milieu professionnel en cours de seconde année"
 };
 
+/* Regroupement des cartes de réalisations (1re et 2e année d’entreprise réunies) */
 const GROUPS = {
-  formation:"En formation",
-  pro1:"En entreprise, 1re année",
-  pro2:"En entreprise, 2e année"
+  formation:  { label:"En formation",  groupes:["formation"] },
+  entreprise: { label:"En entreprise", groupes:["pro1", "pro2"] }
 };
 
 const COMP = [
@@ -1526,7 +1678,9 @@ const COMP = [
     ["6.4","Développer son projet professionnel"]]}
 ];
 
-const CATS = { reseau:"Réseau", systeme:"Système", support:"Support", securite:"Sécurité" };
+/* Thèmes du lexique, dans l’ordre d’affichage */
+const CATS = { reseau:"Réseau", systeme:"Systèmes", virtu:"Virtualisation", support:"Support et outils", securite:"Cybersécurité" };
+/* t : terme · c : thème · d : définition · x : précisions facultatives [libellé, texte] */
 const LEX = [
   { t:"Adresse IP", c:"reseau", d:"Le numéro d’un appareil sur un réseau, un peu comme une adresse postale (ex. 192.168.1.10)." },
   { t:"Masque de sous-réseau", c:"reseau", d:"Indique quelle partie de l’adresse IP désigne le réseau, et quelle partie désigne la machine." },
@@ -1536,14 +1690,14 @@ const LEX = [
   { t:"VLAN", c:"reseau", d:"Un réseau virtuel qui sépare des machines branchées pourtant sur le même switch." },
   { t:"Routage", c:"reseau", d:"Le choix du chemin que prennent les données pour passer d’un réseau à un autre." },
   { t:"Switch", c:"reseau", d:"Le boîtier qui relie les appareils d’un réseau local et envoie chaque trame au bon port." },
+  { t:"SSH", c:"reseau", d:"Le protocole qui permet d’administrer une machine à distance, de façon chiffrée." },
   { t:"Debian", c:"systeme", d:"Une distribution Linux libre, réputée stable, très utilisée sur les serveurs." },
   { t:"Active Directory", c:"systeme", d:"L’annuaire Microsoft qui centralise les comptes, les groupes et les ordinateurs d’une entreprise." },
-  { t:"GPO", c:"systeme", d:"Une stratégie de groupe : une règle appliquée automatiquement aux utilisateurs ou aux postes d’un domaine." },
-  { t:"PowerShell", c:"systeme", d:"La console et le langage de script de Microsoft pour automatiser l’administration de Windows." },
   { t:"Masterisation", c:"systeme", d:"Préparer une image système type, puis la copier sur plusieurs postes identiques." },
-  { t:"Virtualisation", c:"systeme", d:"Faire tourner plusieurs machines virtuelles sur un seul ordinateur physique." },
-  { t:"Proxmox", c:"systeme", d:"Une plateforme libre pour créer et gérer des machines virtuelles et des conteneurs." },
-  { t:"SSH", c:"systeme", d:"Le protocole qui permet d’administrer une machine à distance, de façon chiffrée." },
+  { t:"Virtualisation", c:"virtu", d:"Faire tourner plusieurs machines virtuelles (VM) sur un seul ordinateur physique, chacune avec son propre système." },
+  { t:"Hyperviseur (type 1 et type 2)", c:"virtu", d:"Le logiciel qui crée et fait tourner les machines virtuelles. Il en existe deux sortes :", x:[
+    ["Type 1", "installé directement sur le serveur, sans système en dessous. Exemples : Proxmox VE, VMware ESXi."],
+    ["Type 2", "installé comme une application sur Windows, macOS ou Linux. Exemples : VirtualBox, VMware Workstation."]] },
   { t:"Ticket", c:"support", d:"Une demande ou un incident enregistré par le support et suivi jusqu’à sa résolution." },
   { t:"GLPI", c:"support", d:"Un logiciel libre de gestion de parc et d’assistance : tickets, inventaire, matériel." },
   { t:"MDM", c:"support", d:"La gestion des appareils mobiles : enrôler, configurer et sécuriser les smartphones et tablettes de l’entreprise." },
@@ -1553,7 +1707,7 @@ const LEX = [
   { t:"Phishing", c:"securite", d:"Hameçonnage : un faux message qui pousse à donner ses identifiants ou à cliquer sur un lien piégé." },
   { t:"Sauvegarde 3-2-1", c:"securite", d:"Trois copies des données, sur deux supports différents, dont une hors site." },
   { t:"RGPD", c:"securite", d:"Le règlement européen qui encadre la collecte et l’utilisation des données personnelles." },
-  { t:"Moindre privilège", c:"securite", d:"Un principe de sécurité : chaque compte n’a que les droits dont il a vraiment besoin." }
+  { t:"Rançongiciel", c:"securite", d:"Un logiciel malveillant qui bloque les fichiers d’une entreprise et réclame une rançon pour les rendre. C’est le sujet de ma veille." }
 ];
 
 /* =========================================================
@@ -1576,8 +1730,8 @@ COMP.forEach(b => b.items.forEach(([c, l]) => { compLabel[c] = l; }));
    RENDU
    ========================================================= */
 function renderReal() {
-  $("#realWrap").innerHTML = Object.entries(GROUPS).map(([g, label]) => {
-    const items = REAL.filter(r => r.groupe === g);
+  $("#realWrap").innerHTML = Object.entries(GROUPS).map(([g, { label, groupes }]) => {
+    const items = REAL.filter(r => groupes.includes(r.groupe));
     return `<div class="r-group" data-group="${g}">
       <h3 class="r-group-title reveal">${label}<span class="hand">${items.length} réalisation${items.length > 1 ? "s" : ""}</span></h3>
       <div class="r-grid">${items.map((r, i) => `
@@ -1631,32 +1785,51 @@ function renderComp() {
     const covered = b.items.filter(([c]) => REAL.some(r => r.comp.includes(c))).length;
     const ratio = covered / b.items.length;
     const lvl = ratio >= .6 ? "hi" : ratio >= .3 ? "mid" : "lo";
-    const rows = b.items.map(([code, label]) => {
-      const rs = REAL.filter(r => r.comp.includes(code));
-      return `<li><span class="code">${code}</span><span>${esc(label)}</span><span class="rs">${rs.length ? rs.map(r => `<button class="r-chip ${STATUS[r.statut].cls}" data-open="${r.id}" title="${esc(r.titre)}">${r.id}</button>`).join("") : "<em>—</em>"}</span></li>`;
-    }).join("");
+    // Réalisations qui couvrent au moins une sous-compétence de ce bloc
+    const rs = REAL.filter(r => r.comp.some(c => c.startsWith(b.n + ".")));
     return `<article class="card c-card reveal" style="--i:${i % 3}">
-      <header><div class="batt" data-l="${lvl}" style="--lvl:${ratio.toFixed(3)}"><i></i></div><span class="c-count">${covered}/${b.items.length}</span></header>
-      <span class="c-num">compétence ${b.n}</span><h4>${esc(b.titre)}</h4>
-      <ul>${rows}</ul></article>`;
+      <div class="c-head"><span class="c-n">${b.n}</span><h4 title="${esc(b.titre)}">${esc(b.court)}</h4></div>
+      <div class="c-meter"><div class="batt" data-l="${lvl}" style="--lvl:${ratio.toFixed(3)}"><i></i></div><span class="c-count">${covered} / ${b.items.length} sous-compétences</span></div>
+      <div class="c-rs">${rs.length ? rs.map(r => `<button class="r-chip ${STATUS[r.statut].cls}" data-open="${r.id}" title="${esc(r.titre)}">${r.id}</button>`).join("") : `<em>Aucune réalisation pour l’instant</em>`}</div>
+    </article>`;
   }).join("");
 }
 
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const CAT_COLOR = { reseau:"var(--sky)", systeme:"var(--lilac)", virtu:"var(--yellow)", support:"var(--mint)", securite:"var(--pink)" };
 function renderLex() {
-  $("#lexGrid").innerHTML = LEX.slice().sort((a, b) => a.t.localeCompare(b.t, "fr")).map((l, i) => `
-    <article class="lex reveal" style="--i:${i % 3}" data-cat="${l.c}" data-txt="${esc(norm(l.t + " " + l.d))}">
-      <div class="lex-top"><h4>${esc(l.t)}</h4><span class="cat cat-${l.c}">${CATS[l.c]}</span></div>
-      <p>${esc(l.d)}</p>
-    </article>`).join("");
-  $("#lexCount").textContent = `${LEX.length} mots`;
+  let d = 0;
+  $("#lexBody").innerHTML = Object.entries(CATS).map(([c, label]) => {
+    const items = LEX.filter(l => l.c === c).sort((a, b) => a.t.localeCompare(b.t, "fr"));
+    return `<section class="lx-group" data-g="${c}">
+      <h3>${label}<small>${items.length} terme${items.length > 1 ? "s" : ""}</small></h3>
+      <dl class="lx-list">${items.map(l => `
+        <div class="lx" id="lx-${slug(l.t)}" style="--d:${d++}" data-txt="${esc(norm([l.t, l.d, ...(l.x || []).flat()].join(" ")))}">
+          <dt>${esc(l.t)}</dt>
+          <dd>${esc(l.d)}${l.x ? `<ul>${l.x.map(([k, v]) => `<li><b>${esc(k)} :</b> ${esc(v)}</li>`).join("")}</ul>` : ""}</dd>
+        </div>`).join("")}
+      </dl>
+    </section>`;
+  }).join("") + `<p class="lex-empty" id="lexEmpty" hidden>Aucun terme ne correspond à « <span id="lexQ"></span> ».</p>`;
+  $("#lexN").textContent = LEX.length;
+  $("#lexCount").textContent = `${LEX.length} termes`;
+
+  // Quelques termes en aperçu dans la section : un clic ouvre le lexique sur ce mot
+  const apercu = [["DHCP"], ["VLAN"], ["Hyperviseur", "Hyperviseur (type 1 et type 2)"], ["Active Directory"], ["GLPI"],
+    ["Phishing"], ["DNS"], ["Rançongiciel"], ["Masterisation"], ["Sauvegarde 3-2-1"], ["Virtualisation"], ["RGPD"]];
+  const rot = [-3, 2, -1.5, 3, -2, 1.5, -1, 2.5, -2.5, 1, -1.5, 2];
+  $("#lexCloud").innerHTML = apercu.map(([txt, terme = txt], i) => {
+    const l = LEX.find(x => x.t === terme);
+    return l ? `<button type="button" data-term="${slug(l.t)}" style="--cc:${CAT_COLOR[l.c]};--r:${rot[i % rot.length]}deg">${esc(txt)}</button>` : "";
+  }).join("");
 }
 
 function renderTools() {
-  $("#toolsGrid").innerHTML = TOOLS.map((t, i) => `
-    <article class="card tool-cat reveal" style="--i:${i % 3}">
-      <h4>${esc(t.cat)}<small>${t.items.length} outils</small></h4>
-      <ul class="tool-rows">${t.items.map(([n, l]) => `<li><span>${esc(n)}</span><span class="lvl"><i class="lv" data-l="${l}" aria-hidden="true"><b></b><b></b><b></b></i><em>${LEVELS[l]}</em></span></li>`).join("")}</ul>
-    </article>`).join("");
+  $("#toolsGrid").innerHTML = TOOLS.map(t => `
+    <div class="tool-line">
+      <h4>${esc(t.cat)}</h4>
+      <div class="tool-chips">${t.items.map(([n, l]) => `<span class="tchip" data-l="${l}" title="${LEVELS[l]}"><i aria-hidden="true"></i>${esc(n)}<span class="sr"> (${LEVELS[l]})</span></span>`).join("")}</div>
+    </div>`).join("");
 }
 
 renderReal(); renderTable(); renderComp(); renderLex(); renderTools();
@@ -1831,28 +2004,62 @@ window.addEventListener("afterprint", () => document.body.classList.remove("prin
 /* =========================================================
    LEXIQUE
    ========================================================= */
-let lexCat = "all";
-function filterLex(animate) {
-  const q = norm($("#lexSearch").value.trim());
+const lexdlg = $("#lexdlg"), lexSearch = $("#lexSearch");
+function filterLex() {
+  const q = norm(lexSearch.value.trim());
   let n = 0;
-  $$(".lex").forEach(c => {
-    const ok = (lexCat === "all" || c.dataset.cat === lexCat) && c.dataset.txt.includes(q);
-    c.hidden = !ok;
-    if (ok) {
-      forceIn([c]); c.classList.remove("reveal");
-      if (animate) { c.style.setProperty("--i", n % 6); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
-      n++;
-    }
+  $$(".lx").forEach(c => { const ok = c.dataset.txt.includes(q); c.hidden = !ok; if (ok) n++; });
+  // Les thèmes sans résultat disparaissent
+  $$(".lx-group").forEach(g => {
+    const k = $$(".lx", g).filter(c => !c.hidden).length;
+    g.hidden = k === 0;
+    $("h3 small", g).textContent = `${k} terme${k > 1 ? "s" : ""}`;
   });
-  $("#lexCount").textContent = `${n} mot${n > 1 ? "s" : ""}`;
+  $("#lexCount").textContent = `${n} terme${n > 1 ? "s" : ""}`;
+  $("#lexQ").textContent = lexSearch.value.trim();
   $("#lexEmpty").hidden = n > 0;
 }
-$("#lexSearch").addEventListener("input", () => filterLex(false));
-$$("#lexFilters button").forEach(b => b.addEventListener("click", () => {
-  lexCat = b.dataset.cat;
-  $$("#lexFilters button").forEach(x => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); });
-  filterLex(true);
-}));
+function openLex(terme) {
+  lexSearch.value = "";
+  filterLex();
+  lexdlg.classList.remove("closing");
+  if (typeof lexdlg.showModal === "function") lexdlg.showModal(); else lexdlg.setAttribute("open", "");
+  document.body.classList.add("lock");
+  const body = $("#lexBody");
+  body.scrollTop = 0;
+  const el = terme && $("#lx-" + terme);
+  if (el) {
+    setTimeout(() => {
+      // On fait défiler seulement la fenêtre du lexique, pas la page derrière
+      const top = el.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - (body.clientHeight - el.offsetHeight) / 2;
+      body.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+      el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    }, reduce ? 0 : 380);
+  } else if (window.matchMedia("(pointer: fine)").matches) {
+    lexSearch.focus();
+  }
+}
+function closeLex() {
+  if (!lexdlg.open) return;
+  lexdlg.classList.add("closing");
+  setTimeout(() => {
+    lexdlg.classList.remove("closing");
+    if (lexdlg.close) lexdlg.close(); else lexdlg.removeAttribute("open");
+    document.body.classList.remove("lock");
+  }, reduce ? 0 : 200);
+}
+lexSearch.addEventListener("input", filterLex);
+$("#lexOpen").addEventListener("click", () => openLex());
+$("#lexClose").addEventListener("click", closeLex);
+$("#lexCloud").addEventListener("click", e => { const b = e.target.closest("[data-term]"); if (b) openLex(b.dataset.term); });
+lexdlg.addEventListener("close", () => document.body.classList.remove("lock"));
+lexdlg.addEventListener("cancel", e => { e.preventDefault(); closeLex(); });
+// Fermer en cliquant à côté de la fenêtre (sur le fond assombri)
+lexdlg.addEventListener("click", e => {
+  if (e.target !== lexdlg) return;
+  const r = lexdlg.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeLex();
+});
 
 /* =========================================================
    BADGE SUSPENDU (on peut l’attraper et le lancer)
@@ -2029,7 +2236,6 @@ $("#contactForm").addEventListener("submit", async e => {
     $("span", btn).textContent = "Envoyer le message";
   }
 });
-$("#year").textContent = new Date().getFullYear();
 
 /* =========================================================
    DÉMARRAGE
