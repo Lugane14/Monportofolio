@@ -600,6 +600,8 @@ svg{display:block}
 .pc-field ::placeholder{color:#9a968c}
 .pc-field input:user-invalid,.pc-field textarea:user-invalid{border-color:var(--coral)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pc-check input{max-width:180px}
+.pc-check b{display:inline-block;min-width:1.4em;padding:0 .25rem;border-radius:5px;background:var(--yellow-l);text-align:center;font-family:var(--f-mono)}
 .pc-send{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:.4rem}
 .pc-send small{font-size:.84rem;color:var(--muted)}
 .btn[disabled]{opacity:.6;cursor:wait}
@@ -1367,9 +1369,10 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
     <div class="postcard reveal">
       <form class="pc-msg" id="contactForm" novalidate>
         <h3 class="pc-title">Envoyer un message</h3>
-        <label class="pc-field"><span>Votre adresse e-mail</span><input name="email" type="email" required autocomplete="email" placeholder="vous@entreprise.fr"></label>
-        <label class="pc-field"><span>Votre nom ou celui de l’entreprise</span><input name="nom" required autocomplete="organization" placeholder="Ex. : Marie Dupont, Société ABC"></label>
-        <label class="pc-field"><span>Votre message</span><textarea name="message" required rows="6" placeholder="Bonjour, nous recherchons un alternant en informatique…"></textarea></label>
+        <label class="pc-field"><span>Votre adresse e-mail</span><input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="vous@entreprise.fr"></label>
+        <label class="pc-field"><span>Votre nom ou celui de l’entreprise</span><input name="nom" required minlength="2" maxlength="100" autocomplete="organization" placeholder="Ex. : Marie Dupont, Société ABC"></label>
+        <label class="pc-field"><span>Votre message</span><textarea name="message" required minlength="10" maxlength="2000" rows="6" placeholder="Bonjour, nous recherchons un alternant en informatique…"></textarea></label>
+        <label class="pc-field pc-check"><span>Vérification anti-spam : combien font <b id="capA">3</b> + <b id="capB">4</b> ?</span><input name="captcha" required inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Votre réponse"></label>
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="pc-send">
           <button class="btn yellow" type="submit" id="sendBtn"><svg class="ic"><use href="#i-send"/></svg><span>Envoyer le message</span></button>
@@ -1955,13 +1958,45 @@ $$("[data-copy]").forEach(b => b.addEventListener("click", async () => {
 /* Formulaire de contact : envoi réel via FormSubmit vers portfolio@lugane.fr
    (redirigé vers la boîte Outlook). Le visiteur reste sur la page. */
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/portfolio@lugane.fr";
+/* Protections anti-spam :
+   - champ piège invisible (_honey), vérifié ici et par FormSubmit ;
+   - calcul à résoudre (change à chaque envoi) ;
+   - délai minimum avant l’envoi (les robots envoient instantanément) ;
+   - 1 message toutes les 2 minutes et 3 par jour maximum par navigateur ;
+   - limites de longueur, liens limités, mots de spam bloqués par FormSubmit. */
+const SPAM = { minDelay: 4000, cooldown: 120000, perDay: 3, maxLinks: 2,
+  blacklist: "viagra, casino, crypto, bitcoin, forex, backlinks, seo services, loan, porn, betting" };
+const openedAt = Date.now();
+let capA = 0, capB = 0;
+function newCaptcha() {
+  capA = 2 + Math.floor(Math.random() * 8);
+  capB = 1 + Math.floor(Math.random() * 9);
+  $("#capA").textContent = capA;
+  $("#capB").textContent = capB;
+}
+newCaptcha();
+const SENDS_KEY = "portfolio-contact-sends";
+const getSends = () => { try { return JSON.parse(localStorage.getItem(SENDS_KEY) || "[]").filter(t => Date.now() - t < 864e5); } catch (e) { return []; } };
+const saveSend = () => { try { const s = getSends(); s.push(Date.now()); localStorage.setItem(SENDS_KEY, JSON.stringify(s)); } catch (e) {} };
+
 $("#contactForm").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.currentTarget, btn = $("#sendBtn"), status = $("#formStatus");
-  if (!f.reportValidity()) return;
-  if (f.elements._honey.value) return; // robot
-  const email = f.elements.email.value.trim(), nom = f.elements.nom.value.trim(), message = f.elements.message.value.trim();
   const show = (cls, txt) => { status.className = "pc-status " + cls; status.textContent = txt; status.hidden = false; };
+  if (!f.reportValidity()) return;
+  const email = f.elements.email.value.trim(), nom = f.elements.nom.value.trim(), message = f.elements.message.value.trim();
+  // Robot qui remplit le champ invisible : on fait semblant que tout va bien
+  if (f.elements._honey.value) { f.reset(); show("ok", "Merci ! Votre message a bien été envoyé."); return; }
+  if (Date.now() - openedAt < SPAM.minDelay) { show("err", "Merci de patienter quelques secondes avant d’envoyer votre message."); return; }
+  if (parseInt(f.elements.captcha.value, 10) !== capA + capB) {
+    show("err", "La réponse à la vérification anti-spam est incorrecte. Réessayez avec le nouveau calcul.");
+    f.elements.captcha.value = ""; newCaptcha(); f.elements.captcha.focus(); return;
+  }
+  if ((message.match(/https?:\/\/|www\./gi) || []).length > SPAM.maxLinks) { show("err", "Votre message contient trop de liens."); return; }
+  const sends = getSends();
+  if (sends.length && Date.now() - sends[sends.length - 1] < SPAM.cooldown) { show("err", "Vous venez déjà d’envoyer un message. Merci de patienter 2 minutes avant d’en envoyer un autre."); return; }
+  if (sends.length >= SPAM.perDay) { show("err", "Vous avez atteint la limite de 3 messages par jour. Vous pouvez aussi m’écrire à portfolio@lugane.fr."); return; }
+
   btn.disabled = true;
   $("span", btn).textContent = "Envoi en cours…";
   status.hidden = true;
@@ -1970,18 +2005,22 @@ $("#contactForm").addEventListener("submit", async e => {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
-        "Adresse e-mail": email,
         "Nom ou entreprise": nom,
+        "Adresse e-mail": email,
         "Message": message,
-        email,
-        _subject: `Portfolio lugane.fr : nouveau message de ${nom}`,
-        _template: "table",
-        _captcha: "false"
+        _replyto: email,
+        _subject: `Nouveau message de ${nom} sur lugane.fr`,
+        _template: "box",
+        _captcha: "false",
+        _honey: f.elements._honey.value,
+        _blacklist: SPAM.blacklist
       })
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
+    saveSend();
     f.reset();
+    newCaptcha();
     show("ok", "Merci ! Votre message a bien été envoyé. Je vous réponds au plus vite.");
   } catch (err) {
     show("err", "L’envoi n’a pas fonctionné. Vous pouvez m’écrire directement à portfolio@lugane.fr.");
