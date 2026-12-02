@@ -325,20 +325,6 @@ svg{display:block}
 .fact{padding:1.1rem 1rem;background:#fff;border:var(--b);border-radius:14px;box-shadow:var(--sh-s);text-align:center}
 .fact b{display:block;font:800 1.65rem/1.1 var(--f-head);letter-spacing:-.03em;white-space:nowrap}
 .fact p{margin-top:.25rem;font-size:.86rem;color:var(--ink-2)}
-.school-2{display:grid;grid-template-columns:.85fr 1.15fr;gap:1.5rem;align-items:stretch}
-.chart-sub{font-size:.86rem;color:var(--muted)!important}
-.bars{position:relative;display:flex;align-items:flex-end;justify-content:space-around;gap:1rem;height:228px;margin:1rem .4rem 2.4rem;padding-top:28px;border-bottom:2.5px solid var(--ink)}
-.bar{position:relative;flex:0 1 74px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.bar i{display:block;width:100%;height:0;background:var(--blue);border:2.5px solid var(--ink);border-bottom:none;border-radius:6px 6px 0 0;transition:height 1.3s var(--ease),background-color .2s}
-.bar:nth-child(2) i{transition-delay:.12s,0s} .bar:nth-child(3) i{transition-delay:.24s,0s}
-.chart-card.in .bar i{height:calc(var(--v) * 1.8px)}
-.bar:hover i{background:var(--yellow)}
-.bv{margin-bottom:.35rem;font:800 1.1rem var(--f-head);opacity:0;transition:opacity .4s 1s}
-.chart-card.in .bv{opacity:1}
-.bl{position:absolute;bottom:-1.9rem;font:700 .8rem var(--f-mono)}
-.prog{display:grid;gap:1rem;margin-top:.9rem}
-.prog h5{margin-bottom:.45rem;font:700 1.35rem/1 var(--f-hand);color:var(--blue)}
-.note-sm{margin-top:1.2rem;padding-top:.9rem;border-top:2px dashed var(--rule);font:600 .76rem var(--f-mono);color:var(--muted)!important}
 .src{margin-top:1.8rem;font-size:.88rem;color:var(--muted)}
 .src a{font-weight:700;color:var(--blue);text-underline-offset:3px}
 
@@ -718,7 +704,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
   .badge-zone{margin-top:1.5rem;height:600px;--strap:110px}
   .pull-hint{right:auto;left:calc(50% + 26px);top:18px;align-items:flex-start;transform:rotate(6deg)}
   .pull-hint svg{transform:none}
-  .metro-grid,.bts,.cv-box,.g-cols,.postcard,.school,.school-2{grid-template-columns:1fr}
+  .metro-grid,.bts,.cv-box,.g-cols,.postcard,.school{grid-template-columns:1fr}
   .e5-legend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .metro-aside{position:static}
   .g3,.blocs,.legend-cols,.doc-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1090,30 +1076,6 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
       <div class="card bloc lift reveal" style="--i:1"><span class="n">2</span><div><h4>Administration des systèmes et des réseaux</h4><small>Épreuve E6 · option SISR</small></div></div>
       <div class="card bloc lift reveal" style="--i:2"><span class="n">3</span><div><h4>Cybersécurité des services informatiques</h4><small>Bloc 3</small></div></div>
     </div>
-
-    <h3 class="sub-h reveal">Le BTS SIO SISR à H3 Hitema <span class="hand">résultats et programme</span></h3>
-    <div class="school-2">
-      <article class="card chart-card reveal">
-        <h4>Taux de réussite au BTS SIO SISR</h4>
-        <p class="chart-sub">Après rattrapage, chiffres publiés par l’école</p>
-        <div class="bars" role="img" aria-label="Taux de réussite : 88 % en 2022, 67 % en 2023, 79 % en 2024">
-          <div class="bar" style="--v:88" title="Session 2022 : 88 % de réussite"><span class="bv">88 %</span><i></i><span class="bl">2022</span></div>
-          <div class="bar" style="--v:67" title="Session 2023 : 67 % de réussite"><span class="bv">67 %</span><i></i><span class="bl">2023</span></div>
-          <div class="bar" style="--v:79" title="Session 2024 : 79 % de réussite"><span class="bv">79 %</span><i></i><span class="bl">2024</span></div>
-        </div>
-      </article>
-      <article class="card prog-card reveal" style="--i:1">
-        <h4>Au programme</h4>
-        <div class="prog">
-          <div><h5>Enseignement général</h5><div class="chips"><span class="chip">Culture générale</span><span class="chip">Anglais</span><span class="chip">Maths pour l’informatique</span><span class="chip">Culture éco, juridique &amp; managériale</span></div></div>
-          <div><h5>Bloc 1 · Support et services</h5><div class="chips"><span class="chip">Patrimoine informatique</span><span class="chip">Incidents &amp; assistance</span><span class="chip">Mode projet</span><span class="chip">Mise à disposition de services</span></div></div>
-          <div><h5>Bloc 2 · Option SISR</h5><div class="chips"><span class="chip">Administration systèmes &amp; réseaux</span><span class="chip">Conception d’infrastructure</span><span class="chip">Exploitation &amp; supervision</span></div></div>
-          <div><h5>Bloc 3 · Cybersécurité</h5><div class="chips"><span class="chip">Cybersécurisation des services</span></div></div>
-        </div>
-        <p class="note-sm">Diplôme d’État · RNCP 40792 · aucun frais pour l’alternant (hors CVEC)</p>
-      </article>
-    </div>
-    <p class="src reveal">Source : <a href="https://www.h3hitema.fr/formation/bts-sio-option-sisr/" target="_blank" rel="noopener">fiche BTS SIO option SISR de H3 Hitema</a>, consultée en novembre 2026.</p>
   </div>
 </section>
 
@@ -1301,8 +1263,11 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <section class="section" id="competences" data-nav="competences">
   <div class="container">
     <header class="sh reveal" style="--c:var(--blue)"><span class="sn">08</span><h2>Compétences<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">bloc 1 du référentiel</span></header>
-    <p class="lead reveal">Les six compétences du bloc 1, avec les réalisations qui les prouvent.<br><span class="legend-dots"><span><i style="background:var(--mint)"></i>terminée</span><span><i style="background:var(--yellow)"></i>en cours</span><span><i style="background:#ececf0"></i>à venir</span></span></p>
-    <div class="c-grid" id="compGrid"></div>
+    <div class="card pending reveal">
+      <span class="stamp todo">En attente</span>
+      <h3>Les compétences du bloc 1</h3>
+      <p>Cette partie sera complétée prochainement.</p>
+    </div>
 
     <h3 class="sub-h reveal">Outils et technologies</h3>
     <div class="lvl-legend reveal">
@@ -1631,7 +1596,7 @@ const TOOLS = [
   { cat:"Support et gestion de parc", items:[["Support utilisateurs (niveau 1)",3],["Gestion des comptes et des droits",2],["GLPI : tickets et inventaire",2],["Enrôlement iPhone / iPad",2]] },
   { cat:"Déploiement et automatisation", items:[["Installation et configuration de postes",3],["Clonage et masterisation",2],["Scripts PowerShell",2]] },
   { cat:"Matériel", items:[["Diagnostic de pannes",3],["Remplacement de composants",3],["Tests et reconditionnement",2]] },
-  { cat:"Réseaux et infrastructure", items:[["Routage",1],["Active Directory",1],["Virtualisation (Proxmox)",1],["Cisco Packet Tracer",1]] }
+  { cat:"Réseaux et infrastructure", items:[["Routage",1],["Active Directory",1],["Virtualisation (VMware)",1],["Cisco Packet Tracer",1]] }
 ];
 
 /* Intitulés des groupes, repris du modèle officiel (Annexe 6-1) */
@@ -1694,7 +1659,6 @@ const LEX = [
   { t:"Debian", c:"systeme", d:"Une distribution Linux libre, réputée stable, très utilisée sur les serveurs." },
   { t:"Active Directory", c:"systeme", d:"L’annuaire Microsoft qui centralise les comptes, les groupes et les ordinateurs d’une entreprise." },
   { t:"Masterisation", c:"systeme", d:"Préparer une image système type, puis la copier sur plusieurs postes identiques." },
-  { t:"Virtualisation", c:"virtu", d:"Faire tourner plusieurs machines virtuelles (VM) sur un seul ordinateur physique, chacune avec son propre système." },
   { t:"Hyperviseur (type 1 et type 2)", c:"virtu", d:"Le logiciel qui crée et fait tourner les machines virtuelles. Il en existe deux sortes :", x:[
     ["Type 1", "installé directement sur le serveur, sans système en dessous. Exemples : Proxmox VE, VMware ESXi."],
     ["Type 2", "installé comme une application sur Windows, macOS ou Linux. Exemples : VirtualBox, VMware Workstation."]] },
@@ -1816,7 +1780,7 @@ function renderLex() {
 
   // Quelques termes en aperçu dans la section : un clic ouvre le lexique sur ce mot
   const apercu = [["DHCP"], ["VLAN"], ["Hyperviseur", "Hyperviseur (type 1 et type 2)"], ["Active Directory"], ["GLPI"],
-    ["Phishing"], ["DNS"], ["Rançongiciel"], ["Masterisation"], ["Sauvegarde 3-2-1"], ["Virtualisation"], ["RGPD"]];
+    ["Phishing"], ["DNS"], ["Rançongiciel"], ["Masterisation"], ["Sauvegarde 3-2-1"], ["RGPD"]];
   const rot = [-3, 2, -1.5, 3, -2, 1.5, -1, 2.5, -2.5, 1, -1.5, 2];
   $("#lexCloud").innerHTML = apercu.map(([txt, terme = txt], i) => {
     const l = LEX.find(x => x.t === terme);
@@ -1832,7 +1796,8 @@ function renderTools() {
     </div>`).join("");
 }
 
-renderReal(); renderTable(); renderComp(); renderLex(); renderTools();
+renderReal(); renderTable(); renderLex(); renderTools();
+if ($("#compGrid")) renderComp(); // cartes de compétences : section en attente pour l’instant
 
 /* =========================================================
    APPARITIONS
