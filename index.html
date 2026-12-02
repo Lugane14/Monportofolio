@@ -687,6 +687,9 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 .m-steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);font:800 .8rem var(--f-head);color:var(--ink)}
 .m-comp{list-style:none;display:grid;gap:.4rem;font-size:.92rem;color:var(--ink-2)}
 .m-comp b{margin-right:.5rem;font-family:var(--f-mono);color:var(--ink)}
+.m-docs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.chip.doc{background:var(--yellow);border-color:var(--ink)}
+.t-real small a{color:var(--blue);font-weight:700;text-underline-offset:2px}
 
 /* =========================================================
    RESPONSIVE
@@ -1554,7 +1557,8 @@ const REAL = [
     contexte:"Travaux pratiques · H3 Hitema", periode:"À compléter",
     desc:"Créer et configurer des machines virtuelles sous Linux Debian, pour disposer d’un environnement de test isolé et reproductible.",
     etapes:["Créer la machine virtuelle et lui attribuer ses ressources (processeur, mémoire, disque)","Installer Debian","Configurer le réseau de la machine (carte réseau, adresse IP)","Créer les comptes utilisateurs et activer l’accès SSH","Mettre le système à jour et prendre un instantané (snapshot)"],
-    outils:["Linux Debian","Virtualisation","SSH"], comp:["5.2","6.1"], docs:"Captures d’écran de l’installation (à ajouter)" },
+    outils:["VMware Workstation","Linux Debian","Virtualisation"], comp:["5.2","6.1"], docs:"Guide pas à pas en PDF (13 captures commentées)",
+    pdf:"Creation_VM_Debian13_Lugane_LUCIATHE.pdf", repo:"https://github.com/Lugane14/Creation-VM-Debian13" },
   { id:"R3", groupe:"formation", statut:"encours", titre:"Portfolio en ligne", sous:"Ce site, la vitrine de mon parcours",
     du:"JJ/MM/AA", au:"JJ/MM/AA",
     contexte:"Projet personnel · BTS SIO", periode:"2026, en cours",
@@ -1704,7 +1708,7 @@ function renderReal() {
           <h4>${esc(r.titre)}</h4>
           <p class="r-sub">${esc(r.sous)}</p>
           <p class="r-ctx">${esc(r.contexte)}</p>
-          ${r.outils.length ? `<div class="chips">${r.outils.map(o => `<span class="chip">${esc(o)}</span>`).join("")}</div>` : ""}
+          ${r.outils.length || r.pdf ? `<div class="chips">${r.pdf ? `<span class="chip doc">Guide PDF</span>` : ""}${r.outils.map(o => `<span class="chip">${esc(o)}</span>`).join("")}</div>` : ""}
           <div class="r-foot"><span class="mono">${r.comp.length ? r.comp.join(" · ") : "compétences à définir"}</span><span class="r-more">Détail ${ICON("arrow")}</span></div>
         </article>`).join("")}
       </div></div>`;
@@ -1720,7 +1724,7 @@ function renderTable() {
     html += `<tr class="grp"><td colspan="8">${label}<span>${rows.length} réalisation${rows.length > 1 ? "s" : ""}</span></td></tr>`;
     rows.forEach(r => {
       const d = s => /JJ|MM|AA/.test(s) ? `<span class="t-na">${esc(s)}</span>` : esc(s);
-      html += `<tr${r.placeholder ? ` class="ph"` : ""}><td class="t-real"><button class="t-link" data-open="${r.id}"><span class="t-id g-${r.groupe}">${r.id}</span>${esc(r.titre)}</button><small>${esc(r.docs)}</small></td>`
+      html += `<tr${r.placeholder ? ` class="ph"` : ""}><td class="t-real"><button class="t-link" data-open="${r.id}"><span class="t-id g-${r.groupe}">${r.id}</span>${esc(r.titre)}</button><small>${r.pdf ? `<a href="${esc(r.pdf)}" target="_blank" rel="noopener">${esc(r.docs)} ↗</a>` : esc(r.docs)}</small></td>`
         + `<td class="t-per" data-label="Période"><span>du ${d(r.du)}<br>au ${d(r.au)}</span></td>`;
       COMP.forEach(b => {
         const cs = r.comp.filter(c => c.startsWith(b.n + "."));
@@ -1931,7 +1935,11 @@ function openReal(id) {
     ${r.outils.length ? `<h5>Outils</h5><div class="chips">${r.outils.map(o => `<span class="chip">${esc(o)}</span>`).join("")}</div>` : ""}
     <h5>Compétences mobilisées</h5>
     ${r.comp.length ? `<ul class="m-comp">${r.comp.map(c => `<li><b>${c}</b>${esc(compLabel[c])}</li>`).join("")}</ul>` : `<p class="m-desc">À définir.</p>`}
-    <h5>Documents</h5><p class="m-desc">${esc(r.docs)}</p>`;
+    <h5>Documents</h5><p class="m-desc">${esc(r.docs)}</p>
+    ${r.pdf || r.repo ? `<div class="m-docs">
+      ${r.pdf ? `<a class="btn yellow sm" href="${esc(r.pdf)}" target="_blank" rel="noopener">${ICON("eye")}Ouvrir le guide PDF</a>` : ""}
+      ${r.repo ? `<a class="btn dark sm" href="${esc(r.repo)}" target="_blank" rel="noopener">${ICON("github")}Voir le projet sur GitHub</a>` : ""}
+    </div>` : ""}`;
   modal.classList.remove("closing");
   if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
   document.body.classList.add("lock");
