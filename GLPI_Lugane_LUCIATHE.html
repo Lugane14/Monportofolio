@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GLPI · Lugane Luciathe</title><style>@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500&display=swap');
+@page{size:A4;margin:12mm 0 14mm;background:#f3f1eb;
+ @bottom-left{content:"Lugane Luciathe · GLPI sur une pile LAMP";font:7.5pt 'DM Sans',sans-serif;color:#6c6c79;margin-left:14mm}
+ @bottom-right{content:counter(page) " / " counter(pages);font:700 7.5pt 'DM Sans',sans-serif;color:#18181f;margin-right:14mm}}
+@page :first{margin-top:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:#f3f1eb}
+body{margin:0;font-family:'DM Sans',sans-serif;color:#18181f;font-size:9.6pt;line-height:1.5;background:#f3f1eb radial-gradient(circle,#d6d2c6 1px,transparent 1.2px) 0 0/18px 18px}
+code{font-family:'JetBrains Mono';font-size:8.3pt;background:#fff;border:1px solid #d6d2c6;border-radius:4px;padding:0 1mm}
+.hand,.hello{font-family:Caveat;font-weight:700;color:#3b5bfd}
+.cover{padding:10mm 14mm 4mm;break-after:page}
+.top{display:flex;align-items:center;gap:2.5mm;font-family:'Bricolage Grotesque';font-size:12pt}
+.logo{width:8mm;height:8mm;border:2px solid #18181f;border-radius:7px;background:#ffd23f;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt;box-shadow:2px 2px 0 #18181f}
+.pill{margin-left:auto;border:2px solid #18181f;border-radius:30px;background:#fff;font-family:'DM Sans';font-weight:700;font-size:8pt;padding:1mm 3.5mm;box-shadow:2px 2px 0 #18181f}
+.pill{color:#18181f}
+.hello{font-size:22pt;margin:12mm 0 0;transform:rotate(-2deg)}
+h1{font-family:'Bricolage Grotesque';font-weight:800;font-size:50pt;line-height:.98;letter-spacing:-.03em;margin:1mm 0 6mm}
+.hl{background:linear-gradient(transparent 55%,#ffd23f 55%,#ffd23f 92%,transparent 92%);padding:0 1mm}
+.lead{font-size:11.5pt;color:#3e3e4b;max-width:160mm}
+.lead u{text-decoration:none;background:linear-gradient(transparent 78%,#aeecc9 78%)}
+.notes{display:flex;gap:5mm;margin:8mm 0 9mm}
+.note{width:36mm;padding:4mm 4mm 3mm;box-shadow:3px 4px 0 rgba(24,24,31,.18);position:relative}
+.note:before{content:"";position:absolute;top:-2.5mm;left:11mm;width:14mm;height:5mm;background:rgba(255,255,255,.7)}
+.note:nth-child(odd){transform:rotate(-2deg)}.note:nth-child(even){transform:rotate(1.5deg)}
+.note b{display:block;font-family:Caveat;font-size:26pt;line-height:1}
+.note i{font-family:Caveat;font-style:normal;font-size:13pt;line-height:1.05;display:block}
+.y{background:#ffd23f}.g{background:#aeecc9}.b{background:#c9d3ff}.r{background:#ffc2b8}
+.idcard{border:2px solid #18181f;border-radius:14px;background:#fff;box-shadow:6px 6px 0 #18181f;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.idcard div{padding:3mm 4.5mm;border-bottom:1.5px dashed #d6d2c6;font-weight:700;font-size:9.5pt}
+.idcard div:nth-child(odd){border-right:1.5px dashed #d6d2c6}
+.idcard div:nth-last-child(-n+2){border-bottom:0}
+.idcard span{display:block;font-family:'JetBrains Mono';font-weight:500;font-size:6.5pt;letter-spacing:.12em;text-transform:uppercase;color:#6c6c79}
+.plan{margin-top:9mm}
+.plan .hand{font-size:18pt;display:block;margin-bottom:1mm}
+.plan ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 6mm}
+.plan li{counter-increment:p;background:#fff;border:2px solid #18181f;border-radius:10px;padding:2mm 3mm 2mm 12mm;position:relative;font-size:9pt;color:#3e3e4b}
+.plan li b{color:#18181f;display:block;font-family:'Bricolage Grotesque';font-size:10.5pt}
+.plan li:before{content:"0" counter(p);position:absolute;left:2.5mm;top:2.6mm;background:#18181f;color:#fff;font-family:'JetBrains Mono';font-size:7.5pt;padding:.4mm 1.2mm;border-radius:4px}
+.part{margin:0 14mm;padding-top:6mm;break-after:avoid}
+.part.first{padding-top:0}
+.ptag{display:inline-block;background:#18181f;color:#fff;font-family:'JetBrains Mono';font-size:7.5pt;padding:.6mm 2mm;border-radius:4px}
+h2{font-family:'Bricolage Grotesque';font-weight:800;font-size:25pt;letter-spacing:-.02em;margin:1.5mm 0 0;line-height:1.05}
+.psub{font-family:Caveat;font-weight:700;color:#ff6a55;font-size:15pt;margin:0 0 3mm}
+.card{margin:0 14mm 5mm;background:#fff;border:2px solid #18181f;border-radius:14px;box-shadow:5px 5px 0 #18181f;padding:3.5mm 4.5mm 4mm;break-inside:avoid}
+.ch{display:flex;align-items:center;gap:3mm;margin-bottom:1.5mm}
+.num{background:#ffd23f;border:2px solid #18181f;border-radius:8px;font-family:'Bricolage Grotesque';font-weight:800;font-size:11pt;padding:0 2mm}
+h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:13.5pt;margin:0;letter-spacing:-.01em}
+.card p{margin:0 0 2.5mm;color:#2b2b33}
+pre{background:#18181f;color:#e8e6df;font-family:'JetBrains Mono';font-size:7.8pt;line-height:1.55;border-radius:8px;padding:2.5mm 3.5mm;margin:0 0 3mm;white-space:pre-wrap;word-break:break-all}
+pre:before{content:"$ terminal · root@lugane";display:block;color:#ffd23f;font-size:6.5pt;margin-bottom:.8mm;letter-spacing:.1em}
+.tip{margin-top:3mm;background:#aeecc9;border:2px solid #18181f;border-radius:10px;padding:2mm 3.5mm;font-size:9pt;font-weight:500}
+.tip span{font-family:Caveat;font-weight:700;font-size:13pt;color:#1d6e45;margin-right:2mm}
+.users{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.u{border:2px solid #18181f;border-radius:10px;padding:2.5mm 3mm;box-shadow:3px 3px 0 #18181f}
+.u b{display:block;font-family:'Bricolage Grotesque';font-weight:800;font-size:13pt}
+.u span{display:block;font-family:'JetBrains Mono';font-size:7.5pt}
+.u i{font-family:Caveat;font-style:normal;font-size:12.5pt}
+table{width:100%;border-collapse:collapse}
+td{padding:2mm 2mm;border-bottom:1.5px dashed #d6d2c6;vertical-align:top}
+tr:last-child td{border:0}
+td:first-child{width:52mm;font-family:'Bricolage Grotesque'}
+.contact{margin:2mm 14mm 0;border-top:2px solid #18181f;padding-top:3mm;font-size:8.5pt;color:#3e3e4b;break-inside:avoid}
+.contact .hand{display:block;font-size:16pt}
+.keep{break-inside:avoid}
+.pr{color:#aeecc9;font-weight:500}
+.dia{margin:0 14mm 5mm;background:#fff;border:2px solid #18181f;border-radius:14px;box-shadow:5px 5px 0 #18181f;padding:4mm}
+.cap{font-family:Caveat;font-weight:700;color:#3b5bfd;font-size:12.5pt;margin-top:2mm;text-align:right}
+.stack{display:flex;flex-direction:column;gap:2mm;max-width:120mm;margin:0 auto}
+.stack .row{display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+.lay{border:2px solid #18181f;border-radius:9px;padding:2.2mm 3mm;font-family:'Bricolage Grotesque';font-weight:800;font-size:12pt;text-align:center}
+.lay i,.bx i{display:block;font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-size:7pt;color:#3e3e4b}
+.dark{background:#18181f!important;color:#fff}.dark i{color:#ffd23f!important}
+.flow{display:flex;align-items:center;gap:2mm}
+.flow span{font-family:'Bricolage Grotesque';font-weight:800;font-size:16pt}
+.bx{flex:1;border:2px solid #18181f;border-radius:9px;padding:2.5mm 2mm;text-align:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:11pt;background:#fff;box-shadow:2px 2px 0 #18181f}
+.note2{margin-top:3mm;font-size:9pt;background:#f3f1eb;border-radius:8px;padding:1.5mm 3mm;display:inline-block}
+pre.tree{margin:0;font-size:9pt}
+pre.tree:before{content:"arborescence"}
+pre.tree b{color:#ffd23f;font-weight:500}
+@media screen{body{max-width:210mm;margin:0 auto;padding:8mm 0}}</style></head><body>
+<div class="cover">
+ <div class="top"><span class="logo">L</span><b>Lugane Luciathe</b><span class="pill">● BTS SIO · option SISR</span></div>
+ <div class="hello">réalisation</div>
+ <h1><span class="hl">GLPI</span> sur une<br>pile LAMP.</h1>
+ <p class="lead">J'installe <b>Linux, Apache, MariaDB et PHP</b> sur un serveur Debian, puis <b>GLPI</b> : l'outil qui gère les <u>tickets de support</u> et le <u>parc informatique</u>. Je teste ensuite un ticket complet et l'inventaire automatique d'un PC.</p>
+ <div class="notes">
+  <div class="note y"><b>11.0.2</b><i>version de GLPI</i></div>
+  <div class="note g"><b>4</b><i>profils testés</i></div>
+  <div class="note b"><b>1</b><i>ticket de A à Z</i></div>
+  <div class="note r"><b>1</b><i>PC inventorié</i></div>
+ </div>
+ <div class="idcard">
+  <div><span>Contexte</span>Travaux pratiques · H3 Hitema</div>
+  <div><span>Date</span>Février 2026</div>
+  <div><span>Serveur</span>Debian 13 · lugane.luciathe.lan</div>
+  <div><span>Outils</span>Apache · MariaDB · PHP · GLPI · GLPI Agent</div>
+ </div>
+ <div class="plan"><span class="hand">au programme</span>
+ <ol><li><b>La pile LAMP</b> Apache, MariaDB, PHP</li><li><b>Installer GLPI</b> et son plugin d'inventaire</li><li><b>Configurer GLPI</b> avec l'assistant web</li><li><b>Utilisateurs</b> 4 profils</li><li><b>Test d'un ticket</b> de la création à la validation</li><li><b>Test de l'inventaire</b> avec l'agent</li></ol></div>
+</div><div class="keep"><div class="part first"><span class="ptag">Partie 1</span><h2>La pile LAMP</h2><p class="psub">Linux · Apache · MariaDB · PHP : le socle qui fait tourner GLPI.</p></div><div class="dia"><div class="stack"><div class="lay" style="background:#ffd23f">GLPI <i>l'application</i></div><div class="lay" style="background:#c9d3ff">PHP <i>exécute le code</i></div><div class="row"><div class="lay" style="background:#aeecc9">Apache <i>serveur web</i></div><div class="lay" style="background:#ffc2b8">MariaDB <i>base de données</i></div></div><div class="lay dark">Linux Debian 13 <i>root@lugane</i></div></div><div class="cap">schéma · la pile LAMP</div></div><div class="card"><div class="ch"><span class="num">01</span><h3>Installer Apache</h3></div><p>Apache est le serveur web : il envoie les pages aux navigateurs avec le protocole HTTP.</p><pre><b class="pr">root@lugane:~#</b> apt install apache2 -y</pre></div></div><div class="card"><div class="ch"><span class="num">02</span><h3>Vérifier qu'Apache répond</h3></div><p>Dans Firefox, je tape <b>localhost</b>. La page « Apache2 Debian Default Page » s'affiche : le serveur web fonctionne.</p><div class="tip"><span>à retenir</span>Si cette page s'affiche, Apache est bien installé.</div></div><div class="card"><div class="ch"><span class="num">03</span><h3>Donner un nom au serveur</h3></div><p>Je nomme le serveur <b>lugane.luciathe.lan</b> dans <code>/etc/hostname</code>, puis je me reconnecte : l'invite devient <code>root@lugane</code>.</p><pre><b class="pr">root@lugane:~#</b> echo lugane.luciathe.lan &gt; /etc/hostname
+<b class="pr">root@lugane:~#</b> vim /etc/hostname</pre></div><div class="card"><div class="ch"><span class="num">04</span><h3>Déclarer le nom dans hosts et Apache</h3></div><p>J'ajoute le nom dans <code>/etc/hosts</code>, puis je crée <code>fqdn.conf</code> pour qu'Apache connaisse le nom du serveur.</p><pre><b class="pr">root@lugane:~#</b> vim /etc/hosts
+<b class="pr">root@lugane:~#</b> echo lugane.luciathe.lan &gt; /etc/apache2/conf-available/fqdn.conf</pre></div><div class="card"><div class="ch"><span class="num">05</span><h3>Installer MariaDB</h3></div><p>MariaDB est la base de données, compatible MySQL. C'est là que GLPI range toutes ses informations.</p><pre><b class="pr">root@lugane:~#</b> apt install mariadb-server -y</pre></div><div class="card"><div class="ch"><span class="num">06</span><h3>Sécuriser MariaDB</h3></div><p>Le script de sécurisation protège le compte root, supprime les utilisateurs anonymes et la base de test, puis recharge les privilèges.</p><pre><b class="pr">root@lugane:~#</b> mariadb-secure-installation</pre></div><div class="card"><div class="ch"><span class="num">07</span><h3>Créer la base et l'utilisateur GLPI</h3></div><p>Je crée la base <b>db_glpi</b> et un utilisateur <b>glpiuser</b> qui a tous les droits dessus, et seulement dessus.</p><pre><b class="pr">root@lugane:~#</b> mariadb -u root -p
+<b class="pr">MariaDB [(none)]&gt;</b> CREATE DATABASE db_glpi;
+<b class="pr">MariaDB [(none)]&gt;</b> CREATE USER 'glpiuser'@'localhost' IDENTIFIED BY '••••••';
+<b class="pr">MariaDB [(none)]&gt;</b> GRANT ALL PRIVILEGES ON db_glpi.* TO 'glpiuser'@'localhost';</pre><div class="tip"><span>à retenir</span>Un utilisateur dédié à GLPI : si son mot de passe fuit, seules les données de GLPI sont exposées.</div></div><div class="card"><div class="ch"><span class="num">08</span><h3>Installer PHP et redémarrer</h3></div><p>PHP fait tourner le code de GLPI. J'installe PHP et ses extensions, puis je relance Apache et MariaDB et je vérifie qu'Apache est actif.</p><pre><b class="pr">root@lugane:~#</b> apt install php php-ldap php-xmlrpc php-mbstring php-curl php-gd php-xml php-json php-apcu php-cas libapache2-mod-php -y
+<b class="pr">root@lugane:~#</b> systemctl restart apache2.service mariadb.service
+<b class="pr">root@lugane:~#</b> systemctl status apache2.service</pre></div><div class="keep"><div class="part"><span class="ptag">Partie 2</span><h2>Installer GLPI</h2><p class="psub">GLPI 11.0.2 et le plugin d'inventaire glpiinventory 1.6.5.</p></div><div class="dia"><pre class="tree"><b>/var/www/</b>
+└── <b>glpi/</b>              ← GLPI 11.0.2
+    ├── public/          ← racine du site Apache
+    ├── config/
+    └── plugins/
+        └── <b>glpiinventory/</b>  ← plugin 1.6.5</pre><div class="cap">schéma · où vont les fichiers</div></div><div class="card"><div class="ch"><span class="num">09</span><h3>Télécharger GLPI</h3></div><p>Je récupère l'archive officielle de GLPI sur GitHub, puis je la range dans Téléchargements.</p><pre><b class="pr">root@lugane:~#</b> wget https://github.com/glpi-project/glpi/releases/download/11.0.2/glpi-11.0.2.tgz</pre></div></div><div class="card"><div class="ch"><span class="num">10</span><h3>Télécharger le plugin d'inventaire</h3></div><p>Ce plugin permet à GLPI de recevoir l'inventaire envoyé par les ordinateurs.</p><pre><b class="pr">root@lugane:~#</b> wget https://github.com/glpi-project/glpi-inventory-plugin/releases/download/1.6.5/glpi-glpiinventory-1.6.5.tar.bz2</pre></div><div class="card"><div class="ch"><span class="num">11</span><h3>Extraire et placer les fichiers</h3></div><p>J'extrais les deux archives, je place GLPI dans <code>/var/www/</code> et le plugin dans <code>/var/www/glpi/plugins/</code>.</p><pre><b class="pr">root@lugane:~#</b> tar -xzvf glpi-11.0.2.tgz
+<b class="pr">root@lugane:~#</b> tar -xjf glpi-glpiinventory-1.6.5.tar.bz2
+<b class="pr">root@lugane:~#</b> mv glpi /var/www/
+<b class="pr">root@lugane:~#</b> mv glpiinventory /var/www/glpi/plugins/</pre></div><div class="card"><div class="ch"><span class="num">12</span><h3>Créer le site GLPI dans Apache</h3></div><p>Le fichier <code>glpi.conf</code> dit à Apache où se trouve GLPI. J'active ce site à la place du site par défaut, puis le module rewrite.</p><pre><b class="pr">root@lugane:~#</b> vim /etc/apache2/sites-available/glpi.conf
+<b class="pr">root@lugane:~#</b> a2dissite 000-default.conf
+<b class="pr">root@lugane:~#</b> a2ensite glpi.conf
+<b class="pr">root@lugane:~#</b> a2enmod rewrite
+<b class="pr">root@lugane:~#</b> systemctl restart apache2.service</pre></div><div class="card"><div class="ch"><span class="num">13</span><h3>Donner les bons droits</h3></div><p>Apache tourne avec l'utilisateur <b>www-data</b> : il doit être propriétaire des fichiers de GLPI.</p><pre><b class="pr">root@lugane:~#</b> chown -R www-data:www-data /var/www/glpi
+<b class="pr">root@lugane:~#</b> chmod -R 775 /var/www/glpi</pre></div><div class="keep"><div class="part"><span class="ptag">Partie 3</span><h2>Configurer GLPI</h2><p class="psub">L'assistant web, puis la connexion.</p></div><div class="dia"><div class="flow"><div class="bx">Navigateur<i>http://lugane.luciathe.lan</i></div><span>→</span><div class="bx" style="background:#aeecc9">Apache<i>glpi.conf</i></div><span>→</span><div class="bx" style="background:#ffd23f">GLPI<i>/var/www/glpi</i></div><span>→</span><div class="bx" style="background:#ffc2b8">MariaDB<i>db_glpi · glpiuser</i></div></div><div class="cap">schéma · le chemin d'une requête</div></div><div class="card"><div class="ch"><span class="num">14</span><h3>Lancer l'assistant</h3></div><p>GLPI s'ouvre dans le navigateur et propose de choisir la langue.</p></div></div><div class="card"><div class="ch"><span class="num">15</span><h3>Installer ce qui manque</h3></div><p>L'assistant vérifie le serveur et signale des extensions PHP manquantes. Je les installe et je relance Apache : tout passe au vert.</p><pre><b class="pr">root@lugane:~#</b> apt install php-intl php-bcmath php-bz2 php-zip php-mysql -y
+<b class="pr">root@lugane:~#</b> systemctl restart apache2.service</pre></div><div class="card"><div class="ch"><span class="num">16</span><h3>Relier GLPI à la base</h3></div><p>Je donne à l'assistant l'utilisateur créé dans MariaDB, puis je valide les étapes suivantes.</p></div><div class="card"><div class="ch"><span class="num">17</span><h3>Se connecter</h3></div><p>Je me connecte avec le compte administrateur par défaut et j'arrive sur le tableau de bord.</p><div class="tip"><span>à retenir</span>Pensez à changer les mots de passe des comptes par défaut.</div></div><div class="keep"><div class="part"><span class="ptag">Partie 4</span><h2>Utilisateurs et profils</h2><p class="psub">4 comptes de test, chacun avec un niveau d'accès différent.</p></div><div class="card"><div class="ch"><span class="num">18</span><h3>Créer 4 utilisateurs</h3></div><p>Chaque profil donne des droits différents. C'est ce qui permet de tester qui peut faire quoi.</p><div class="users"><div class="u" style="background:#ffd23f"><b>Sonic</b><span>Super-Admin</span><i>Tous les droits</i></div><div class="u" style="background:#aeecc9"><b>Shadow</b><span>Self-Service</span><i>Crée et suit ses tickets</i></div><div class="u" style="background:#c9d3ff"><b>Tails</b><span>Technicien</span><i>Traite les tickets</i></div><div class="u" style="background:#ffc2b8"><b>Knuckles</b><span>Observateur</span><i>Suit sans agir</i></div></div></div></div><div class="keep"><div class="part"><span class="ptag">Partie 5</span><h2>Test d'un ticket</h2><p class="psub">Un ticket du début à la fin, en changeant de compte à chaque étape.</p></div><div class="dia"><div class="flow"><div class="bx" style="background:#aeecc9">Nouveau<i>Shadow crée</i></div><span>→</span><div class="bx" style="background:#c9d3ff">En cours<i>Tails répond</i></div><span>→</span><div class="bx" style="background:#ffd23f">Solution<i>validation demandée</i></div><span>→</span><div class="bx dark">Résolu<i>Shadow valide</i></div></div><div class="note2">Knuckles observe tout le ticket sans pouvoir agir</div><div class="cap">schéma · la vie du ticket</div></div><div class="card"><div class="ch"><span class="num">19</span><h3>Shadow crée un ticket</h3></div><p>Connecté en utilisateur de base, Shadow ouvre un ticket et ajoute Knuckles comme observateur.</p></div></div><div class="card"><div class="ch"><span class="num">20</span><h3>Tails répond</h3></div><p>Connecté en technicien, Tails propose une solution.</p></div><div class="card"><div class="ch"><span class="num">21</span><h3>Tails demande une validation</h3></div><p>Tails donne la solution et demande à Shadow de valider le ticket.</p></div><div class="card"><div class="ch"><span class="num">22</span><h3>Shadow valide</h3></div><p>Shadow accepte la solution : le ticket est résolu.</p><div class="tip"><span>à retenir</span>Chaque profil n'a vu que ce qu'il avait le droit de voir.</div></div><div class="keep"><div class="part"><span class="ptag">Partie 6</span><h2>Test de l'inventaire</h2><p class="psub">L'agent GLPI envoie la fiche de mon ordinateur au serveur.</p></div><div class="dia"><div class="flow"><div class="bx">Mon PC<i>glpi-agent 1.7</i></div><span>→</span><div class="bx" style="background:#c9d3ff">HTTP<i>/front/inventory.php</i></div><span>→</span><div class="bx" style="background:#ffd23f">GLPI<i>plugin glpiinventory</i></div><span>→</span><div class="bx" style="background:#aeecc9">Parc<i>fiche ordinateur</i></div></div><div class="cap">schéma · l'inventaire automatique</div></div><div class="card"><div class="ch"><span class="num">23</span><h3>Installer l'agent GLPI</h3></div><p>Je rends l'installeur exécutable puis je le lance.</p><pre><b class="pr">root@lugane:~#</b> chmod +x glpi-agent-1.7-linux-installer.pl
+<b class="pr">root@lugane:~#</b> ./glpi-agent-1.7-linux-installer.pl</pre></div></div><div class="card"><div class="ch"><span class="num">24</span><h3>Indiquer l'adresse du serveur</h3></div><p>Dans <code>00-install.cfg</code>, j'indique l'adresse du serveur GLPI pour que l'agent sache où envoyer l'inventaire.</p><pre><b class="pr">root@lugane:~#</b> vim /etc/glpi-agent/conf.d/00-install.cfg
+server = http://lugane.luciathe.lan/front/inventory.php
+<b class="pr">root@lugane:~#</b> systemctl restart glpi-agent
+<b class="pr">root@lugane:~#</b> glpi-agent</pre></div><div class="card"><div class="ch"><span class="num">25</span><h3>Activer l'inventaire</h3></div><p>Dans GLPI, j'active l'inventaire et j'enregistre.</p></div><div class="card"><div class="ch"><span class="num">26</span><h3>Mon PC est dans le parc</h3></div><p>L'ordinateur apparaît dans le parc informatique de GLPI.</p><div class="tip"><span>à retenir</span>L'inventaire est automatique : plus besoin de saisir les postes à la main.</div></div>
+<div class="part"><span class="ptag">Bilan</span><h2>Ce que je sais faire</h2></div>
+<div class="card"><table>
+<tr><td><b>Monter un serveur web</b></td><td>Installer et vérifier Apache, MariaDB et PHP sur Debian.</td></tr>
+<tr><td><b>Sécuriser une base</b></td><td>Protéger root, supprimer les comptes inutiles, créer un utilisateur dédié.</td></tr>
+<tr><td><b>Déployer une application web</b></td><td>Installer GLPI, son site Apache et ses droits.</td></tr>
+<tr><td><b>Gérer les accès</b></td><td>Donner à chacun le bon profil et vérifier ce qu'il peut faire.</td></tr>
+<tr><td><b>Suivre une demande</b></td><td>Faire vivre un ticket de la création à la validation.</td></tr>
+<tr><td><b>Inventorier le parc</b></td><td>Faire remonter un PC automatiquement avec l'agent GLPI.</td></tr>
+</table></div>
+<div class="contact"><span class="hand">me contacter</span><b>Lugane Luciathe</b> · BTS SIO option SISR · H3 Hitema<br>lugane.fr · github.com/Lugane14</div></body></html>
