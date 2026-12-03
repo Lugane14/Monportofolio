@@ -355,6 +355,7 @@ svg{display:block}
 /* ---------- 07 Tableau de synthèse ---------- */
 .doc{padding:2rem 2.2rem}
 .doc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;padding-bottom:1.2rem;border-bottom:2.5px solid var(--ink)}
+.doc-actions{display:flex;flex-wrap:wrap;gap:.6rem}
 .doc-head small{font:700 .72rem var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .doc-head h3{margin:.35rem 0 0;font-size:clamp(1.25rem,2.4vw,1.6rem)}
 .doc-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:1.3rem 0 1.6rem;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
@@ -405,22 +406,38 @@ svg{display:block}
 .e5-legend li.ok b{color:var(--ink)}
 .e5-legend li.ok::before{content:"✔";position:absolute;left:-1.25rem;top:0;font-size:.75rem;font-weight:800;color:var(--green)}
 
-/* ---------- 08 Compétences ---------- */
-.c-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
-.c-card{display:flex;flex-direction:column;gap:.9rem;padding:1.15rem 1.25rem;box-shadow:var(--sh-s)}
-.c-head{display:flex;align-items:center;gap:.75rem}
-.c-n{flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border:var(--b);border-radius:8px;background:var(--sky);font:800 1rem var(--f-head)}
-.c-card:nth-child(3n+2) .c-n{background:var(--yellow)} .c-card:nth-child(3n) .c-n{background:var(--pink)}
-.c-card h4{margin:0;font-size:1.02rem;line-height:1.25}
-.c-meter{display:flex;align-items:center;gap:.95rem}
-.c-rs{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:auto;padding-top:.75rem;border-top:1.5px dashed var(--rule)}
-.c-rs em{font-style:normal;font-size:.82rem;color:var(--grey)}
-.batt{position:relative;width:54px;height:26px;padding:2px;border:var(--b);border-radius:6px}
-.batt::after{content:"";position:absolute;right:-8px;top:6px;width:5px;height:9px;border-radius:0 2px 2px 0;background:var(--ink)}
-.batt i{display:block;width:0;height:100%;border-radius:2px;background:var(--bc);transition:width 1.3s var(--ease) .3s}
-.c-card.in .batt i{width:calc(var(--lvl)*100%)}
-.batt[data-l="hi"]{--bc:var(--green)} .batt[data-l="mid"]{--bc:var(--yellow)} .batt[data-l="lo"]{--bc:var(--coral)}
-.c-count{font:600 .76rem var(--f-mono);color:var(--muted)}
+/* ---------- 08 Compétences : liste compacte, un bloc s'ouvre au clic ---------- */
+.cl-hint{margin:-.6rem 0 1rem;font-size:.88rem;color:var(--ink-2)}
+.comp-list{background:var(--card);border:var(--b);border-radius:var(--r);box-shadow:var(--sh-s);overflow:hidden}
+.cl{border-top:1.5px dashed var(--rule)}
+.cl:first-child{border-top:none}
+.cl summary{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:.8rem;padding:.6rem 1.1rem;cursor:pointer;list-style:none;transition:background-color .2s}
+.cl summary::-webkit-details-marker{display:none}
+.cl summary:hover,.cl[open] summary{background:var(--yellow-l)}
+.cl summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.c-n{flex:none;display:grid;place-items:center;width:1.8rem;height:1.8rem;border:var(--b);border-radius:7px;background:var(--sky);font:800 .88rem var(--f-head)}
+.cl:nth-child(3n+2) .c-n{background:var(--yellow)} .cl:nth-child(3n) .c-n{background:var(--pink)}
+.cl-t{font:800 .95rem/1.25 var(--f-head)}
+.cl-c{font:600 .74rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-chev{display:grid;place-items:center;width:1.45rem;height:1.45rem;border:1.5px solid var(--ink);border-radius:50%;background:#fff;font:800 .95rem/1 var(--f-head);transition:transform .25s var(--spring)}
+.cl[open] .cl-chev{transform:rotate(45deg)}
+.cl-body{padding:.8rem 1.1rem 1rem 3.7rem}
+.cl-items{list-style:none;display:grid;gap:.75rem}
+.cl-items li{display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem}
+.cl-items b{font:700 .78rem/1.5 var(--f-mono);color:var(--blue)}
+.cl-lbl{display:block;font-size:.76rem;line-height:1.35;color:var(--muted)}
+.cl-items p{margin:.15rem 0 .35rem;font-size:.92rem;line-height:1.45}
+.cl-rs{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem}
+.cl-rs a{font:700 .72rem var(--f-mono);color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.cl-todo{margin-top:.75rem;font-size:.8rem;color:var(--muted)}
+.cl-items + .cl-todo{padding-top:.6rem;border-top:1.5px dashed var(--rule)}
+.cl-body > .cl-todo:first-child{margin-top:0}
+.sub-h.tight{margin-top:2.6rem}
+@media (max-width:600px){
+  .cl summary{gap:.55rem;padding:.55rem .85rem}
+  .cl-t{font-size:.86rem}
+  .cl-body{padding:.7rem .85rem .9rem}
+}
 .r-chip{padding:.12rem .38rem;border:1.5px solid var(--ink);border-radius:5px;font:700 .68rem var(--f-mono);transition:transform .2s var(--spring)}
 .r-chip:hover{transform:translateY(-2px) rotate(-3deg)}
 .r-chip.ok{background:var(--mint)} .r-chip.wip{background:var(--yellow)} .r-chip.todo{background:#ececf0}
@@ -792,7 +809,7 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
   body.print-synthese{background:#fff}
   @page{size:A4 landscape;margin:8mm}
   body.print-synthese{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body.print-synthese > *:not(main),body.print-synthese main > *:not(#synthese),body.print-synthese #synthese .sh,body.print-synthese #synthese .lead,body.print-synthese #printTable{display:none!important}
+  body.print-synthese > *:not(main),body.print-synthese main > *:not(#synthese),body.print-synthese #synthese .sh,body.print-synthese #synthese .lead,body.print-synthese .doc-actions{display:none!important}
   body.print-synthese .e5-legend{break-before:page}
   body.print-synthese .section{padding:0}
   body.print-synthese .container{max-width:none;padding:0}
@@ -1236,7 +1253,10 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
           <small>BTS Services informatiques aux organisations · Session 2027</small>
           <h3>Tableau de synthèse des réalisations professionnelles</h3>
         </div>
-        <button class="btn sm" id="printTable"><svg class="ic"><use href="#i-print"/></svg>Imprimer</button>
+        <div class="doc-actions">
+          <a class="btn sm" id="dlTable" href="Tableau_de_synthese_E5_Lugane_LUCIATHE.xlsx" download="Tableau_de_synthese_E5_Lugane_LUCIATHE.xlsx"><svg class="ic"><use href="#i-download"/></svg>Télécharger (Excel)</a>
+          <button class="btn sm" id="printTable"><svg class="ic"><use href="#i-print"/></svg>Imprimer</button>
+        </div>
       </div>
       <dl class="doc-info">
         <div><dt>Nom et prénom</dt><dd>LUCIATHE Lugane</dd></div>
@@ -1270,13 +1290,10 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <section class="section" id="competences" data-nav="competences">
   <div class="container">
     <header class="sh reveal" style="--c:var(--blue)"><span class="sn">08</span><h2>Compétences<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">bloc 1 du référentiel</span></header>
-    <div class="card pending reveal">
-      <span class="stamp todo">En attente</span>
-      <h3>Les compétences du bloc 1</h3>
-      <p>Cette partie sera complétée prochainement.</p>
-    </div>
+    <p class="cl-hint reveal">Cliquez sur un bloc pour voir comment je mets chaque compétence en œuvre, et dans quelles réalisations.</p>
+    <div class="comp-list reveal" id="compGrid"></div>
 
-    <h3 class="sub-h reveal">Outils et technologies</h3>
+    <h3 class="sub-h tight reveal">Outils et technologies</h3>
     <div class="lvl-legend reveal">
       <span><i class="dot" data-l="3" aria-hidden="true"></i><strong>Maîtrisé</strong> utilisé souvent en entreprise</span>
       <span><i class="dot" data-l="2" aria-hidden="true"></i><strong>Pratiqué</strong> en entreprise ou en formation</span>
@@ -1290,11 +1307,9 @@ dialog#modal.closing .modal-card{animation:modalOut .22s ease forwards}
 <section class="section" id="e6" data-nav="competences">
   <div class="container">
     <header class="sh reveal" style="--c:var(--orange)"><span class="sn">09</span><h2>Épreuve E6<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="100" d="M3 13C40 4 70 18 105 10S170 4 205 12 270 16 297 7"/></svg></h2><span class="aside">systèmes &amp; réseaux</span></header>
-    <p class="lead reveal">L’épreuve E6 porte sur l’administration des systèmes et des réseaux. Mes fiches de situation arriveront pendant ma 2e année. Voici les pistes.</p>
-    <div class="grid g3">
-      <article class="fiche reveal" style="--i:0;--rot:-1.2deg"><span class="tape-bit"></span><small>Fiche 01</small><h4>Annuaire et gestion des accès</h4><p>Active Directory, unités d’organisation, groupes, GPO et droits de partage.</p><div class="chips"><span class="chip">AD</span><span class="chip">GPO</span><span class="chip">NTFS</span></div><span class="stamp todo">À venir</span></article>
-      <article class="fiche reveal" style="--i:1;--rot:.8deg"><span class="tape-bit"></span><small>Fiche 02</small><h4>Services réseau</h4><p>DHCP, DNS, découpage en VLAN et routage entre VLAN.</p><div class="chips"><span class="chip">DHCP</span><span class="chip">DNS</span><span class="chip">VLAN</span></div><span class="stamp todo">À venir</span></article>
-      <article class="fiche reveal" style="--i:2;--rot:-.5deg"><span class="tape-bit"></span><small>Fiche 03</small><h4>Virtualisation et sauvegarde</h4><p>Hyperviseur, machines virtuelles, stratégie de sauvegarde et restauration.</p><div class="chips"><span class="chip">Proxmox</span><span class="chip">VM</span><span class="chip">3-2-1</span></div><span class="stamp todo">À venir</span></article>
+    <div class="card pending reveal">
+      <span class="stamp todo">À venir</span>
+      <h3>Mes réalisations pour l’E6</h3>
     </div>
   </div>
 </section>
@@ -1571,7 +1586,7 @@ const REAL = [
     outils:["Debian 13","LVM","GNOME","GRUB"], comp:["5.2","6.1"], docs:"Guide pas à pas en PDF (26 captures commentées)",
     pdf:"Installation_Debian13_Lugane_LUCIATHE.pdf", repo:"https://github.com/Lugane14/Installation-Debian13" },
   { id:"R4", groupe:"formation", statut:"termine", titre:"Installation et configuration de Proxmox", sous:"Un hyperviseur de type 1 dans une VM VMware",
-    du:"JJ/12/26", au:"JJ/12/26",
+    du:"02/12/26", au:"02/12/26",
     contexte:"Travaux pratiques · H3 Hitema", periode:"Décembre 2026",
     desc:"Installer Proxmox VE 9.3 dans une machine virtuelle VMware, configurer son réseau avec une adresse IP fixe, puis l’administrer depuis son interface web.",
     etapes:["Télécharger l’ISO de Proxmox VE 9.3","Créer la VM dans VMware : 4 cœurs, 4 Go de mémoire, disque de 100 Go, réseau NAT","Lancer l’installation graphique et choisir le disque","Régler le pays, le fuseau horaire et le clavier","Définir le mot de passe root et l’adresse e-mail","Configurer le réseau : nom pve, adresse IP fixe, passerelle et DNS","Se connecter à l’interface web sur le port 8006"],
@@ -1629,30 +1644,30 @@ const GROUPS = {
 };
 
 const COMP = [
-  { n:1, court:"Patrimoine informatique", titre:"Gérer le patrimoine informatique", items:[
+  { n:1, court:"Gérer le patrimoine informatique", titre:"Gérer le patrimoine informatique", items:[
     ["1.1","Recenser et identifier les ressources numériques"],
     ["1.2","Exploiter des référentiels, normes et standards adoptés par le prestataire informatique"],
     ["1.3","Mettre en place et vérifier les niveaux d’habilitation associés à un service"],
     ["1.4","Vérifier les conditions de la continuité d’un service informatique"],
     ["1.5","Gérer des sauvegardes"],
     ["1.6","Vérifier le respect des règles d’utilisation des ressources numériques"]]},
-  { n:2, court:"Incidents et assistance", titre:"Répondre aux incidents et aux demandes d’assistance et d’évolution", items:[
+  { n:2, court:"Traiter les incidents et les demandes", titre:"Répondre aux incidents et aux demandes d’assistance et d’évolution", items:[
     ["2.1","Collecter, suivre et orienter des demandes"],
     ["2.2","Traiter des demandes concernant les services réseau et système, applicatifs"],
     ["2.3","Traiter des demandes concernant les applications"]]},
-  { n:3, court:"Présence en ligne", titre:"Développer la présence en ligne de l’organisation", items:[
+  { n:3, court:"Développer la présence en ligne", titre:"Développer la présence en ligne de l’organisation", items:[
     ["3.1","Participer à la valorisation de l’image de l’organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques"],
     ["3.2","Référencer les services en ligne de l’organisation et mesurer leur visibilité"],
     ["3.3","Participer à l’évolution d’un site Web exploitant les données de l’organisation"]]},
-  { n:4, court:"Mode projet", titre:"Travailler en mode projet", items:[
+  { n:4, court:"Travailler en mode projet", titre:"Travailler en mode projet", items:[
     ["4.1","Analyser les objectifs et les modalités d’organisation d’un projet"],
     ["4.2","Planifier les activités"],
     ["4.3","Évaluer les indicateurs de suivi d’un projet et analyser les écarts"]]},
-  { n:5, court:"Mise à disposition d’un service", titre:"Mettre à disposition des utilisateurs un service informatique", items:[
+  { n:5, court:"Mettre un service à disposition", titre:"Mettre à disposition des utilisateurs un service informatique", items:[
     ["5.1","Réaliser les tests d’intégration et d’acceptation d’un service"],
     ["5.2","Déployer un service"],
     ["5.3","Accompagner les utilisateurs dans la mise en place d’un service"]]},
-  { n:6, court:"Développement professionnel", titre:"Organiser son développement professionnel", items:[
+  { n:6, court:"Organiser mon développement professionnel", titre:"Organiser son développement professionnel", items:[
     ["6.1","Mettre en place son environnement d’apprentissage personnel"],
     ["6.2","Mettre en œuvre des outils et stratégies de veille informationnelle"],
     ["6.3","Gérer son identité professionnelle"],
@@ -1760,18 +1775,36 @@ function renderTable() {
   }).join("")}</ul></div>`).join("");
 }
 
+/* Compétences du bloc 1 : ce que je sais faire. Les réalisations qui le prouvent sont retrouvées
+   dans REAL ; [texte, lien, libellé du lien] quand la preuve est ailleurs sur le site. */
+const COMP_TXT = {
+  "1.1": ["J’ai inventorié le parc avec GLPI et diagnostiqué le matériel des postes (disque, RAM)."],
+  "1.3": ["J’ai créé des profils dans GLPI pour que chaque compte n’ait accès qu’à ce qui lui est utile."],
+  "1.4": ["J’ai appliqué des correctifs de sécurité par script sur 100 postes, sans bloquer les utilisateurs."],
+  "2.1": ["J’enregistre et je suis les demandes sous forme de tickets dans GLPI."],
+  "2.2": ["Je traite des demandes sur les postes : mises à jour, réinstallation, pannes matérielles."],
+  "5.1": ["Je teste un service avant de le livrer : connexion, tickets et inventaire dans GLPI."],
+  "5.2": ["Je déploie des services : GLPI, machines virtuelles Debian, hyperviseur Proxmox."],
+  "5.3": ["J’accompagne les utilisateurs quand je leur remets un poste préparé."],
+  "6.1": ["Je me suis monté un labo virtuel avec VMware, Debian et Proxmox."],
+  "6.2": ["Je fais une veille sur les rançongiciels.", "#veille", "Ma veille"],
+  "6.3": ["Je présente mon parcours sur ce portfolio, LinkedIn et GitHub.", "https://www.linkedin.com/in/lugane-luciathe-62610438b/", "LinkedIn"],
+  "6.4": ["Je cherche une alternance en systèmes et réseaux pour ma 2e année.", "#contact", "Me contacter"]
+};
+
 function renderComp() {
-  $("#compGrid").innerHTML = COMP.map((b, i) => {
-    const covered = b.items.filter(([c]) => REAL.some(r => r.comp.includes(c))).length;
-    const ratio = covered / b.items.length;
-    const lvl = ratio >= .6 ? "hi" : ratio >= .3 ? "mid" : "lo";
-    // Réalisations qui couvrent au moins une sous-compétence de ce bloc
-    const rs = REAL.filter(r => r.comp.some(c => c.startsWith(b.n + ".")));
-    return `<article class="card c-card reveal" style="--i:${i % 3}">
-      <div class="c-head"><span class="c-n">${b.n}</span><h4 title="${esc(b.titre)}">${esc(b.court)}</h4></div>
-      <div class="c-meter"><div class="batt" data-l="${lvl}" style="--lvl:${ratio.toFixed(3)}"><i></i></div><span class="c-count">${covered} / ${b.items.length} sous-compétences</span></div>
-      <div class="c-rs">${rs.length ? rs.map(r => `<button class="r-chip ${STATUS[r.statut].cls}" data-open="${r.id}" title="${esc(r.titre)}">${r.id}</button>`).join("") : `<em>Aucune réalisation pour l’instant</em>`}</div>
-    </article>`;
+  $("#compGrid").innerHTML = COMP.map(b => {
+    const done = b.items.filter(([c]) => COMP_TXT[c]);
+    const todo = b.items.filter(([c]) => !COMP_TXT[c]).map(([c]) => c);
+    const body = done.length
+      ? `<ul class="cl-items">${done.map(([c, l]) => {
+          const [txt, href, lien] = COMP_TXT[c];
+          const rs = REAL.filter(r => r.comp.includes(c));
+          const link = href ? `<a href="${esc(href)}"${href.startsWith("http") ? ` target="_blank" rel="noopener"` : ""}>${esc(lien)}</a>` : "";
+          return `<li><b>${c}</b><div><span class="cl-lbl">${esc(l)}</span><p>${esc(txt)}</p>${rs.length || link ? `<div class="cl-rs">${rs.map(r => `<button class="r-chip ${STATUS[r.statut].cls}" data-open="${r.id}" title="${esc(r.titre)}">${r.id}</button>`).join("")}${link}</div>` : ""}</div></li>`;
+        }).join("")}</ul>${todo.length ? `<p class="cl-todo">À venir : ${todo.join(", ")}</p>` : ""}`
+      : `<p class="cl-todo">À venir : ces compétences viendront avec mes projets de 2e année.</p>`;
+    return `<details class="cl"><summary><span class="c-n">${b.n}</span><span class="cl-t" title="${esc(b.titre)}">${esc(b.court)}</span><span class="cl-c">${done.length} / ${b.items.length}</span><span class="cl-chev" aria-hidden="true">+</span></summary><div class="cl-body">${body}</div></details>`;
   }).join("");
 }
 
@@ -1812,8 +1845,7 @@ function renderTools() {
     </div>`).join("");
 }
 
-renderReal(); renderTable(); renderLex(); renderTools();
-if ($("#compGrid")) renderComp(); // cartes de compétences : section en attente pour l’instant
+renderReal(); renderTable(); renderLex(); renderTools(); renderComp();
 
 /* =========================================================
    APPARITIONS
@@ -1985,6 +2017,14 @@ $("#printTable").addEventListener("click", () => {
   window.print();
 });
 window.addEventListener("afterprint", () => document.body.classList.remove("print-synthese"));
+
+/* Tableau Excel (Annexe 6-1) embarqué : le bouton fonctionne même sans le fichier .xlsx sur le serveur */
+const SYNTH_XLSX = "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";
+try {
+  const bin = atob(SYNTH_XLSX), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  $("#dlTable").href = URL.createObjectURL(new Blob([u8], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+} catch (e) { /* on garde le lien direct vers le fichier */ }
 
 /* =========================================================
    LEXIQUE
